@@ -1,0 +1,297 @@
+{
+  "vendoredAt": "2026-10-29",
+  "note": "Pinned copies of the design skills absorbed by uxlab, each under the license recorded here. SKILL.md is renamed SKILL.upstream.md so no agent loads them as skills. Refresh only through `skillsctl sync`.",
+  "skills": {
+    "animate": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/animate",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/animate/SKILL.md",
+        "skillFolderHash": "a92e36f28d741aee4ff77d1a001300d7e86e07fe",
+        "updatedAt": "2026-09-25T20:08:17.423Z"
+      },
+      "license": "MIT",
+      "files": 2,
+      "treeSha256": "e0199f58d8defdebaf36a507165e4da0b6a45ee7f54c7c77376c87cd2c3df78a",
+      "syncedAt": "2026-12-03"
+    },
+    "animation-vocabulary": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/animation-vocabulary",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/animation-vocabulary/SKILL.md",
+        "skillFolderHash": "d49565744427887a1f719de1ceee04d941d4e681",
+        "updatedAt": "2026-09-25T20:08:17.426Z"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "26f1367f61573455767f2b2cc1663923f636ad79a0e9e3e5234b80d00861ffbf",
+      "syncedAt": "2026-12-03"
+    },
+    "anti-ui-slop": {
+      "group": "process-review",
+      "installedFrom": "~/.agents/skills/anti-ui-slop",
+      "upstream": {
+        "source": "uizze.com",
+        "sourceType": "well-known",
+        "sourceUrl": "https://uizze.com/.well-known/agent-skills/anti-ui-slop/c3dc1a035894db5e60d3cde5e06147c660220f1cffacf8b7469b80f12309bc08/anti-ui-slop.zip",
+        "updatedAt": "2026-09-03T00:03:48.482Z"
+      },
+      "license": "Apache-2.0",
+      "files": 14,
+      "treeSha256": "6fa74e55c0c7a34b0c0ba829e3659989b22ecefe2269d91159ff8a38f3b20572"
+    },
+    "apple-design": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/apple-design",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/apple-design/SKILL.md",
+        "skillFolderHash": "cd509ae729c86487d352e17a26651217a4c25711",
+        "updatedAt": "2026-09-25T20:08:17.427Z"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "cb864bd97f86d9ca5578274fb77dfc70d9ab278a22e3788b23e0b2d951f4e5b5",
+      "syncedAt": "2026-12-03"
+    },
+    "better-accessibility": {
+      "group": "ux-accessibility",
+      "installedFrom": "~/.claude/skills/better-accessibility",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-accessibility/SKILL.md",
+        "skillFolderHash": "ebf9388ad7f6acc424584674ac97406e2118616f",
+        "updatedAt": "2026-09-23T02:18:45.231Z"
+      },
+      "license": "MIT",
+      "files": 8,
+      "treeSha256": "661e3f9872986f11f3e0d2175222715596725cab81399440415894216b0aaeb8",
+      "syncedAt": "2026-12-03"
+    },
+    "better-colors": {
+      "group": "visual-craft",
+      "installedFrom": "~/.claude/skills/better-colors",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-colors/SKILL.md",
+        "skillFolderHash": "2bf09c8493b760bc4449fed26079244368eaaa16",
+        "updatedAt": "2026-09-23T02:18:45.238Z"
+      },
+      "license": "MIT",
+      "files": 8,
+      "treeSha256": "673feb5df3fd8b624057140f326b180409af475018e621462084320c35704cb3",
+      "syncedAt": "2026-12-03"
+    },
+    "better-interface": {
+      "group": "visual-craft",
+      "installedFrom": "~/.claude/skills/better-interface",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-interface/SKILL.md",
+        "skillFolderHash": "828b477582842f5890fe307b4f95cdf05bd88d92",
+        "updatedAt": "2026-09-23T02:18:45.241Z"
+      },
+      "license": "MIT",
+      "files": 3,
+      "treeSha256": "51361a40697c2a0a60fd4e268217cc12df311fb1bac489f886ecb9d7c5dcf171",
+      "syncedAt": "2026-12-03"
+    },
+    "better-layout": {
+      "group": "visual-craft",
+      "installedFrom": "~/.claude/skills/better-layout",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-layout/SKILL.md",
+        "skillFolderHash": "8f1f1b163848cec18aea8143b9fe10cfb3226874",
+        "updatedAt": "2026-09-23T02:18:45.243Z"
+      },
+      "license": "MIT",
+      "files": 4,
+      "treeSha256": "3444aa79777abb7d8912f800d87e71eb243ef67e2a8af020d94f8ed576763dca",
+      "syncedAt": "2026-12-03"
+    },
+    "better-motion": {
+      "group": "visual-craft",
+      "installedFrom": null,
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-motion/SKILL.md",
+        "skillFolderHash": "fbcd0de994deb95d50db3b952dcfad7bce875b09",
+        "updatedAt": "2026-12-03T17:07:20.027Z"
+      },
+      "license": "MIT",
+      "files": 10,
+      "treeSha256": "a12908717c1c1c97be9ea4b0dc67e05887a4fbc7ad8d342ecb748ca2f7fff3af",
+      "syncedAt": "2026-12-03"
+    },
+    "better-typography": {
+      "group": "visual-craft",
+      "installedFrom": "~/.claude/skills/better-typography",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-typography/SKILL.md",
+        "skillFolderHash": "b0c51ed316e9cca63f5182bc569066985b25b9c0",
+        "updatedAt": "2026-09-23T02:18:45.244Z"
+      },
+      "license": "MIT",
+      "files": 8,
+      "treeSha256": "e8f626fd2390fb176d6d142c9024cfc6538e6b100430aba9052254c80ce56e0c",
+      "syncedAt": "2026-12-03"
+    },
+    "better-ui": {
+      "group": "visual-craft",
+      "installedFrom": "~/.claude/skills/better-ui",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-ui/SKILL.md",
+        "skillFolderHash": "710b8e9a1b4086594d24050bbb6768dbc421e9dc",
+        "updatedAt": "2026-09-23T02:18:45.245Z"
+      },
+      "license": "MIT",
+      "files": 8,
+      "treeSha256": "b611beb55c887cd5778a66f769253ddd60804e9336dea75ac1518586a5c51930",
+      "syncedAt": "2026-12-03"
+    },
+    "better-writing": {
+      "group": "visual-craft",
+      "installedFrom": "~/.claude/skills/better-writing",
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/better-writing/SKILL.md",
+        "skillFolderHash": "f0637167d46253f6f5d2d09776552df4979ea562",
+        "updatedAt": "2026-09-23T02:18:45.248Z"
+      },
+      "license": "MIT",
+      "files": 2,
+      "treeSha256": "1f45aa642bb3569d87491367a9892ee563c4593be467731db4ef1fc6aba35d3c",
+      "syncedAt": "2026-12-03"
+    },
+    "emil-design-eng": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/emil-design-eng",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/emil-design-eng/SKILL.md",
+        "skillFolderHash": "db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
+        "updatedAt": "2026-09-25T20:08:17.428Z"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "479c09fe9e574178112bbbcd8473c60064539b9687a3c1a6ebd36e1c2370898e",
+      "syncedAt": "2026-12-03"
+    },
+    "find-animation-opportunities": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/find-animation-opportunities",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/find-animation-opportunities/SKILL.md",
+        "skillFolderHash": "e6443880f38e33cf78e5d678471eed35e8566763",
+        "updatedAt": "2026-09-25T20:08:17.428Z"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "06efa7916c6c6996b5a8162d1ce1be7b3006f1de0c0a372aa065a57b19a0de7d",
+      "syncedAt": "2026-12-03"
+    },
+    "improve-animations": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/improve-animations",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/improve-animations/SKILL.md",
+        "skillFolderHash": "cf1f7aabac34c08f2cf833f039fa99af2f415183",
+        "updatedAt": "2026-09-25T20:08:17.429Z"
+      },
+      "license": "MIT",
+      "files": 3,
+      "treeSha256": "0ceb25784b6660c280a59dea039d9b5d56eb7dc54804dc1b6a908e47a9923f16",
+      "syncedAt": "2026-12-03"
+    },
+    "mobile-native": {
+      "group": "motion-interaction",
+      "installedFrom": "~/.claude/skills/mobile-native",
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/mobile-native/SKILL.md",
+        "skillFolderHash": "fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
+        "updatedAt": "2026-09-25T20:08:17.429Z"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "19a47e318bfcb2a1c2be346b79219758b296437800cc6226d2cb467233403d17",
+      "syncedAt": "2026-12-03"
+    },
+    "ui-skills-root": {
+      "group": "process-review",
+      "installedFrom": "~/.claude/skills/ui-skills-root",
+      "upstream": null,
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "e3a3124f74a09830c9b39eb7ea02b51306fceea83080b5022a75e602481c02ab"
+    },
+    "web-design-guidelines": {
+      "group": "process-review",
+      "installedFrom": "~/.claude/skills/web-design-guidelines",
+      "upstream": {
+        "source": "vercel-labs/agent-skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+        "skillPath": "skills/web-design-guidelines/SKILL.md",
+        "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+        "updatedAt": "2026-08-28T13:05:25.474Z"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "e00cb826cd805a59a39694dc005b3b1264dae306d62e1ddb9df37047e98dda78",
+      "syncedAt": "2026-12-03"
+    },
+    "fix-layout-shift": {
+      "group": "motion-interaction",
+      "installedFrom": null,
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/fix-layout-shift/SKILL.md"
+      },
+      "license": "MIT",
+      "files": 4,
+      "treeSha256": "6fef54389ae5c46fefd4e9183c76a629c318550189a82218ec30c593adf49584",
+      "syncedAt": "2026-12-03"
+    }
+  }
+}

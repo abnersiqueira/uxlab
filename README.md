@@ -1,0 +1,109 @@
+# uxlab
+
+UX/UI for web products as one sequence of stages, from reading a repo to the verdict before merge. Each stage grounds in your code and design system; `ship` ends in a verification gate whose checks run in a real browser through Playwright.
+
+uxlab is one part of a design kit. The kit, and how its parts hand work to each other, is described in [abnersiqueira/skills](https://github.com/abnersiqueira/skills#how-to-use-the-kit).
+
+## Install
+
+### Claude Code
+
+```text
+/plugin marketplace add abnersiqueira/uxlab
+/plugin install uxlab@uxlab
+```
+
+Update later with `/plugin marketplace update uxlab`, then `/plugin update uxlab@uxlab`.
+
+### Codex, OpenCode and Pi
+
+These agents get uxlab through `skillsctl` in [abnersiqueira/skills](https://github.com/abnersiqueira/skills#install), which links the hub into each agent's skill folder and renders the subagents for Codex. Clone uxlab to `~/Documents/github/uxlab` first.
+
+### The browser tools
+
+Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+ and Google Chrome (or `CHROME_PATH` pointing at another Chromium). The first run installs `playwright-core` and `axe-core` into `~/.cache/uxlab/tools`; nothing is ever added to your project's `package.json`. To install ahead of time:
+
+```sh
+<uxlab>/scripts/pw.sh setup
+```
+
+`<uxlab>` is the plugin folder (`~/.claude/plugins/cache/uxlab/uxlab/<version>`) or your clone. The before/after video of the layout-shift check also needs `ffmpeg` on `PATH` (`brew install ffmpeg`).
+
+## Use
+
+| Stage | When |
+|---|---|
+| `/uxlab:init` | Once per repo: reads the design system and records the contract. With no system yet, it locks a visual style first |
+| `/uxlab:audit` | An existing screen or repo: severity-ranked findings, no edits |
+| `/uxlab:plan` | Before each feature: names, flow, surface, states, words |
+| `/uxlab:build` | Create or change a screen or component. Polish mode runs the whole-app pass |
+| `/uxlab:harden` | Render every state, stress the worst cases, remove layout shift, review the diff |
+| `/uxlab:ship` | The gate and its verdict before merge |
+| `/uxlab:next` | Says which stage comes next, from `.uxlab/state.json` |
+
+You can also just ask; the `uxlab` skill places the request in a stage. The job's tier decides how many stages run: a one-component change runs `build`, `harden` and `ship`; a new feature runs every stage from `plan`.
+
+### Lock a style before the first screen
+
+With no design system, `init` and `recipes/style` end by locking a closed vocabulary into DESIGN.md, chosen from `visual-design/style-archetypes`: 62 archetypes in 8 families (brutalist, elegant, gradient and light, minimal and Swiss, technical, photographic editorial, illustrated and playful, product showcase). The pick fixes four font roles, the palette roles, two or three radii, one soft shadow and one image treatment, so every later screen draws from the same set.
+
+### Harden
+
+```text
+/uxlab:harden                 states → break → layout-shift → change-review
+/uxlab:harden states          every state of the screen, rendered
+/uxlab:harden break           one component under worst-case content, on a page of its own
+/uxlab:harden layout-shift    every route at phone and desktop width, throttled, before/after video
+/uxlab:harden review          what the diff made worse
+```
+
+### Polish an existing app
+
+`/uxlab:build` in Polish mode, weekly or before a launch: worst-case data (`break-ui`), layout shift, the phone pass (`mobile-native`), an animation review (`review-animations`), the details pass (`emil-design-eng`), `taste refine`, then `/uxlab:ship`. Each step's fixes land before the next step starts.
+
+## Validation
+
+The gate's evidence comes from `pw.sh`, a clean Chrome context per width and colour scheme (never your own profile). From the project root, with the dev server running:
+
+```sh
+PW=<uxlab>/scripts/pw.sh
+$PW validate shots    http://localhost:3000/inbox --wait main --name inbox   # 1440 and 390, light and dark, full page
+$PW validate keys     http://localhost:3000/inbox                            # focus order, visible focus indicator
+$PW validate a11y     http://localhost:3000/inbox                            # axe WCAG 2.2 A/AA + accessibility tree
+$PW validate contrast http://localhost:3000/inbox                            # rendered text contrast, alpha composited
+$PW shifts run shifts.config.cjs before                                      # layout shift (Emil Kowalski's recorder)
+```
+
+| Option | Use |
+|---|---|
+| `--widths 1440x900,768x1024,390x844` | Other viewports; under 600px is emulated as a phone |
+| `--schemes light,dark` | Colour schemes, through `prefers-color-scheme` |
+| `--theme-class dark` | Also toggle a class on `<html>`, for class-based themes |
+| `--reduced-motion` | Emulate `prefers-reduced-motion: reduce` |
+| `--name empty-inbox` | File name per state you reach |
+| `--auth .uxlab/auth.json` | A signed-in session saved once with `$PW validate login <url>` (keep it out of git) |
+| `--out <folder>` | Output folder (default `.uxlab/validate`) |
+| `--headed` | Show the browser |
+
+Without Node or Chrome the gate falls back to code-only mode and lists what it could not verify.
+
+## Reference capture
+
+`scripts/capture.sh` captures live sites in a clean headless Chrome: desktop and phone screenshots at scroll steps (real wheel input, so smooth-scroll sites move) and a measured design DNA (type, colour, spacing, grid, radius, motion stack) in `dna.json`. The `scout` and `critic` agents and `recipes/inspo` use it.
+
+```sh
+<uxlab>/scripts/capture.sh https://example.com --out .uxlab/refs
+<uxlab>/scripts/capture.sh --from .uxlab/refs/awwwards.json --pick slug-a,slug-b
+```
+
+## What is inside
+
+- 13 skills: the `uxlab` hub, `ux-pass`, and 11 domain skills (visual design, layout and flows, forms and content, accessibility, data viz, design systems, motion, platforms and AI, references and sectors, UX evaluation, UX research).
+- 7 commands, the stages above.
+- 4 agents: `scout` (sources real references), `art-director` (turns them into a reference board), `critic` (grades a build against it), `ux-architect` (flows from real app patterns).
+- 21 recipes in `skills/uxlab/references/recipes/`, and pinned upstream skills in `skills/uxlab/vendor/` kept current by `skillsctl sync`.
+- Project state and decisions live in `.uxlab/` in your repo.
+
+## Provenance and license
+
+Apache-2.0. uxlab combines and modifies [Sumi](https://github.com/phazurlabs/sumi) (Apache-2.0, Phazur Labs), parts of [bama](https://github.com/daveebbelaar/bama) (MIT, Dave Ebbelaar), [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) (MIT) and [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT). The style archetypes carry over token values from pen.dev's built-in styles as data, with the prose written for uxlab. See `NOTICE` for what changed. uxlab is not affiliated with any of these projects.

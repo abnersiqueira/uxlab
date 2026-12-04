@@ -1,0 +1,40 @@
+{
+  "name": "uxlab",
+  "version": "0.3.0",
+  "description": "UX/UI for web products as one sequence: init, audit, plan, build, harden, ship. Grounded in each repo, closed by a verification gate, with deep references behind it.",
+  "author": {
+    "name": "Abner Siqueira",
+    "url": "https://github.com/abnersiqueira"
+  },
+  "repository": "https://github.com/abnersiqueira/uxlab",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ux",
+    "ui",
+    "design",
+    "heuristics",
+    "usability",
+    "accessibility",
+    "design-systems",
+    "design-tokens",
+    "data-visualization",
+    "ux-writing",
+    "components",
+    "skills"
+  ],
+  "skills": [
+    "./skills/uxlab",
+    "./skills/ux-pass",
+    "./skills/ux-evaluation",
+    "./skills/ux-research",
+    "./skills/visual-design",
+    "./skills/design-systems",
+    "./skills/layout-and-flows",
+    "./skills/forms-and-content",
+    "./skills/motion",
+    "./skills/accessibility-i18n",
+    "./skills/data-viz",
+    "./skills/platforms-and-ai",
+    "./skills/references-and-sectors"
+  ]
+}

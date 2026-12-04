@@ -1,0 +1,8 @@
+---
+name: harden
+description: Prove built UI holds up: render every state, stress the worst cases, remove layout shift, review what the diff made worse.
+argument-hint: "[states|break|layout-shift|review] [component, or a PR/branch for review]"
+disable-model-invocation: true
+---
+
+Invoke the `uxlab` skill and run its `harden` stage on: $ARGUMENTS

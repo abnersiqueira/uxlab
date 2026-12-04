@@ -1,0 +1,81 @@
+uxlab
+Copyright 2026 Abner Siqueira
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+uxlab is a derivative work. It combines and modifies the following projects.
+
+--------------------------------------------------------------------------------
+Sumi 4.2.0 (upstream commit 3a3693b)
+https://github.com/phazurlabs/sumi
+Copyright 2026 Phazur Labs, licensed under the Apache License, Version 2.0.
+
+Sumi's NOTICE reads: "This product includes software developed at Phazur Labs
+(https://phazurlabs.com)." The full text is in licenses/sumi-NOTICE.txt.
+
+Derived material: the 45 skills, 195 reference files, 38 commands, 4 agents and
+scripts/awwwards.mjs. Every derived file carries a header comment naming its
+source path and upstream commit.
+
+Changes made by uxlab:
+- The 45 skills are consolidated into 11 domain skills plus a router skill. Each
+  original SKILL.md is now a reference file under skills/<domain>/references/,
+  and its original references/ folder sits beside it.
+- Cross-references between skills are rewritten to the "domain/name" notation.
+- Sumi branding, the .sumi/ design-memory folder and the /sumi: command
+  namespace are renamed to uxlab, .uxlab/ and /uxlab:. The "sumi" command is
+  now "help".
+- scripts/capture.mjs (puppeteer-core) is replaced by scripts/capture.py and
+  scripts/capture.sh, which drive browser-harness over raw CDP. The in-page
+  JavaScript (consent dismissal, design DNA measurement) is unchanged.
+
+uxlab is not Sumi and is not affiliated with or endorsed by Phazur Labs. Per the
+Sumi trademark policy, this modified version does not use the Sumi name.
+
+--------------------------------------------------------------------------------
+bama (upstream commit f0c2cdb)
+https://github.com/daveebbelaar/bama
+Copyright (c) 2026 Dave Ebbelaar, licensed under the MIT License
+(see licenses/bama-MIT.txt).
+
+Derived material: the ux-pass skill (from skills/design/ux-design), the
+design-system-workflow reference (from skills/design/design-system) and the
+layout-grid reference (from skills/design/layout-grid), adapted from native
+macOS apps to web products.
+
+--------------------------------------------------------------------------------
+Interface skills by Jakub Krehel
+https://github.com/jakubkrehel/skills
+Copyright (c) 2026 Jakub Krehel, licensed under the MIT License
+(see licenses/krehel-MIT.txt).
+
+Derived material: skills/uxlab/references/harden/, from the state-machine, break
+and interface-review skills, adapted to the uxlab stages, gate severity and
+browser-harness.
+
+--------------------------------------------------------------------------------
+product-ui
+The uxlab skill's stages, house rules, gate and references come from the author's
+product-ui skill. Terms for what it absorbed are in licenses/product-ui-NOTICE.md
+and licenses/product-ui-vendor/.
+
+Sumi's 38 commands are reduced by uxlab to 21 reference files in
+skills/uxlab/references/recipes/; 17 are removed. Seven new commands replace them.
+
+pen.dev 2.0.1 built-in style parameters
+https://pen.dev
+Material: the names of 62 style archetypes, 26 palettes, 4 elevation presets,
+1 radius scale, 25 imagery treatments and 73 font names, with their token
+values (colours, radii, shadow offsets and blurs, font pairings). These are
+facts carried over as data. The prose in skills/visual-design/references/
+style-archetypes.md and style-archetypes/ is written for uxlab and does not
+reproduce pen.dev's text.
+
+emilkowalski/skills, skills/fix-layout-shift
+https://github.com/emilkowalski/skills
+Copyright (c) Emil Kowalski, licensed under the MIT License.
+Vendored unchanged in skills/uxlab/vendor/fix-layout-shift/ (SKILL.md renamed
+SKILL.upstream.md) and kept current by `skillsctl sync`.
+skills/uxlab/references/harden/layout-shift.md adapts the workflow to the
+uxlab harden stage and runs the recorder from a tools folder.
+
