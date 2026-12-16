@@ -1,6 +1,6 @@
 {
   "name": "uxlab",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "UX/UI for web products as one sequence: init, audit, plan, build, harden, ship. Grounded in each repo, closed by a verification gate, with deep references behind it.",
   "author": {
     "name": "Abner Siqueira",

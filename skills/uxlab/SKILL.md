@@ -2,7 +2,7 @@
 name: uxlab
 description: >-
   UX/UI hub for any web product: init a repo, then audit, review, plan, build, change,
-  polish (melhorar), harden and ship in-app screens (tela, painel, interface de sistema): dashboards, tables, forms,
+  redesign (redesenhar, "está fraco"), polish (melhorar), harden and ship in-app screens (tela, painel, interface de sistema): dashboards, tables, forms,
   settings, inbox/atendimento, CRM pipeline, flow builder, AI agent builder, modals,
   navigation, empty/loading/error states, onboarding, AI features, components, design
   tokens and DESIGN.md. Also for "where do I start", "what next" and a finished
@@ -21,12 +21,12 @@ Notation: `domain/name` is `references/name.md` of the `uxlab:domain` skill, and
 |---|---|---|---|
 | `init` | Once per repo | Step 2. Save the contract to `.uxlab/contract.md`. Offer to draft a missing DESIGN.md (`uxlab/system`) or PRODUCT.md from the code, and `uxlab/recipes/style` then `uxlab/recipes/tokens` when the repo has no system at all | `uxlab/recipes/palette`, `uxlab/recipes/type`, `uxlab/recipes/dark` |
 | `audit` | Existing screen or repo, no edits | Steps 1 and 2, then the gate's review mode | `uxlab/recipes/audit`, `uxlab/recipes/a11y`, `uxlab/recipes/ai-audit`, `ux-evaluation` |
-| `plan` | Before each T2 feature | The `ux-pass` skill, then Step 3. Save the brief to `.uxlab/features/<slug>.md` | `uxlab/recipes/inspo` for real references, `layout-and-flows`, `ux-research` |
-| `build` | Implementation | Step 4 and the mode notes | `uxlab/recipes/screen`, `component`, `form`, `nav`, `onboard`, `responsive`, `animate`; `fix` and `remix` for Polish |
-| `harden` | Built, not yet reviewed | In order, skipping what the tier skips: `uxlab/harden/states`, `uxlab/harden/break`, `uxlab/harden/layout-shift`, `uxlab/harden/change-review`. A first argument of `states`, `break`, `layout-shift` or `review` runs that one alone | The `better-*` owner of each break |
+| `plan` | Before each T2 feature and every Redesign | `references/direction.md` stages 1 and 2 (look, talk), the `ux-pass` skill, direction stages 3 to 5 (wall, directions, thesis), then Step 3. Save the brief to `.uxlab/features/<slug>.md` | `uxlab/recipes/inspo`, `layout-and-flows`, `ux-research` |
+| `build` | Implementation | Step 4 and the mode notes. A T2 Build or Redesign reaches the user only after `references/direction.md` stage 6 (critique) | `uxlab/recipes/screen`, `component`, `form`, `nav`, `onboard`, `responsive`, `animate`; `fix` and `remix` for Polish |
+| `harden` | Built, not yet reviewed | In order, skipping what the tier skips: `uxlab/harden/states`, `uxlab/harden/break`, `uxlab/harden/layout-shift`, `uxlab/harden/interrupt`, `uxlab/harden/change-review`. A first argument of `states`, `break`, `layout-shift`, `interrupt` or `review` runs that one alone | The `better-*` owner of each break |
 | `ship` | Before merge | Step 5 at the job's tier, ending in the verdict | `uxlab/recipes/qa` against a spec, `uxlab/recipes/grade` when `.uxlab/refs/board.json` exists, `uxlab/recipes/preflight` for a launch |
 
-The tier sets how much runs: T0 is `build` alone with the gate's one line; T1 is `build`, `harden` with `break`, `layout-shift` and `review`, then `ship`; T2 is every stage from `plan`. Without a command, read the request, place it in a stage and say which.
+The tier sets how much runs: T0 is `build` alone with the gate's one line; T1 is `build`, `harden` with `break`, `layout-shift` and `review`, then `ship`; T2 is every stage from `plan`, and the job closes with `references/direction.md` stage 7 (learn). Without a command, read the request, place it in a stage and say which.
 
 When a stage hands work to other skills in sequence, each skill does its one job and names the owner of anything outside it; its fixes land before the next skill starts, so each one reviews what will ship; and its findings go into the gate report in the gate's format.
 
@@ -54,6 +54,8 @@ Above that floor, when sources disagree, the earlier one wins:
 
 Every product screen is an *operate* surface: familiar patterns, one component vocabulary, density matched to the persona, brand in the details. A screen extends the existing system; a per-screen visual world, concept roll or new theme is out. At most one signature move, approved product-wide in DESIGN.md.
 
+The system fixes the vocabulary, never the composition. What leads, how the screen divides, its density and its rhythm are open on every T2 Build and Redesign, and `references/direction.md` decides them against real screens. When the weak part is the system itself (type scale, palette, radius, elevation), the direction names the change and it lands product-wide through System mode.
+
 ## Step 1: read the job
 
 Classify the request, then write one line before working:
@@ -64,9 +66,12 @@ Classify the request, then write one line before working:
 | Build | New screen, flow or component | Yes |
 | Change | Modify an existing screen or component | Yes |
 | Polish | Quality pass on what exists, same concept | Yes |
+| Redesign | The concept is weak: "redesenhar", "está fraco", "não gostei" | Yes |
 | Review | Critique, audit, "o que está ruim aqui" | No, unless asked |
 | System | Tokens, shared UI primitives, DESIGN.md | Yes |
 | Explore | Alternatives or directions before building | Sketches and design tools |
+
+"Melhorar" alone names neither Polish nor Redesign: `references/direction.md` stage 1 reads it from a capture. Redesign is always T2.
 
 Tiers: **T0** trivial (copy tweak, token rename, no layout or state change) · **T1** one component, no new flow · **T2** a screen, a flow, or a shared design-system component.
 
@@ -87,7 +92,7 @@ Read before designing:
 
 Done when you can write the **contract** in at most 10 lines: source-of-truth files, components to reuse, the scale and tokens in use, persona and density, locale and channels, stack facts, and conflicts found (e.g. "DESIGN.md says 12px floor; code ships 10px labels"). Without a DESIGN.md, work from the house rules and references, and offer to draft one from the code afterwards; without a PRODUCT.md, offer the same.
 
-## Step 3: shape (T2 Build, Change and Explore; skip for T0 and T1)
+## Step 3: shape (T2 Build, Redesign, Change and Explore; skip for T0 and T1)
 
 Review mode skips the brief but still builds the **state inventory** from the code (every state the screen can reach, with the condition that triggers it); it becomes the gate's G0 matrix.
 
@@ -99,8 +104,9 @@ Write a short brief:
 - **Feedback** per latency band; every irreversible action with its confirmation.
 - **Responsive intent**: what stacks, collapses, scrolls or stays.
 - **Copy draft** in the UI's language for the title, the primary action, the empty state and the errors.
+- **Visual thesis** (T2 Build and Redesign): what leads, the structure, the density, the borrowed traits and what the system lacks, from `references/direction.md` stage 5.
 
-Done when every listed state maps to a real data or permission condition. For a T2 Build with genuine ambiguity about the user or the job, confirm the brief before coding; otherwise show it and proceed.
+Done when every listed state maps to a real data or permission condition. A T2 Build or Redesign waits for the user's approval of the brief with its thesis; other jobs show the brief and proceed.
 
 ## Step 4: build
 
@@ -111,7 +117,7 @@ Load the references the job touches (load map below), then apply these everywher
 - Content is real or clearly synthetic, at realistic lengths. No lorem ipsum, "João da Silva" or invented metrics.
 - Mechanics belong to specialists (shadcn CLI and composition, Tailwind v4 wiring, React Flow, Pencil MCP, Sonner API), routed per `references/toolchain.md`, which also says what to do in OpenCode, Codex or Pi when a specialist is missing.
 
-Done when the brief's state matrix is implemented and the screen renders without console errors.
+Done when the brief's state matrix is implemented, the screen renders without console errors and, for a T2 Build or Redesign, the critique in `references/direction.md` stage 6 has run.
 
 ## Step 5: verify
 
@@ -161,6 +167,7 @@ Before drawing: What did the user come to do here? That gets the emphasis. Who i
 
 | The job touches | Load |
 |---|---|
+| How the screen should look: a new T2 screen, a redesign, "está fraco", options to choose from | `references/direction.md` |
 | Layout, spacing, type, colour, contrast, dark mode, icons, density | `references/visual.md` |
 | Component states, overlays, loading / empty / error, destructive actions, toasts | `references/components.md` |
 | Forms, validation, settings fields, local formats (Brazil: CPF, CNPJ, CEP, phone) | `references/forms.md` |
@@ -182,9 +189,10 @@ T1 work usually needs one or two of these; T2 loads whatever its brief touches. 
 ## Mode notes
 
 - **Review**: no edits unless asked. Run the gate's review mode: verdict and method line, findings ranked P0–P3 with evidence, every P0 and P1 listed, a headline of the top 3–5, then an effort/reward triage.
-- **Polish**: classify each drift (missing token, one-off component, conceptual mismatch, local defect) and fix it at the narrowest level. If the concept itself is wrong, say so and recommend a redesign rather than smuggling one in. A whole-app pass (weekly, or before a launch) runs in this order: `break-ui` (worst-case data) → `uxlab/harden/layout-shift` → `vendor/mobile-native/` → `review-animations` → `vendor/emil-design-eng/` (Before / After / Why) → `taste` `refine` → `ship`.
+- **Polish**: classify each drift (missing token, one-off component, conceptual mismatch, local defect) and fix it at the narrowest level. If the concept itself is wrong, say so and move to Redesign on the user's word rather than smuggling one in. A whole-app pass (weekly, or before a launch) runs in this order: `break-ui` (worst-case data) → `uxlab/harden/layout-shift` → `vendor/mobile-native/` → `review-animations` → `uxlab/harden/interrupt` → `vendor/emil-design-eng/` (Before / After / Why) → `taste` `refine` → `ship`.
+- **Redesign**: the screen keeps its job and its data; its composition is open. Run `plan` in full. The current screen is captured first and stays in the picker as the baseline, and the result is shown as before and after against the wall.
 - **Change**: touch only the named target and add no colour, font, radius, shadow or primitive the surface does not already own. When the system cannot express the request, ask, naming the exact addition and its job.
-- **Explore**: alternatives keep the visual system fixed and differ in navigation model, how work areas divide the screen, which data leads, and density; three options, recognisably different at thumbnail size. Without tools, sketch them in text or HTML. Tools per `toolchain.md`: Superdesign only when the user asks for directions, a model comparison or a reference URL, Pencil for the chosen direction's source of truth. Never Pencil and Superdesign on the same screen at the same time.
+- **Explore**: alternatives keep the visual system fixed and differ in navigation model, how work areas divide the screen, which data leads, and density; three options, recognisably different at thumbnail size, rendered behind a picker as `references/direction.md` stage 4 describes. Without tools, sketch them in text or HTML. Tools per `toolchain.md`: Superdesign only when the user asks for directions, a model comparison or a reference URL, Pencil for the chosen direction's source of truth. Never Pencil and Superdesign on the same screen at the same time.
 - **System**: `references/system.md`.
 
 ## Output

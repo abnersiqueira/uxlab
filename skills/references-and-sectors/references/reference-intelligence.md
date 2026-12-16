@@ -20,7 +20,7 @@ That loop has four steps and uxlab owns all of them:
 | The ask is… | Primary source | Secondary |
 |-------------|----------------|-----------|
 | Marketing site, landing page, portfolio, brand, campaign | **Awwwards** | MotionSites for motion recipes |
-| App screen, dashboard, settings, product UI | **Mobbin** | Awwwards `app-style` / `ui-design` tags |
+| App screen, dashboard, settings, product UI | **Mobbin** when its MCP is connected; otherwise the public pages of the category's leading products, found by search (product pages, docs, changelogs, public demos that show the real interface) | Awwwards `app-style` / `ui-design` tags |
 | A flow (onboarding, checkout, signup, paywall, search) | **Mobbin** (flows) | — |
 | Motion, scroll storytelling, WebGL, transitions | **Awwwards** (`gsap`, `three-js`, `webgl`, `transitions`, `scrolling`) | **MotionSites** |
 | "Make it look like <url>" | That URL, straight into `capture.sh` | Awwwards category of that site |
@@ -48,8 +48,10 @@ Adapters, one per source:
    reference (see `board-synthesis.md`). A build that is recognisably one reference is a fail.
 6. **Screenshots stay local.** Third-party captures are study material. Suggest adding
    `.uxlab/refs/**/*.jpg` to `.gitignore`; never publish or deploy them.
-7. **The user curates.** Present the shortlist and let them keep 3-5. Art direction is a choice,
-   not a computation.
+7. **You curate, the user corrects.** Keep 3-5 yourself, as a spread, and show the wall with
+   what each reference lends and what was dropped. The user swaps what they disagree with.
+   Finding references is your job: search for them, or name one specific product in a closed
+   question ("would X serve as the reference for Y?").
 
 ## Running the scripts
 

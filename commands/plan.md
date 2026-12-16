@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Settle one feature before building: names, flow, surface, states and words.
+description: Settle one feature before building: the visual direction against real references, then names, flow, surface, states and words.
 argument-hint: "[feature]"
 disable-model-invocation: true
 ---

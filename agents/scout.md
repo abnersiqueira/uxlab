@@ -20,11 +20,14 @@ Plugin scripts: `UXLAB="${CLAUDE_PLUGIN_ROOT:-$(dirname "$(dirname "$(find ~/.cl
 2. Route (Awwwards / Mobbin / MotionSites) using the skill's routing table. Map the sector to
    real Awwwards tags from `awwwards-adapter.md`, and never invent a tag.
 3. Scout: `node "$UXLAB/scripts/awwwards.mjs" <tag> --awarded --limit 10 --out .uxlab/refs/awwwards-<tag>.json`
-   (reuse caches under 7 days). For Mobbin, load tools with ToolSearch `+mobbin`; if only auth
-   tools exist, return the sign-in step to the caller instead of guessing.
+   (reuse caches under 7 days). For Mobbin, load tools with ToolSearch `+mobbin`. When it is missing or only auth
+   tools exist, say so and source product screens from the web instead: search for the category's
+   leading products and collect their public pages that show the real interface at full size
+   (product pages, docs, changelogs, public demos).
 4. If the caller already chose picks, capture them in ONE call:
-   `"$UXLAB/scripts/capture.sh" --from <cache> --pick a,b,c`. Otherwise return the
-   shortlist and stop. Curation belongs to the user.
+   `"$UXLAB/scripts/capture.sh" --from <cache> --pick a,b,c`. Otherwise keep 3-5
+   yourself as a spread, capture them, and return the whole shortlist with the kept rows marked,
+   so the caller can swap one.
 5. After capture, Read desktop-0 and phone-0 for each site and flag bad captures (preloader,
    consent wall, blank WebGL).
 

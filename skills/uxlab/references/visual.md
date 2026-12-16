@@ -40,6 +40,9 @@ Defaults for layout, spacing, type, colour, surfaces and icons. The repo's token
 - `text-wrap: balance` on headings and `pretty` on descriptions. Truncate with `truncate` or `line-clamp-*` and keep the full value reachable (tooltip, expand, detail view).
 - Headings never skip levels. Card titles are real headings (shadcn `CardTitle`), not divs. Space above a heading exceeds the space below it.
 - Text aligns to the start. Load only the weights in use, with `font-display: swap`; set font smoothing once at the root.
+- Underline belongs to links. Emphasis on text that is not a link uses weight or colour, so an underline always means "clickable" ([Agents with Taste](https://emilkowal.ski/ui/agents-with-taste)).
+- Emphasis in the interface is bold. Italic stays for citations and spoken stress inside prose (same source).
+- A cut-off is made by CSS (`text-overflow: ellipsis`, `line-clamp`), which follows the container; a typed `...` stays where it was typed (same source).
 
 ## Colour and tokens
 
@@ -81,6 +84,7 @@ Defaults for layout, spacing, type, colour, surfaces and icons. The repo's token
 - A 2px rail marks state: the active nav item, the selected conversation, a timeline. On cards, alerts and callouts, state and category travel as a badge with icon and label.
 - Scrollbars: theme the colour (`scrollbar-color`) and use `scrollbar-gutter: stable` where content toggles scrolling; scrolling behaviour stays native.
 - Grid or dot backgrounds belong to real canvases (flow builder, maps): sharp, full-bleed, no vignette.
+- A fade to transparent (the scroll edge of a list, a truncated block) uses several colour stops placed along an ease curve; two stops leave a visible edge ([ui-cheatsheet](https://github.com/emilkowalski/skills/blob/main/ui-cheatsheet.md)).
 
 ## Icons
 

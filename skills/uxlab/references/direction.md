@@ -1,0 +1,125 @@
+# Direction
+
+How a screen looks is a decision, and this reference makes it: before the build, from real screens, and again after the build, against those same screens. It runs for every T2 Build and every Redesign. T0, T1, Change and Polish inherit the direction the screen already has.
+
+The **wall** is 3 to 5 real product screens, captured this session, that the finished screen must stand next to. Everything here is judged against the wall, never against memory or a general idea of "clean".
+
+You find, capture, propose and recommend. The user reacts to things they can see: a reading, a wall, directions, a result.
+
+| # | Stage | Leaves behind | The user |
+|---|---|---|---|
+| 1 | Look | `.uxlab/refs/_before/`, the `Diagnóstico:` line | corrects the reading |
+| 2 | Talk | the job, what is weak, what stays | answers, one question at a time |
+| 3 | Wall | `.uxlab/refs/board.md`, `board.json` | swaps a reference or lets it stand |
+| 4 | Directions | a prototype surface with named variants | picks, combines or rejects all |
+| 5 | Thesis | `## Visual thesis` in `.uxlab/features/<slug>.md` | approves the brief |
+| 6 | Critique | `.uxlab/refs/_build/critique-<date>.md` | sees before, after and the wall |
+| 7 | Learn | rules in DESIGN.md's decision log | approves each rule |
+
+Stages 1 to 5 belong to `plan`, stage 6 closes `build`, stage 7 closes the job.
+
+## 1. Look
+
+A screen that exists gets captured before anyone has an opinion about it:
+
+```bash
+PW=<uxlab plugin root>/scripts/pw.sh
+$PW validate shots <url> --name <slug>-before --out .uxlab/refs/_before   # --auth .uxlab/auth.json behind a login
+```
+
+Read the screenshots, then write one line:
+
+`Diagnóstico: <acabamento | conceito> · <the evidence, something the user can point at on the capture>`
+
+- **Acabamento** (finish): the right thing leads and the structure serves the job; spacing, alignment, states, contrast or consistency are off. The job is Polish. Leave this reference.
+- **Conceito** (concept): the wrong thing leads, everything carries the same weight, the layout fights the task, or the density is wrong for the persona. The job is Redesign. Continue.
+
+"Melhorar", "está fraco", "deixa mais bonito" say nothing about which one it is; the capture does. A new screen has nothing to capture: capture the two existing screens closest to it, so the directions start from what the product already looks like.
+
+Without a running app, read the code and mark the reading *inferred*.
+
+**Done when** the line is written and names evidence the user can check.
+
+## 2. Talk
+
+One question at a time, and only a question whose answer changes what gets built and that neither the request nor the repo answers. Everything else is a proposal with its reason, which the user corrects. Build each question on their last answer; play each part back in their words before moving on.
+
+Ground to cover, as conversation, never as a form: what the person came to this screen to do, what feels weak today in their own words, what must stay as it is, and what would make the result a failure even if it works.
+
+**References are yours to find.** Search first. When a specific product would settle a choice, name it in a closed question: "O Linear serve de referência para a densidade desta lista?" The user's answer to that is a yes, a no, or another name.
+
+**Done when** you can state the job, what is weak and what stays, and the user has confirmed or corrected that statement.
+
+## 3. Wall
+
+Dispatch the `scout` agent with the job statement (inline: `uxlab/recipes/inspo`). The source depends on what is connected:
+
+| Available | Source for a product screen |
+|---|---|
+| A URL or product the user named | That, straight into capture, plus peers from its category |
+| Mobbin MCP | `reference-intelligence/mobbin-adapter` |
+| Neither | Search the web for the category's leading products and capture their public pages that show the real interface at full size: product pages, docs, changelogs, public demos, templates |
+
+8 to 12 candidates, then keep 3 to 5 **yourself**, as a spread: one for what leads, one for density, one for the detail that gives the product its character. Capture them in one call (`$PW capture`, or `scripts/capture.sh`) and look at the screenshots before reading the numbers. The `art-director` agent turns them into `board.md` and `board.json` (inline: `reference-intelligence/board-synthesis`).
+
+Show the wall: each kept reference with the one trait it lends, what was dropped and why, and the direction in three lines. Then go on. The user swaps a reference when they disagree; saying nothing lets it stand.
+
+A capture that hits a login wall, a consent wall or a dead page is reported by name and dropped. With fewer than two references left, the direction is **uncalibrated**: say so here, in the thesis and in the gate report, and grade stage 6 on the scoring framework alone.
+
+**Done when** `board.json` exists and the wall has been shown with its source.
+
+## 4. Directions
+
+Three directions, rendered, with the same real data at the same size, behind a picker: follow `vendor/prototype/SKILL.upstream.md` and copy its `PICKER.md` as written. The prototype surface is isolated; production code stays untouched until the pick.
+
+- Each direction moves on a **named axis**: what leads, how the screen divides into work areas, density, the navigation model. Three colour treatments of one layout are one direction.
+- Names say the idea ("Fila primeiro", "Painel denso", "Uma coluna"), never A, B, C.
+- In a Redesign, the current screen sits in the picker as the first entry.
+- One direction is deliberately **bolder** than the house rules would produce, and says what it would add to the system.
+- Every direction is one you would defend shipping, on the repo's tokens, with long names, empty fields and real counts in the data.
+
+Recommend one and tie the reason to the job. Give each a line: when it wins, what it costs. **Stop: the user picks, combines ("a fila do primeiro com o cabeçalho do terceiro") or rejects all three.** A rejection is a new round diverging around what they reacted to, not three more of the same.
+
+No dev server: one self-contained HTML file. No browser at all: text sketches, marked as sketches. A design tool the repo already uses (`toolchain.md`) may hold the directions instead of code.
+
+**Done when** the user has picked and the prototype surface is deleted, or kept at their request.
+
+## 5. Thesis
+
+Append to the brief in `.uxlab/features/<slug>.md`:
+
+```markdown
+## Visual thesis
+- Leads: <the one element that takes the emphasis, and what recedes for it>
+- Structure: <how the screen divides; what stays fixed and what scrolls>
+- Density: <persona posture → row height and type step>
+- Borrowed: <trait> from <reference slug>; one per reference at most
+- Signature: <the one move, or none>
+- System: <each token or component the direction needs and the system lacks, or none>
+- Rejected: <what the directions and the wall ruled out, with the reason>
+```
+
+Every `System:` entry is a product-wide change: it goes through System mode and DESIGN.md's decision log before any screen uses it.
+
+The brief with its thesis is the design document. When the feature continues into an implementation plan, the planner receives this file.
+
+**Done when** every line is filled and the user approved the brief.
+
+## 6. Critique
+
+Before the user sees the build, it goes on the wall.
+
+1. Capture the build with the same script the references used: `$PW capture <url> --out .uxlab/refs/_build`.
+2. Dispatch the `critic` agent (inline: `uxlab/recipes/grade`). It scores the build and the best reference on the same ten dimensions and routes each fix.
+3. Read the thesis against the render, line by line: does the element named in `Leads:` win the first glance at 1440 and at 390; is each borrowed trait visible; did anything in `Rejected:` come back.
+4. Fix execution findings and capture again. Two rounds at most. A direction finding goes back to stage 4 with the user.
+
+Then show, in this order: the before capture, the after capture, the best reference beside it, the score with its delta per dimension, and what remains with the reason.
+
+**Done when** the verdict is *clears the wall*, or the report lists every remaining gap with its severity.
+
+## 7. Learn
+
+Each correction the user made during the job is taste the next session lacks. Follow `vendor/learn-taste/SKILL.upstream.md`: collect the corrections, generalise each to the narrowest rule that would have prevented it on a different component, propose them with their why, and write the approved ones to DESIGN.md's decision log, as a check where code can catch the violation.
+
+**Done when** every correction is a written rule, a check, or skipped with its reason.

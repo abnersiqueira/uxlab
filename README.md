@@ -35,7 +35,7 @@ Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+ and Googl
 |---|---|
 | `/uxlab:init` | Once per repo: reads the design system and records the contract. With no system yet, it locks a visual style first |
 | `/uxlab:audit` | An existing screen or repo: severity-ranked findings, no edits |
-| `/uxlab:plan` | Before each feature: names, flow, surface, states, words |
+| `/uxlab:plan` | Before each feature or redesign: the visual direction (references found and captured by the agent, three directions to pick from), then names, flow, surface, states, words |
 | `/uxlab:build` | Create or change a screen or component. Polish mode runs the whole-app pass |
 | `/uxlab:harden` | Render every state, stress the worst cases, remove layout shift, review the diff |
 | `/uxlab:ship` | The gate and its verdict before merge |
@@ -50,10 +50,11 @@ With no design system, `init` and `recipes/style` end by locking a closed vocabu
 ### Harden
 
 ```text
-/uxlab:harden                 states → break → layout-shift → change-review
+/uxlab:harden                 states → break → layout-shift → interrupt → change-review
 /uxlab:harden states          every state of the screen, rendered
 /uxlab:harden break           one component under worst-case content, on a page of its own
 /uxlab:harden layout-shift    every route at phone and desktop width, throttled, before/after video
+/uxlab:harden interrupt       every animation in the change, interrupted halfway
 /uxlab:harden review          what the diff made worse
 ```
 

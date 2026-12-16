@@ -17,6 +17,9 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | Explore screen-level directions, compare models, style from a reference URL | `superdesign:superdesign` | Gated, below |
 | Measure a reference screen or site, extract its tokens | `design-analysis` | Skill, run as noted below |
 | Mobile web or PWA "feels wrong on the phone" pass | mobile-native | Read `vendor/mobile-native/SKILL.upstream.md` |
+| Several directions of one screen behind a picker, one at a time, full size | prototype | `uxlab/direction` stage 4 (reads `vendor/prototype/SKILL.upstream.md` and `vendor/prototype/PICKER.md`) |
+| The user's design corrections turned into DESIGN.md rules | learn-taste | `uxlab/direction` stage 7 (reads `vendor/learn-taste/SKILL.upstream.md`) |
+| An animation that jumps, restarts or swallows clicks when interrupted | interrupt-ui | `uxlab/harden/interrupt` (reads `vendor/interrupt-ui/SKILL.upstream.md`) |
 | Content that moves after it appears, CLS, "the button jumped" | fix-layout-shift | `uxlab/harden/layout-shift` (runs `vendor/fix-layout-shift/` from `~/.cache/uxlab/tools`) |
 | React Native / Expo motion | `animate-expo` | Skill |
 | Landing pages, marketing sites, checkout, pricing pages, positioning | `antiwebslop`, `frontend-design`, `revenue-centric-design` | Out of this hub's scope |

@@ -64,6 +64,11 @@ Anything above 300ms on a work surface needs a stated reason.
 - Input is never locked during a transition. A closing sheet the user grabs follows the finger.
 - Animate from the on-screen value, never from the target, so nothing jumps. Stagger never blocks interaction.
 
+## Reveals with clip-path
+
+- `clip-path: inset()` reveals without moving layout. A scroll-progress line is one full-length element whose bottom inset runs from 100% to 0% with scroll progress ([The Magic of Clip Path](https://emilkowal.ski/ui/the-magic-of-clip-path)).
+- A theme-switch reveal renders the element a second time in the other theme, stacked on top, and animates that copy's `clip-path` (same source). Mark the copy `aria-hidden` and `inert`.
+
 ## Springs and drag
 
 - Default spring: critically damped, Motion `{ type: "spring", bounce: 0, duration: 0.3 }` (0.4 for larger moves). Bounce up to 0.2 only after a flick carried momentum, or in a rare delight moment; never on menus, dialogs, dropped cards or nodes.
@@ -73,6 +78,9 @@ Anything above 300ms on a work surface needs a stated reason.
 - Rubber-band past the edges instead of a hard stop.
 - `touch-action: none` only on surfaces that own every axis (the React Flow canvas); `pan-y` on horizontal carousels.
 - Set `transform` on the dragged element itself, never through a parent CSS variable.
+- A sheet with scrollable content drags only while that content is scrolled to its top, and ignores drag for about 100ms after the content gets back there, so a scroll that reaches the top does not turn into a dismissal ([Building a Drawer Component](https://emilkowal.ski/ui/building-a-drawer-component)).
+- A sheet holding an input follows the virtual keyboard through a `visualViewport` resize listener that sets the sheet's height and position; the browser's own scroll-into-view is turned off for it (same source).
+- Safari cannot transition `theme-color` and ignores alpha in it. To dim the browser bar with an overlay, precompute the opaque blend of overlay over background and step the meta tag (about 50 steps over the sheet's duration, on the sheet's own curve) (same source).
 
 ## Lists, tabs, numbers, charts
 
@@ -101,6 +109,7 @@ Anything above 300ms on a work surface needs a stated reason.
 ## Sonner and toasts
 
 - Sonner's own motion stays as shipped. Custom toasts: 300ms in, 250ms out, ease-out, entering and leaving through the same edge, padded by `env(safe-area-inset-bottom)`.
+- A hand-built toast stack: collapsed, each toast sits at gap × index, scales down by 0.05 × index and takes the front toast's height; expanded, each sits at the sum of the heights before it plus the gaps ([Building a Toast Component](https://emilkowal.ski/ui/building-a-toast-component)).
 
 ## Motion review checklist
 

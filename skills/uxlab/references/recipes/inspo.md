@@ -24,16 +24,17 @@ Read, if present: `.uxlab/brief.json`, `.uxlab/style.json`, and an existing
 `.uxlab/refs/board.json`. If a board exists and is under 30 days old, ask: **refresh**,
 **extend**, or **keep**.
 
-If nothing says what is being built, ask exactly two questions:
-1. What is it, and what is the ONE action a visitor should take?
-2. What sector and mood? Use the user's own words.
+If nothing says what is being built, read it from the repo (PRODUCT.md, the README, the routes) and state
+it in one line. Ask only what the repo cannot answer: what it is, and the ONE action a person should take.
 
 ## Step 1 — Route
 
 Use the routing table in `references-and-sectors/reference-intelligence`:
 - **Site, landing page or brand** → Awwwards. Pick 1-2 tags from the sector → tag map in
   `reference-intelligence/references/awwwards-adapter.md` (always `--awarded` on tags), plus `sotd` for recency.
-- **App screen or flow** → Mobbin MCP (`reference-intelligence/references/mobbin-adapter.md`). Authenticate first if needed.
+- **App screen or flow** → Mobbin MCP (`reference-intelligence/references/mobbin-adapter.md`) when it is connected.
+  Otherwise search the web for the category's leading products and collect their public pages that show
+  the real interface at full size (product pages, docs, changelogs, public demos, templates).
 - **Motion-led** → also search MotionSites (`reference-intelligence/references/motionsites-adapter.md`).
 - **URLs given** → capture those directly, and still pull 3-5 Awwwards peers from their category.
 
@@ -55,8 +56,9 @@ Present 8-12 candidates in one table:
 | # | Site / App | Source | Award · score | Tags / platform | Why it's here (one line) |
 ```
 
-Ask the user to keep **3-5**. Put your recommended picks first and recommend a *spread*:
-different strengths, not five versions of the same site.
+Keep **3-5** yourself, as a *spread*: different strengths, not five versions of the same site.
+Mark the kept rows and go on to the capture. The user swaps a pick when they disagree;
+finding the references stays with you.
 
 ## Step 4 — Capture
 
