@@ -6,7 +6,7 @@ The uxlab hub began on 2026-10-29 as product-ui: every installed design, UI and 
 
 The 19 skills below are pinned in `skills/uxlab/vendor/<name>/` with their SKILL.md renamed `SKILL.upstream.md`, so no agent loads them as skills. `vendor/SOURCES.json` records each one's upstream git source, license and tree hash.
 
-- Emil Kowalski, MIT (`licenses/emil-kowalski-MIT.txt`): emil-design-eng, apple-design, animate, animation-vocabulary, improve-animations, find-animation-opportunities, mobile-native, fix-layout-shift
+- Emil Kowalski, MIT (`licenses/emil-kowalski-MIT.txt`): emil-design-eng, apple-design, animate, animation-vocabulary, improve-animations, find-animation-opportunities, mobile-native, fix-layout-shift, interrupt-ui, learn-taste, prototype
 - Jakub Krehel, MIT (`licenses/krehel-MIT.txt`): better-ui, better-motion, better-colors, better-typography, better-layout, better-interface, better-writing, better-accessibility
 - Vercel Labs, MIT (`licenses/product-ui-vendor/web-interface-guidelines.LICENSE`): web-design-guidelines
 - ibelick, MIT (declared in its SKILL.md): ui-skills-root

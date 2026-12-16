@@ -7,7 +7,7 @@ Follow `vendor/fix-layout-shift/SKILL.upstream.md` (phases 1-6, hard rules, repo
 
 ## Run the recorder through pw.sh
 
-Measurement uses upstream's `scripts/shifts.cjs` unchanged, through uxlab's `scripts/pw.sh`: `playwright-core` from `~/.cache/uxlab/tools` (never the project's `package.json`) and a clean context of the installed Chrome. From the project root:
+Measurement uses the recorder upstream shipped until commit `f2a50de`, `scripts/shifts.cjs`, kept here unchanged, through uxlab's `scripts/pw.sh`: `playwright-core` from `~/.cache/uxlab/tools` (never the project's `package.json`) and a clean context of the installed Chrome. From the project root:
 
 ```bash
 PW=<uxlab plugin root>/scripts/pw.sh
