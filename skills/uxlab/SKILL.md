@@ -21,7 +21,7 @@ Notation: `domain/name` is `references/name.md` of the `uxlab:domain` skill, and
 |---|---|---|---|
 | `init` | Once per repo | Step 2. Save the contract to `.uxlab/contract.md`. Offer to draft a missing DESIGN.md (`uxlab/system`) or PRODUCT.md from the code, and `uxlab/recipes/style` then `uxlab/recipes/tokens` when the repo has no system at all | `uxlab/recipes/palette`, `uxlab/recipes/type`, `uxlab/recipes/dark` |
 | `audit` | Existing screen or repo, no edits | Steps 1 and 2, then the gate's review mode | `uxlab/recipes/audit`, `uxlab/recipes/a11y`, `uxlab/recipes/ai-audit`, `ux-evaluation` |
-| `plan` | Before each T2 feature and every Redesign | `references/direction.md` stages 1 and 2 (look, talk), the `ux-pass` skill, direction stages 3 to 5 (wall, directions, thesis), then Step 3. Save the brief to `.uxlab/features/<slug>.md` | `uxlab/recipes/inspo`, `layout-and-flows`, `ux-research` |
+| `plan` | Before each T2 Build and every Redesign (the direction stages), and before a T2 Change (`ux-pass` and Step 3 alone) | `references/direction.md` stages 1 and 2 (look, talk), the `ux-pass` skill, direction stages 3 to 5 (wall, directions, thesis), then Step 3. Save the brief to `.uxlab/features/<slug>.md` | `uxlab/recipes/inspo`, `layout-and-flows`, `ux-research` |
 | `build` | Implementation | Step 4 and the mode notes. A T2 Build or Redesign reaches the user only after `references/direction.md` stage 6 (critique) | `uxlab/recipes/screen`, `component`, `form`, `nav`, `onboard`, `responsive`, `animate`; `fix` and `remix` for Polish |
 | `harden` | Built, not yet reviewed | In order, skipping what the tier skips: `uxlab/harden/states`, `uxlab/harden/break`, `uxlab/harden/layout-shift`, `uxlab/harden/interrupt`, `uxlab/harden/change-review`. A first argument of `states`, `break`, `layout-shift`, `interrupt` or `review` runs that one alone | The `better-*` owner of each break |
 | `ship` | Before merge | Step 5 at the job's tier, ending in the verdict | `uxlab/recipes/qa` against a spec, `uxlab/recipes/grade` when `.uxlab/refs/board.json` exists, `uxlab/recipes/preflight` for a launch |
@@ -66,12 +66,12 @@ Classify the request, then write one line before working:
 | Build | New screen, flow or component | Yes |
 | Change | Modify an existing screen or component | Yes |
 | Polish | Quality pass on what exists, same concept | Yes |
-| Redesign | The concept is weak: "redesenhar", "está fraco", "não gostei" | Yes |
+| Redesign | The concept is weak: "redesenhar", "refazer", or a capture that shows it | Yes |
 | Review | Critique, audit, "o que está ruim aqui" | No, unless asked |
 | System | Tokens, shared UI primitives, DESIGN.md | Yes |
 | Explore | Alternatives or directions before building | Sketches and design tools |
 
-"Melhorar" alone names neither Polish nor Redesign: `references/direction.md` stage 1 reads it from a capture. Redesign is always T2.
+"Melhorar", "está fraco" or "deixa mais bonito" alone name neither Polish nor Redesign: `references/direction.md` stage 1 reads it from a capture. Redesign is always T2.
 
 Tiers: **T0** trivial (copy tweak, token rename, no layout or state change) · **T1** one component, no new flow · **T2** a screen, a flow, or a shared design-system component.
 
@@ -189,7 +189,7 @@ T1 work usually needs one or two of these; T2 loads whatever its brief touches. 
 ## Mode notes
 
 - **Review**: no edits unless asked. Run the gate's review mode: verdict and method line, findings ranked P0–P3 with evidence, every P0 and P1 listed, a headline of the top 3–5, then an effort/reward triage.
-- **Polish**: classify each drift (missing token, one-off component, conceptual mismatch, local defect) and fix it at the narrowest level. If the concept itself is wrong, say so and move to Redesign on the user's word rather than smuggling one in. A whole-app pass (weekly, or before a launch) runs in this order: `break-ui` (worst-case data) → `uxlab/harden/layout-shift` → `vendor/mobile-native/` → `review-animations` → `uxlab/harden/interrupt` → `vendor/emil-design-eng/` (Before / After / Why) → `taste` `refine` → `ship`.
+- **Polish**: classify each drift (missing token, one-off component, conceptual mismatch, local defect) and fix it at the narrowest level. If the concept itself is wrong, say so and move to Redesign, which the user can turn back, rather than smuggling one in. A whole-app pass (weekly, or before a launch) runs in this order: `break-ui` (worst-case data) → `uxlab/harden/layout-shift` → `vendor/mobile-native/` → `review-animations` → `uxlab/harden/interrupt` → `vendor/emil-design-eng/` (Before / After / Why) → `taste` `refine` → `ship`.
 - **Redesign**: the screen keeps its job and its data; its composition is open. Run `plan` in full. The current screen is captured first and stays in the picker as the baseline, and the result is shown as before and after against the wall.
 - **Change**: touch only the named target and add no colour, font, radius, shadow or primitive the surface does not already own. When the system cannot express the request, ask, naming the exact addition and its job.
 - **Explore**: alternatives keep the visual system fixed and differ in navigation model, how work areas divide the screen, which data leads, and density; three options, recognisably different at thumbnail size, rendered behind a picker as `references/direction.md` stage 4 describes. Without tools, sketch them in text or HTML. Tools per `toolchain.md`: Superdesign only when the user asks for directions, a model comparison or a reference URL, Pencil for the chosen direction's source of truth. Never Pencil and Superdesign on the same screen at the same time.

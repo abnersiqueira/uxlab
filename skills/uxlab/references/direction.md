@@ -1,6 +1,6 @@
 # Direction
 
-How a screen looks is a decision, and this reference makes it: before the build, from real screens, and again after the build, against those same screens. It runs for every T2 Build and every Redesign. T0, T1, Change and Polish inherit the direction the screen already has.
+How a screen looks is a decision, and this reference makes it: before the build, from real screens, and again after the build, against those same screens. It runs for every T2 Build and every Redesign. T0 and T1 jobs, and every Change and Polish at any tier, skip it: they inherit the direction the screen already has.
 
 The **wall** is 3 to 5 real product screens, captured this session, that the finished screen must stand next to. Everything here is judged against the wall, never against memory or a general idea of "clean".
 
@@ -31,8 +31,8 @@ Read the screenshots, then write one line:
 
 `Diagnóstico: <acabamento | conceito> · <the evidence, something the user can point at on the capture>`
 
-- **Acabamento** (finish): the right thing leads and the structure serves the job; spacing, alignment, states, contrast or consistency are off. The job is Polish. Leave this reference.
-- **Conceito** (concept): the wrong thing leads, everything carries the same weight, the layout fights the task, or the density is wrong for the persona. The job is Redesign. Continue.
+- **Acabamento** (finish): the right thing leads and the structure serves the job; spacing, alignment, states, contrast or consistency are off. The job is Polish. Leave this reference. A user who asked for a redesign by name gets the reading in one line and the Redesign they asked for.
+- **Conceito** (concept): the wrong thing leads, everything carries the same weight, the layout fights the task, or the density is wrong for the persona. The job is Redesign. Say so in one line and continue; the user's "não, só acabamento" turns it back into Polish.
 
 "Melhorar", "está fraco", "deixa mais bonito" say nothing about which one it is; the capture does. A new screen has nothing to capture: capture the two existing screens closest to it, so the directions start from what the product already looks like.
 
@@ -57,10 +57,10 @@ Dispatch the `scout` agent with the job statement (inline: `uxlab/recipes/inspo`
 | Available | Source for a product screen |
 |---|---|
 | A URL or product the user named | That, straight into capture, plus peers from its category |
-| Mobbin MCP | `reference-intelligence/mobbin-adapter` |
+| Mobbin MCP | `references-and-sectors/reference-intelligence`, file `reference-intelligence/mobbin-adapter.md` |
 | Neither | Search the web for the category's leading products and capture their public pages that show the real interface at full size: product pages, docs, changelogs, public demos, templates |
 
-8 to 12 candidates, then keep 3 to 5 **yourself**, as a spread: one for what leads, one for density, one for the detail that gives the product its character. Capture them in one call (`$PW capture`, or `scripts/capture.sh`) and look at the screenshots before reading the numbers. The `art-director` agent turns them into `board.md` and `board.json` (inline: `reference-intelligence/board-synthesis`).
+8 to 12 candidates, then keep 3 to 5 **yourself**, as a spread: one for what leads, one for density, one for the detail that gives the product its character. Capture them in one call (`$PW capture`, or `scripts/capture.sh`) and look at the screenshots before reading the numbers. The `art-director` agent turns them into `board.md` and `board.json` (inline: `references-and-sectors/reference-intelligence`, file `reference-intelligence/board-synthesis.md`).
 
 Show the wall: each kept reference with the one trait it lends, what was dropped and why, and the direction in three lines. Then go on. The user swaps a reference when they disagree; saying nothing lets it stand.
 
@@ -75,7 +75,7 @@ Three directions, rendered, with the same real data at the same size, behind a p
 - Each direction moves on a **named axis**: what leads, how the screen divides into work areas, density, the navigation model. Three colour treatments of one layout are one direction.
 - Names say the idea ("Fila primeiro", "Painel denso", "Uma coluna"), never A, B, C.
 - In a Redesign, the current screen sits in the picker as the first entry.
-- One direction is deliberately **bolder** than the house rules would produce, and says what it would add to the system.
+- One direction is deliberately **bolder** than the house rules would produce, and says what it would add to the system. A plain Explore, outside a Redesign, keeps the system fixed and skips this one.
 - Every direction is one you would defend shipping, on the repo's tokens, with long names, empty fields and real counts in the data.
 
 Recommend one and tie the reason to the job. Give each a line: when it wins, what it costs. **Stop: the user picks, combines ("a fila do primeiro com o cabeçalho do terceiro") or rejects all three.** A rejection is a new round diverging around what they reacted to, not three more of the same.
@@ -86,7 +86,7 @@ No dev server: one self-contained HTML file. No browser at all: text sketches, m
 
 ## 5. Thesis
 
-Append to the brief in `.uxlab/features/<slug>.md`:
+Write this block into `.uxlab/features/<slug>.md`, creating the file; Step 3 of the hub writes the rest of the brief around it:
 
 ```markdown
 ## Visual thesis
