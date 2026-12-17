@@ -12,12 +12,12 @@
         "skillPath": "skills/animate/SKILL.md",
         "skillFolderHash": "a92e36f28d741aee4ff77d1a001300d7e86e07fe",
         "updatedAt": "2026-09-25T20:08:17.423Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 2,
       "treeSha256": "eb836e20cbbb52fb110198b2d815e991d3974749d544a3955ad2051266cba36b",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "animation-vocabulary": {
       "group": "motion-interaction",
@@ -29,12 +29,12 @@
         "skillPath": "skills/animation-vocabulary/SKILL.md",
         "skillFolderHash": "d49565744427887a1f719de1ceee04d941d4e681",
         "updatedAt": "2026-09-25T20:08:17.426Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "6c2de7f4126c87c69e270a9a1dfa48764ee6a60e092b156a0925ec35104ea74f",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "anti-ui-slop": {
       "group": "process-review",
@@ -59,12 +59,12 @@
         "skillPath": "skills/apple-design/SKILL.md",
         "skillFolderHash": "cd509ae729c86487d352e17a26651217a4c25711",
         "updatedAt": "2026-09-25T20:08:17.427Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "e44c120897bbdfb75f1625b93a59a439472c3b71afbd06a57dac1233a6e30b4d",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "better-accessibility": {
       "group": "ux-accessibility",
@@ -204,12 +204,12 @@
         "skillPath": "skills/emil-design-eng/SKILL.md",
         "skillFolderHash": "db7a20dc1d8ad26a0307dcb45ebc79fc372f5c69",
         "updatedAt": "2026-09-25T20:08:17.428Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "43248a2940206f1b9a2074b0416539a1f53b42943647d383d060f02dc799b5dd",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "find-animation-opportunities": {
       "group": "motion-interaction",
@@ -221,12 +221,12 @@
         "skillPath": "skills/find-animation-opportunities/SKILL.md",
         "skillFolderHash": "e6443880f38e33cf78e5d678471eed35e8566763",
         "updatedAt": "2026-09-25T20:08:17.428Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "8162dda54b3dfef95244c130ceef9bf2ddb0aab0aeeca620d4e6b18cb0f87a97",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "improve-animations": {
       "group": "motion-interaction",
@@ -238,12 +238,12 @@
         "skillPath": "skills/improve-animations/SKILL.md",
         "skillFolderHash": "cf1f7aabac34c08f2cf833f039fa99af2f415183",
         "updatedAt": "2026-09-25T20:08:17.429Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 3,
-      "treeSha256": "c9b60bdb4c666f41586682bc36c043c07af4368f0a0c66b7d2e67722d9788898",
-      "syncedAt": "2026-12-15"
+      "treeSha256": "98aea687d8c6f2eca0083dbed44d775facbcbe433785876d86352c18f6664163",
+      "syncedAt": "2026-12-17"
     },
     "mobile-native": {
       "group": "motion-interaction",
@@ -255,12 +255,12 @@
         "skillPath": "skills/mobile-native/SKILL.md",
         "skillFolderHash": "fdad6e6e91d8bbfda7164c7027269a8389dbadcd",
         "updatedAt": "2026-09-25T20:08:17.429Z",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "9d8d07aaacf5c5dc0b3a2a5c3be393df001b3033aa274058bf7312a808513210",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "ui-skills-root": {
       "group": "process-review",
@@ -294,12 +294,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/emilkowalski/skills.git",
         "skillPath": "skills/fix-layout-shift/SKILL.md",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 3,
       "treeSha256": "291e9d8ab723728b2b8542e5aac02402aeda6a5c79e4d47f0cd24a5b4c173ab3",
-      "syncedAt": "2026-12-15",
+      "syncedAt": "2026-12-17",
       "kept": {
         "scripts/shifts.cjs": "from upstream f2a50de; deleted upstream later, still run by scripts/pw.sh shifts. `skillsctl sync --apply` removes it: restore it afterwards."
       }
@@ -312,12 +312,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/emilkowalski/skills.git",
         "skillPath": "skills/interrupt-ui/SKILL.md",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "44ec56ecd8f08087ed8f4e03ff2b2a1cd9528ff296127aea150ea604bf39f524",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "learn-taste": {
       "group": "motion-interaction",
@@ -327,12 +327,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/emilkowalski/skills.git",
         "skillPath": "skills/learn-taste/SKILL.md",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 1,
       "treeSha256": "0aae7542b8d8447a720b55d399308248dbdd00f4dcdcdd077d2b05106f46960a",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-17"
     },
     "prototype-picker": {
       "group": "motion-interaction",
@@ -342,13 +342,28 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/emilkowalski/skills.git",
         "skillPath": "skills/prototype/SKILL.md",
-        "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
       },
       "license": "MIT",
       "files": 2,
       "treeSha256": "0fe419ccbefb86aeafb7425cdb874662c197f1b65d17e1dae2a05c0c93475c5f",
-      "syncedAt": "2026-12-15",
+      "syncedAt": "2026-12-17",
       "note": "Folder renamed from upstream's `prototype` so skillsctl does not archive an unrelated installed skill with that name."
+    },
+    "ui-research": {
+      "group": "research",
+      "installedFrom": null,
+      "upstream": {
+        "source": "emilkowalski/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/emilkowalski/skills.git",
+        "skillPath": "skills/ui-research/SKILL.md",
+        "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+      },
+      "license": "MIT",
+      "files": 1,
+      "treeSha256": "4ec6f54d5873d9902e8a769cf81f9aacf5cdcd8c3404047406ca136127c52954",
+      "syncedAt": "2026-12-17"
     }
   }
 }

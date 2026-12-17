@@ -66,7 +66,11 @@ Show the wall: each kept reference with the one trait it lends, what was dropped
 
 A capture that hits a login wall, a consent wall or a dead page is reported by name and dropped. With fewer than two references left, the direction is **uncalibrated**: say so here, in the thesis and in the gate report, and grade stage 6 on the scoring framework alone.
 
-**Done when** `board.json` exists and the wall has been shown with its source.
+The wall shows how the references look. For how they behave and why, follow `vendor/ui-research/SKILL.upstream.md` on the same job, with its mix of sources: two or three products known for this, one from somewhere else with the same problem (a native app, the OS, a physical object), one open-source implementation, and the accessibility pattern. Use each one through its list (before and after, states, input, motion, words, what is missing) and sort what you find into *everyone does it*, *they're split* and *only one does it*. Every finding says how you know it: measured, read in source, documented, or seen in a screenshot; memory says where to look, never what was seen. Save the findings table to `.uxlab/refs/research.md`.
+
+The three piles feed stage 4: a convention is what a bold variation breaks, with its reason in one sentence; a split names the axis variations differ on; the outsider's idea is where the furthest variation starts.
+
+**Done when** `board.json` and `research.md` exist and the wall has been shown with its source.
 
 ## 4. Directions
 
@@ -77,7 +81,7 @@ That many directions, rendered, with the same real data at the same size, behind
 - Each direction moves on a **named axis**: what leads, how the screen divides into work areas, density, the navigation model. Three colour treatments of one layout are one direction.
 - Names say the idea ("Fila primeiro", "Painel denso", "Uma coluna"), never A, B, C.
 - In a Redesign, the current screen sits in the picker as the first entry.
-- Variations are **bold**: each one breaks a convention the category takes for granted, and says which ("settings as one searchable page instead of tabs", "the table becomes a timeline", "the form is a conversation"). Start from the job and the wall's best trait, never from the current layout. A variation that could be described as "the current screen, tidier" is cut and replaced.
+- Variations are **bold**: each one breaks a convention the category takes for granted, one that `research.md` lists under *everyone does it*, and says which ("settings as one searchable page instead of tabs", "the table becomes a timeline", "the form is a conversation"). Start from the job and the wall's best trait, never from the current layout. A variation that could be described as "the current screen, tidier" is cut and replaced.
 - The safe version is the baseline, never a variation: the current screen in a Redesign, the conventional layout for a new screen. It sits first in the picker so every variation is judged against it.
 - Bold in composition, structure, density, interaction model and emphasis. A variation that needs something the system lacks (a type size, a surface, a motion) uses it and names it as a system addition. Accessibility, the repo's tokens for everything else, and real worst-case data hold in every variation.
 - At least one variation goes further than you expect the user to accept, labelled as such: it is there to show where the edge is.
