@@ -72,7 +72,7 @@ A capture that hits a login wall, a consent wall or a dead page is reported by n
 
 Open with one closed question, through the question tool when there is one: **"Quer variações desta tela? Quantas?"**, offering 3 (recommended), 2, 5, and none. A request that already gave the number skips the question. *None* builds the one direction you would recommend, stated in two lines first, and goes on to the thesis.
 
-That many directions, rendered, with the same real data at the same size, behind a picker: follow `vendor/prototype/SKILL.upstream.md` and copy its `PICKER.md` as written. The prototype surface is isolated; production code stays untouched until the pick.
+That many directions, rendered, with the same real data at the same size, behind a picker: follow `vendor/prototype-picker/SKILL.upstream.md` and copy its `PICKER.md` as written. The prototype surface is isolated; production code stays untouched until the pick.
 
 - Each direction moves on a **named axis**: what leads, how the screen divides into work areas, density, the navigation model. Three colour treatments of one layout are one direction.
 - Names say the idea ("Fila primeiro", "Painel denso", "Uma coluna"), never A, B, C.

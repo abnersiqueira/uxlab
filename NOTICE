@@ -85,6 +85,6 @@ emilkowalski/skills, skills/interrupt-ui, skills/learn-taste, skills/prototype
 https://github.com/emilkowalski/skills
 Copyright (c) Emil Kowalski, licensed under the MIT License.
 Vendored unchanged in skills/uxlab/vendor/ (SKILL.md renamed SKILL.upstream.md)
-at upstream commit 8660ace. skills/uxlab/references/harden/interrupt.md and
+at upstream commit 8660ace. prototype is vendored as prototype-picker. skills/uxlab/references/harden/interrupt.md and
 skills/uxlab/references/direction.md adapt them to the uxlab stages.
 

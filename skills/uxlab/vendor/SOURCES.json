@@ -334,7 +334,7 @@
       "treeSha256": "0aae7542b8d8447a720b55d399308248dbdd00f4dcdcdd077d2b05106f46960a",
       "syncedAt": "2026-12-15"
     },
-    "prototype": {
+    "prototype-picker": {
       "group": "motion-interaction",
       "installedFrom": null,
       "upstream": {
@@ -347,7 +347,8 @@
       "license": "MIT",
       "files": 2,
       "treeSha256": "0fe419ccbefb86aeafb7425cdb874662c197f1b65d17e1dae2a05c0c93475c5f",
-      "syncedAt": "2026-12-15"
+      "syncedAt": "2026-12-15",
+      "note": "Folder renamed from upstream's `prototype` so skillsctl does not archive an unrelated installed skill with that name."
     }
   }
 }
