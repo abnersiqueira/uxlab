@@ -2,7 +2,7 @@
 name: uxlab
 description: >-
   UX/UI hub for any web product: init a repo, then audit, review, plan, build, change,
-  redesign (redesenhar, "está fraco"), polish (melhorar), harden and ship in-app screens (tela, painel, interface de sistema): dashboards, tables, forms,
+  improve (melhorar, "está fraco"), redesign (redesenhar), polish, harden and ship in-app screens (tela, painel, interface de sistema): dashboards, tables, forms,
   settings, inbox/atendimento, CRM pipeline, flow builder, AI agent builder, modals,
   navigation, empty/loading/error states, onboarding, AI features, components, design
   tokens and DESIGN.md. Also for "where do I start", "what next" and a finished
