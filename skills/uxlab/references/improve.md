@@ -8,7 +8,7 @@ It runs when the user asks to improve something without naming what ("melhorar",
 
 1. Capture the screen and write the diagnosis line, as `uxlab/direction` stage 1 says.
 2. **Conceito**: the job is a Redesign. Run `uxlab/direction` in full; the relay below then runs on its build, from lens 3.
-3. **Acabamento**: run the relay on the screen as it stands.
+3. **Acabamento**: ask the variations question of `uxlab/direction` stage 4. *None* runs the relay on the screen as it stands. A number runs `uxlab/direction` stages 3 to 5 with that many variations, then the relay on the picked one, from lens 3.
 
 ## The relay
 

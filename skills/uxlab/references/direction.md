@@ -70,12 +70,17 @@ A capture that hits a login wall, a consent wall or a dead page is reported by n
 
 ## 4. Directions
 
-Three directions, rendered, with the same real data at the same size, behind a picker: follow `vendor/prototype/SKILL.upstream.md` and copy its `PICKER.md` as written. The prototype surface is isolated; production code stays untouched until the pick.
+Open with one closed question, through the question tool when there is one: **"Quer variações desta tela? Quantas?"**, offering 3 (recommended), 2, 5, and none. A request that already gave the number skips the question. *None* builds the one direction you would recommend, stated in two lines first, and goes on to the thesis.
+
+That many directions, rendered, with the same real data at the same size, behind a picker: follow `vendor/prototype/SKILL.upstream.md` and copy its `PICKER.md` as written. The prototype surface is isolated; production code stays untouched until the pick.
 
 - Each direction moves on a **named axis**: what leads, how the screen divides into work areas, density, the navigation model. Three colour treatments of one layout are one direction.
 - Names say the idea ("Fila primeiro", "Painel denso", "Uma coluna"), never A, B, C.
 - In a Redesign, the current screen sits in the picker as the first entry.
-- One direction is deliberately **bolder** than the house rules would produce, and says what it would add to the system. A plain Explore, outside a Redesign, keeps the system fixed and skips this one.
+- Variations are **bold**: each one breaks a convention the category takes for granted, and says which ("settings as one searchable page instead of tabs", "the table becomes a timeline", "the form is a conversation"). Start from the job and the wall's best trait, never from the current layout. A variation that could be described as "the current screen, tidier" is cut and replaced.
+- The safe version is the baseline, never a variation: the current screen in a Redesign, the conventional layout for a new screen. It sits first in the picker so every variation is judged against it.
+- Bold in composition, structure, density, interaction model and emphasis. A variation that needs something the system lacks (a type size, a surface, a motion) uses it and names it as a system addition. Accessibility, the repo's tokens for everything else, and real worst-case data hold in every variation.
+- At least one variation goes further than you expect the user to accept, labelled as such: it is there to show where the edge is.
 - Before drawing, read `vendor/emil-design-eng/SKILL.upstream.md` (Component Building Principles) and `references/visual.md`; each direction states which principle its lead rests on.
 - Every direction is one you would defend shipping, on the repo's tokens, with long names, empty fields and real counts in the data.
 
