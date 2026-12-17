@@ -76,6 +76,7 @@ Three directions, rendered, with the same real data at the same size, behind a p
 - Names say the idea ("Fila primeiro", "Painel denso", "Uma coluna"), never A, B, C.
 - In a Redesign, the current screen sits in the picker as the first entry.
 - One direction is deliberately **bolder** than the house rules would produce, and says what it would add to the system. A plain Explore, outside a Redesign, keeps the system fixed and skips this one.
+- Before drawing, read `vendor/emil-design-eng/SKILL.upstream.md` (Component Building Principles) and `references/visual.md`; each direction states which principle its lead rests on.
 - Every direction is one you would defend shipping, on the repo's tokens, with long names, empty fields and real counts in the data.
 
 Recommend one and tie the reason to the job. Give each a line: when it wins, what it costs. **Stop: the user picks, combines ("a fila do primeiro com o cabeçalho do terceiro") or rejects all three.** A rejection is a new round diverging around what they reacted to, not three more of the same.
@@ -112,7 +113,8 @@ Before the user sees the build, it goes on the wall.
 1. Capture the build with the same script the references used: `$PW capture <url> --out .uxlab/refs/_build`.
 2. Dispatch the `critic` agent (inline: `uxlab/recipes/grade`). It scores the build and the best reference on the same ten dimensions and routes each fix.
 3. Read the thesis against the render, line by line: does the element named in `Leads:` win the first glance at 1440 and at 390; is each borrowed trait visible; did anything in `Rejected:` come back.
-4. Fix execution findings and capture again. Two rounds at most. A direction finding goes back to stage 4 with the user.
+4. Run the relay in `uxlab/improve` on the build, from lens 3 on.
+5. Fix execution findings and capture again. Two rounds at most. A direction finding goes back to stage 4 with the user.
 
 Then show, in this order: the before capture, the after capture, the best reference beside it, the score with its delta per dimension, and what remains with the reason.
 

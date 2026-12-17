@@ -34,6 +34,7 @@ Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+ and Googl
 | Stage | When |
 |---|---|
 | `/uxlab:init` | Once per repo: reads the design system and records the contract. With no system yet, it locks a visual style first |
+| `/uxlab:improve` | "Melhorar" a screen: six lenses in turn (clarity, patterns, hierarchy, words and states, motion, access), each fixing before the next |
 | `/uxlab:audit` | An existing screen or repo: severity-ranked findings, no edits |
 | `/uxlab:plan` | Before each feature or redesign: the visual direction (references found and captured by the agent, three directions to pick from), then names, flow, surface, states, words |
 | `/uxlab:build` | Create or change a screen or component. Polish mode runs the whole-app pass |
@@ -100,7 +101,7 @@ Without Node or Chrome the gate falls back to code-only mode and lists what it c
 ## What is inside
 
 - 13 skills: the `uxlab` hub, `ux-pass`, and 11 domain skills (visual design, layout and flows, forms and content, accessibility, data viz, design systems, motion, platforms and AI, references and sectors, UX evaluation, UX research).
-- 7 commands, the stages above.
+- 8 commands, the stages above.
 - 4 agents: `scout` (sources real references), `art-director` (turns them into a reference board), `critic` (grades a build against it), `ux-architect` (flows from real app patterns).
 - 21 recipes in `skills/uxlab/references/recipes/`, and pinned upstream skills in `skills/uxlab/vendor/` kept current by `skillsctl sync`.
 - Project state and decisions live in `.uxlab/` in your repo.
