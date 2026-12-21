@@ -178,6 +178,18 @@ function breakpoints() {
   return [...found];
 }
 
+// Upstream's measure() skips what is not visible. Visually hidden 1px controls (sr-only, Base UI's inputs) sit past the edge on purpose.
+function measure() {
+  const hidden = [...document.body.querySelectorAll("*")].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.width <= 1 && r.height <= 1 && (r.left < 0 || r.right > document.documentElement.clientWidth);
+  }).map((el) => [el, el.style.visibility]);
+  for (const [el] of hidden) el.style.visibility = "hidden";
+  const result = window.__viewportAudit.measure();
+  for (const [el, was] of hidden) el.style.visibility = was;
+  return result;
+}
+
 // Adapted from sweep.mjs in jakubkrehel/skills, skills/viewport-audit (MIT). See NOTICE.
 async function sweepOne(browser, o, url) {
   const { ctx, page } = await open(browser, o, url, [320, 900], o.schemes[0]);
@@ -190,7 +202,7 @@ async function sweepOne(browser, o, url) {
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-    const { failed, scroll, lines } = await page.evaluate(() => window.__viewportAudit.measure());
+    const { failed, scroll, lines } = await page.evaluate(measure);
     for (const line of lines) {
       const [, name, span] = line.match(/^  (.+) (spans .+)$/) ?? [];
       if (name) elements.set(name, { from: width, span: `${span} at ${width}`, ...elements.get(name), to: width });

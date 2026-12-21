@@ -16,6 +16,8 @@ const PAGES = {
   "/rem": page(".band{display:none;width:703px;height:20px;@media (width >= 43.75rem){display:block}}", '<div class="band"></div>'),
   "/lazy": page(".far{height:9000px}", '<div class="far"></div><img loading="lazy" src="/never" width="10" height="10">'),
   "/csp": page(".wide{width:480px;height:20px}", '<div class="wide"></div>'),
+  "/hidden": page(".vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip-path:inset(50%)}", '<input class="vh">'.repeat(7)),
+  "/hidden-wide": page(".vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip-path:inset(50%)}.wide{width:480px;height:20px}", '<input class="vh">'.repeat(7) + '<div class="wide"></div>'),
   "/login": page("", "<p>Entrar</p>"),
   "/menu": page(".menu{width:400px;height:20px}", '<button onclick="document.querySelector(\'.menu\').hidden=false">Menu</button><div class="menu" hidden></div>'),
 };
@@ -38,7 +40,7 @@ before(async () => {
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   base = `http://127.0.0.1:${server.address().port}`;
   [report, menu] = await Promise.all([
-    sweep(...["/wide", "/scroller", "/cut", "/band", "/rem", "/csp", "/private", "/lazy"].map((r) => base + r)),
+    sweep(...["/wide", "/scroller", "/cut", "/band", "/rem", "/csp", "/private", "/lazy", "/hidden", "/hidden-wide"].map((r) => base + r)),
     sweep(`${base}/menu`, "--click", "button"),
   ]);
 });
@@ -50,6 +52,10 @@ test("names the element past the edge and the widths it fails at", () => {
 });
 test("leaves alone what scrolls inside its own container", () => assert.match(about("/scroller"), /holds at every width/));
 test("sees content that overflow-x: hidden on the body cuts off", () => assert.match(about("/cut"), /fails at 320 to 440[^]*div\.wide/));
+test("ignores the 1px inputs that component libraries hide at the edge", () => {
+  assert.match(about("/hidden"), /holds at every width/);
+  assert.match(about("/hidden-wide"), /fails at 320 to 440[^]*div\.wide/);
+});
 test("finds a break four pixels wide at a breakpoint in the CSS", () => assert.match(about("/band"), /fails at 701 to 702/));
 test("reads rem breakpoints nested in a rule", () => assert.match(about("/rem"), /fails at 700 to 701/));
 test("works under a strict content security policy", () => assert.match(about("/csp"), /fails at 320 to 440/));
