@@ -1,9 +1,11 @@
-<!-- Derived from jakubkrehel/skills by Jakub Krehel (MIT), skills/break/scenarios.md. Modified by uxlab: adapted to the uxlab stages and gate. See NOTICE. -->
+<!-- Derived from jakubkrehel/skills by Jakub Krehel (MIT), skills/break/scenarios.md, with values from emilkowalski/skills by Emil Kowalski (MIT), skills/break-ui. Modified by uxlab: adapted to the uxlab stages and gate. See NOTICE. -->
 # Scenario axes
 
-The menu **Infer the scenarios from the component** in [SKILL.md](SKILL.md) selects from. Each axis carries a cue: the property of the component that makes the axis worth running. Cue matches, axis stays; cue fails, axis is dropped and the drop is named in the plan.
+The menu **Infer the scenarios from the component** in [break.md](break.md) selects from. Each axis carries a cue: the property of the component that makes the axis worth running. Cue matches, axis stays; cue fails, axis is dropped and the drop is named in the plan.
 
 An axis that stays contributes its scenarios as written here. Add any value the component's own props make obviously worse, such as the longest option in a real dataset, copied into a fixture.
+
+Every value is one a real person could produce, or the longest the schema accepts. `aaaaaaaa` and 5,000-character names prove nothing, and the team is right to ignore them. Read the limit in the validation schema, the database column or the form's `maxLength`; "no limit found" is a finding. Emails and URLs use `example.com`.
 
 ## Content length
 
@@ -12,10 +14,11 @@ An axis that stays contributes its scenarios as written here. Add any value the 
 | Scenario | What it catches |
 | --- | --- |
 | Empty string | Collapsed boxes, floating labels with nothing to float over, placeholder-only inputs |
-| One word | Buttons and badges sized to their longest expected content |
+| One word, a two-letter name (`Jô`) | Buttons and badges sized to their longest expected content, single-letter initials |
 | Typical content | The baseline the others are judged against |
 | Several sentences | Wrapping, line-height at multiple lines, containers that assumed one line |
-| One unbreakable string | A long URL or `Donaudampfschiffahrtsgesellschaft`: overflow with no wrap opportunity |
+| A long compound name | `Maria Aparecida dos Santos Cavalcanti de Albuquerque Neto`: rows built for one line, initials taken from a particle or a suffix |
+| One unbreakable string | `bartholomew.fitzgerald@northwind-industries-holdings.example.com`, a long URL, a file name: overflow with no wrap opportunity |
 
 Breaks land in `better-typography` for wrapping and truncation, `better-layout` where the container has no room and `better-writing` where the source copy is the problem.
 
@@ -32,6 +35,43 @@ Breaks land in `better-typography` for wrapping and truncation, `better-layout` 
 | Numbers where columns align | Proportional figures wobbling in tables and timers |
 
 Breaks land in `better-typography`; spatial mirroring lands in `better-layout`.
+
+## Missing values
+
+**Cue: a field the component renders is optional in the type or the schema.**
+
+| Scenario | What it catches |
+| --- | --- |
+| Each optional field absent | A lone dash, an empty line, "undefined" |
+| Some rows with it and some without, in one list | Rows that stop lining up |
+| No name at all, only an email or a phone number | Empty titles, initials from nothing |
+
+Breaks land in `better-layout`; the wording of a fallback lands in `better-writing`.
+
+## Numbers and dates
+
+**Cue: the component renders a count, an amount, a percentage or a time.**
+
+| Scenario | What it catches |
+| --- | --- |
+| 0 and 1 | "1 conversas", division by zero, an empty progress bar |
+| 1284567 and 12345678.9 as currency | Missing separators, columns too narrow for the total |
+| Negative, 142%, null | Sign and colour logic, meters past their bounds, a literal "NaN" |
+| Now, 12 days ago, 3 years ago, a future date | "há 0 segundos", "há 1095 dias" (switch to the date after a week) |
+
+Breaks land in `better-typography` for figures and `better-writing` for wording.
+
+## Media
+
+**Cue: the component renders an image that comes from data.**
+
+| Scenario | What it catches |
+| --- | --- |
+| No image, and a URL that answers 404 | A missing fallback, the browser's broken-image icon |
+| A 4000×200 and a 200×4000 image | Distortion, a card stretched to the image's height |
+| A dark logo with transparency, in the dark theme | A logo that disappears |
+
+Breaks land in `better-ui`.
 
 ## Quantity
 

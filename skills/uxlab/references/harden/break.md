@@ -49,18 +49,18 @@ Then mark each break you did see on the page, a one-line note under that scenari
 
 ## 5. Report what broke and stop
 
-Report findings as a table, broken scenarios first:
+Report findings as a table, broken scenarios first. [break-fixes.md](break-fixes.md) maps each symptom to its cause and its fix; confirm the cause at the `file:line` before you write it:
 
-| Scenario | Observed | Owner |
-| --- | --- | --- |
-| One unbreakable 60-character string | Overflows the card, no wrap and no truncation | `better-typography` |
-| Zero items | Blank region with no message | `better-writing` |
+| Scenario | Observed | Cause and fix | Owner |
+| --- | --- | --- | --- |
+| One unbreakable 60-character string | Pushes the row's menu out of the card | The text column keeps `min-width: auto`: `min-w-0` and `wrap-anywhere`, `contact-row.tsx:31` | `better-typography` |
+| Zero items | Blank region with no message | No empty branch, `contact-list.tsx:18` | `better-writing` |
 
 This stage owns no domain rules and issues no verdict.
 
 "Everything survived" is a complete and useful report. Say which scenarios are on the page and where it is running, so the user can see every one themselves. End there rather than padding the result with preferences.
 
-Do not fix anything unasked. On a request to fix, follow the owner skill's rules, then re-render the failing scenarios to confirm.
+Do not fix anything unasked. On a request to fix, follow [break-fixes.md](break-fixes.md) and the owner skill's rules, then re-render the failing scenarios to confirm.
 
 ## 6. Leave the page up, delete it on request
 
