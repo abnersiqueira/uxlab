@@ -42,6 +42,8 @@ Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+ and Googl
 | `/uxlab:ship` | The gate and its verdict before merge |
 | `/uxlab:next` | Says which stage comes next, from `.uxlab/state.json` |
 
+With a design in hand (a Pencil frame, a Figma link, an image), `/uxlab:build` maps it onto your tokens and compares the result against it, skipping the search for a direction.
+
 You can also just ask; the `uxlab` skill places the request in a stage. The job's tier decides how many stages run: a one-component change runs `build`, `harden` and `ship`; a new feature runs every stage from `plan`.
 
 ### Lock a style before the first screen
@@ -107,7 +109,7 @@ Without Node or Chrome the gate falls back to code-only mode and lists what it c
 - 13 skills: the `uxlab` hub, `ux-pass`, and 11 domain skills (visual design, layout and flows, forms and content, accessibility, data viz, design systems, motion, platforms and AI, references and sectors, UX evaluation, UX research).
 - 8 commands, the stages above.
 - 4 agents: `scout` (sources real references), `art-director` (turns them into a reference board), `critic` (grades a build against it), `ux-architect` (flows from real app patterns).
-- 21 recipes in `skills/uxlab/references/recipes/`, and pinned upstream skills in `skills/uxlab/vendor/` kept current by `skillsctl sync`.
+- 23 recipes in `skills/uxlab/references/recipes/`, and pinned upstream skills in `skills/uxlab/vendor/` kept current by `skillsctl sync`.
 - Project state and decisions live in `.uxlab/` in your repo.
 
 ## Provenance and license

@@ -14,6 +14,8 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | Sonner API details and debugging | `ask-sonner` | Skill |
 | Building a chart (scales, palettes, marks, tooltips) | `dataviz` | Skill |
 | Design in Pencil, `.pen` / `.lib.pen` files | Pencil MCP + `pencil-dev-skill:pencil-design` | Below |
+| Build a design that already exists: a Pencil frame, a Figma link, an image | build-design | `uxlab/recipes/from-design` (reads `vendor/build-design/`) |
+| How a live site or one effect on it was built | explain-interface | `uxlab/recipes/effect` (reads `vendor/explain-interface/`) |
 | Explore screen-level directions, compare models, style from a reference URL | `superdesign:superdesign` | Gated, below |
 | Measure a reference screen or site, extract its tokens | `design-analysis` | Skill, run as noted below |
 | Something breaks at some width, "no celular fica quebrado", responsive review of an app | viewport-audit | `uxlab/harden/viewport` (reads `vendor/viewport-audit/`) |

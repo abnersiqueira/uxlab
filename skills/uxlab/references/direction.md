@@ -1,8 +1,8 @@
 # Direction
 
-How a screen looks is a decision, and this reference makes it: before the build, from real screens, and again after the build, against those same screens. It runs for every T2 Build and every Redesign. T0 and T1 jobs, and every Change and Polish at any tier, skip it: they inherit the direction the screen already has.
+How a screen looks is a decision, and this reference makes it: before the build, from real screens, and again after the build, against those same screens. It runs for every T2 Build and every Redesign. T0 and T1 jobs, and every Change and Polish at any tier, skip it: they inherit the direction the screen already has. A design the user supplied (a Pencil frame, a Figma link, an image) is a direction already picked: skip stages 3 and 4, write the thesis from it, and build with `uxlab/recipes/from-design`.
 
-The **wall** is 3 to 5 real product screens, captured this session, that the finished screen must stand next to. Everything here is judged against the wall, never against memory or a general idea of "clean".
+The **wall** is 3 to 5 real product screens, captured this session, that the finished screen must stand next to. Everything here is judged against the wall, or against the supplied design when there is no wall, never against memory or a general idea of "clean".
 
 You find, capture, propose and recommend. The user reacts to things they can see: a reading, a wall, directions, a result.
 
@@ -66,7 +66,7 @@ Show the wall: each kept reference with the one trait it lends, what was dropped
 
 A capture that hits a login wall, a consent wall or a dead page is reported by name and dropped. With fewer than two references left, the direction is **uncalibrated**: say so here, in the thesis and in the gate report, and grade stage 6 on the scoring framework alone.
 
-The wall shows how the references look. For how they behave and why, follow `vendor/ui-research/SKILL.upstream.md` on the same job, with its mix of sources: two or three products known for this, one from somewhere else with the same problem (a native app, the OS, a physical object), one open-source implementation, and the accessibility pattern. Use each one through its list (before and after, states, input, motion, words, what is missing) and sort what you find into *everyone does it*, *they're split* and *only one does it*. Every finding says how you know it: measured, read in source, documented, or seen in a screenshot; memory says where to look, never what was seen. Save the findings table to `.uxlab/refs/research.md`.
+The wall shows how the references look. For how they behave and why, follow `vendor/ui-research/SKILL.upstream.md` on the same job, with its mix of sources: two or three products known for this, one from somewhere else with the same problem (a native app, the OS, a physical object), one open-source implementation, and the accessibility pattern. Use each one through its list (before and after, states, input, motion, words, what is missing) and sort what you find into *everyone does it*, *they're split* and *only one does it*. Every finding says how you know it: measured, read in source, documented, or seen in a screenshot; memory says where to look, never what was seen. Save the findings table to `.uxlab/refs/research.md`. When the trait a reference lends is an effect (a gradient, a frosted layer, an entrance), read how it was built with `uxlab/recipes/effect` before it enters the thesis.
 
 The three piles feed stage 4: a convention is what a bold variation breaks, with its reason in one sentence; a split names the axis variations differ on; the outsider's idea is where the furthest variation starts.
 

@@ -23,7 +23,7 @@ Notation: `domain/name` is `references/name.md` of the `uxlab:domain` skill, and
 | `improve` | "Melhorar" an existing screen, nothing more specific named | Steps 1 and 2, then `references/improve.md`: the capture and diagnosis, then the six-lens relay (clarity, pattern, hierarchy, words and states, motion, access), each lens fixing before the next | `ux-evaluation`, `visual-design`, `forms-and-content`, `motion` |
 | `audit` | Existing screen or repo, no edits | Steps 1 and 2, then the gate's review mode | `uxlab/recipes/audit`, `uxlab/recipes/a11y`, `uxlab/recipes/ai-audit`, `ux-evaluation` |
 | `plan` | Before each T2 Build and every Redesign (the direction stages), and before a T2 Change (`ux-pass` and Step 3 alone) | `references/direction.md` stages 1 and 2 (look, talk), the `ux-pass` skill, direction stages 3 to 5 (wall, directions, thesis), then Step 3. Save the brief to `.uxlab/features/<slug>.md` | `uxlab/recipes/inspo`, `layout-and-flows`, `ux-research` |
-| `build` | Implementation | Step 4 and the mode notes. A T2 Build or Redesign reaches the user only after `references/direction.md` stage 6 (critique) | `uxlab/recipes/screen`, `component`, `form`, `nav`, `onboard`, `responsive`, `animate`; `fix` and `remix` for Polish |
+| `build` | Implementation | Step 4 and the mode notes. A T2 Build or Redesign reaches the user only after `references/direction.md` stage 6 (critique) | `uxlab/recipes/from-design` when the user supplied the design; `uxlab/recipes/screen`, `component`, `form`, `nav`, `onboard`, `responsive`, `animate`; `fix` and `remix` for Polish |
 | `harden` | Built, not yet reviewed | In order, skipping what the tier skips: `uxlab/harden/states`, `uxlab/harden/break`, `uxlab/harden/viewport`, `uxlab/harden/layout-shift`, `uxlab/harden/interrupt`, `uxlab/harden/change-review`. A first argument of `states`, `break`, `viewport`, `layout-shift`, `interrupt` or `review` runs that one alone | The `better-*` owner of each break |
 | `ship` | Before merge | Step 5 at the job's tier, ending in the verdict | `uxlab/recipes/qa` against a spec, `uxlab/recipes/grade` when `.uxlab/refs/board.json` exists, `uxlab/recipes/preflight` for a launch |
 
@@ -170,6 +170,7 @@ Before drawing: What did the user come to do here? That gets the emphasis. Who i
 |---|---|
 | "Melhorar" with nothing more specific; a Polish of one whole screen | `references/improve.md` |
 | How the screen should look: a new T2 screen, a redesign, "está fraco", options to choose from | `references/direction.md` |
+| A design the user supplied: a Pencil frame, a Figma link, an image | `references/recipes/from-design.md` |
 | Layout, spacing, type, colour, contrast, dark mode, icons, density | `references/visual.md` |
 | Component states, overlays, loading / empty / error, destructive actions, toasts | `references/components.md` |
 | Forms, validation, settings fields, local formats (Brazil: CPF, CNPJ, CEP, phone) | `references/forms.md` |
