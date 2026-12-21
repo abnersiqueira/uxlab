@@ -23,6 +23,7 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | The user's design corrections turned into DESIGN.md rules | learn-taste | `uxlab/direction` stage 7 (reads `vendor/learn-taste/SKILL.upstream.md`) |
 | An animation that jumps, restarts or swallows clicks when interrupted | interrupt-ui | `uxlab/harden/interrupt` (reads `vendor/interrupt-ui/SKILL.upstream.md`) |
 | Content that moves after it appears, CLS, "the button jumped" | fix-layout-shift | `uxlab/harden/layout-shift` (runs `vendor/fix-layout-shift/` from `~/.cache/uxlab/tools`) |
+| Any other motion problem: too much of it, a group out of step, a drag that trails, dropped frames | `remove-animations`, `choreograph`, `gestures`, `animation-performance` | `references/motion.md`, Deeper by symptom |
 | React Native / Expo motion | `animate-expo` | Skill |
 | Landing pages, marketing sites, checkout, pricing pages, positioning | `taste`, `frontend-design`, `revenue-centric-design` | Out of this hub's scope |
 | Research methods, journey maps, personas, workshops | research skills | Table below |

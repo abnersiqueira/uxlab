@@ -20,7 +20,7 @@ Paths starting with `references/` or `vendor/` are files of this skill; `domain/
 | 2 | Pattern | Is each part the pattern people already know for this job, placed where they look for it? | `ux-evaluation/ui-pattern-intelligence`; `layout-and-flows/page-composition-engine`; `layout-and-flows/navigation-pattern-encyclopedia`; `references/navigation.md` |
 | 3 | Hierarchy and look | Does one thing lead, and do spacing, type, colour and surfaces say the same thing about importance? | `references/visual.md`; `visual-design/visual-design-mastery`; `vendor/emil-design-eng/SKILL.upstream.md` (Component Building Principles); `vendor/apple-design/SKILL.upstream.md` |
 | 4 | Words and states | Does every label name its action, and does every state (empty, loading, error, long, zero, many) hold? | `references/copy.md`; `forms-and-content/micro-copy-intelligence`; `uxlab/harden/states`; `references/components.md` |
-| 5 | Motion and feel | Does each response feel immediate, and does motion explain a change rather than decorate it? | `references/motion.md`; `vendor/find-animation-opportunities/SKILL.upstream.md`; `vendor/improve-animations/SKILL.upstream.md`; `vendor/emil-design-eng/SKILL.upstream.md` (Review Checklist) |
+| 5 | Motion and feel | Does each response feel immediate, and does motion explain a change rather than decorate it? | `references/motion.md`; `remove-animations` (cut before adding); `vendor/find-animation-opportunities/SKILL.upstream.md`; `vendor/improve-animations/SKILL.upstream.md`; `vendor/emil-design-eng/SKILL.upstream.md` (Review Checklist) |
 | 6 | Access | Can it be operated by keyboard and read at AA contrast, at 390 and at 1440? | `references/accessibility.md` |
 
 Per lens:
