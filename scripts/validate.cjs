@@ -7,6 +7,7 @@
 //   pw.sh validate a11y  <url> [url...]   axe (WCAG 2.2 A/AA) per scheme + the accessibility tree
 //   pw.sh validate keys  <url>            keyboard walk: focus order and a visible focus indicator
 //   pw.sh validate contrast <url> [...]   rendered text contrast per scheme, alpha composited through ancestors
+//   pw.sh validate sweep <url> [url...]   every width from 320 to 1920: what runs past the edge, and where
 //   pw.sh validate login <url>            sign in by hand once; the session is reused by --auth
 //
 // Options:
@@ -16,6 +17,8 @@
 //   --reduced-motion            emulate prefers-reduced-motion: reduce
 //   --name inbox-empty          file name stem (default: from the URL path); one per state you reach
 //   --wait main                 selector to wait for before capturing
+//   --click "text=Menu"         click this first, to reach a menu, a dialog or a tab
+//   --at 900,1100               sweep: extra widths, for breakpoints that live in JavaScript
 //   --settle 400                ms to wait after load (and after a theme switch)
 //   --tabs 30                   stops in the keyboard walk
 //   --auth .uxlab/auth.json     storage state saved by `login` (keep it out of git)
@@ -32,7 +35,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function parse(argv) {
   const o = { cmd: argv[0], urls: [], widths: "1440x900,390x844", schemes: "light,dark", themeClass: "",
-    reducedMotion: false, name: "", wait: "", settle: 400, tabs: 30, auth: "", out: ".uxlab/validate", headed: false };
+    reducedMotion: false, name: "", wait: "", click: "", at: "", settle: 400, tabs: 30, auth: "", out: ".uxlab/validate", headed: false };
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i], v = () => { if (i + 1 >= argv.length) usage(); return argv[++i]; };
     if (a === "--widths") o.widths = v();
@@ -41,6 +44,8 @@ function parse(argv) {
     else if (a === "--reduced-motion") o.reducedMotion = true;
     else if (a === "--name") o.name = v();
     else if (a === "--wait") o.wait = v();
+    else if (a === "--click") o.click = v();
+    else if (a === "--at") o.at = v();
     else if (a === "--settle") o.settle = parseInt(v(), 10) || 0;
     else if (a === "--tabs") o.tabs = parseInt(v(), 10) || 30;
     else if (a === "--auth") o.auth = v();
@@ -49,14 +54,14 @@ function parse(argv) {
     else if (a.startsWith("-")) usage();
     else o.urls.push(a);
   }
-  if (!["shots", "a11y", "keys", "contrast", "login"].includes(o.cmd) || !o.urls.length) usage();
+  if (!["shots", "a11y", "keys", "contrast", "sweep", "login"].includes(o.cmd) || !o.urls.length) usage();
   o.widths = o.widths.split(",").map((s) => s.split("x").map(Number));
   o.schemes = o.schemes.split(",").map((s) => s.trim()).filter(Boolean);
   o.out = path.resolve(o.out);
   return o;
 }
 function usage() {
-  console.error("usage: validate <shots|a11y|keys|contrast|login> <url> [url...] [options]; see the header of validate.cjs");
+  console.error("usage: validate <shots|a11y|keys|contrast|sweep|login> <url> [url...] [options]; see the header of validate.cjs");
   process.exit(1);
 }
 const stem = (o, url) => o.name || (new URL(url).pathname.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "home");
@@ -66,17 +71,23 @@ async function launch(o, headed) {
     executablePath: process.env.CHROME_PATH || undefined, headless: !(headed || o.headed) });
 }
 async function open(browser, o, url, [w, h], scheme) {
-  const phone = w < 600;
+  const sweeping = o.cmd === "sweep";
+  const phone = w < 600 && !sweeping; // phone emulation widens its viewport to fit what overflows
   const ctx = await browser.newContext({
     viewport: { width: w, height: h }, deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone,
     colorScheme: scheme || "light", reducedMotion: o.reducedMotion ? "reduce" : "no-preference",
     storageState: o.auth && fs.existsSync(o.auth) ? o.auth : undefined,
   });
+  if (sweeping) await ctx.addInitScript({ path: path.join(process.env.UXLAB_ROOT, "skills/uxlab/vendor/viewport-audit/measure.js") });
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: "load", timeout: 45000 });
   if (o.wait) await page.waitForSelector(o.wait, { state: "visible", timeout: 20000 });
   if (o.themeClass) await page.evaluate(([c, on]) => document.documentElement.classList.toggle(c, on), [o.themeClass, scheme === "dark"]);
   await sleep(o.settle);
+  if (o.click) {
+    await page.click(o.click, { timeout: 10000 });
+    await sleep(o.settle);
+  }
   return { ctx, page };
 }
 
@@ -150,6 +161,63 @@ async function contrast(o) {
   } finally { await browser.close(); }
 }
 
+// Both sides of every width breakpoint in the loaded CSS. A media query's rem and em are always 16px.
+function breakpoints() {
+  const found = new Set();
+  const walk = (rules) => {
+    for (const r of rules ?? []) {
+      for (const [feature] of (r.media?.mediaText ?? "").matchAll(/\([^()]*width[^()]*\)/g))
+        for (const [, n, unit] of feature.matchAll(/([\d.]+)(px|rem|em)/g)) {
+          const px = Math.round(n * (unit === "px" ? 1 : 16));
+          for (const w of [px - 1, px, px + 1]) found.add(w);
+        }
+      try { walk(r.styleSheet?.cssRules ?? r.cssRules); } catch {} // cross-origin
+    }
+  };
+  for (const sheet of document.styleSheets) try { walk(sheet.cssRules); } catch {}
+  return [...found];
+}
+
+// Adapted from sweep.mjs in jakubkrehel/skills, skills/viewport-audit (MIT). See NOTICE.
+async function sweepOne(browser, o, url) {
+  const { ctx, page } = await open(browser, o, url, [320, 900], o.schemes[0]);
+  await Promise.race([page.evaluate(() => window.__viewportAudit.settle()), sleep(10000)]); // an image may never load
+  const grid = Array.from({ length: 41 }, (_, i) => 320 + i * 40);
+  const extra = [...await page.evaluate(breakpoints), ...o.at.split(",").map(Number)].filter((w) => w > 320 && w < 1920);
+  const widths = [...new Set([...grid, ...extra])].sort((a, b) => a - b);
+  const runs = [], elements = new Map(), notes = new Set();
+  let failing = null;
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const { failed, scroll, lines } = await page.evaluate(() => window.__viewportAudit.measure());
+    for (const line of lines) {
+      const [, name, span] = line.match(/^  (.+) (spans .+)$/) ?? [];
+      if (name) elements.set(name, { from: width, span: `${span} at ${width}`, ...elements.get(name), to: width });
+      else if (line.includes(" crosses ")) notes.add(line);
+      else if (line.endsWith(" more")) notes.add("  more elements than listed: fix these and sweep again");
+    }
+    if (!failed) { failing = null; continue; }
+    if (!failing) runs.push(failing = { from: width, worst: width, scroll });
+    failing.to = width;
+    if (scroll > failing.scroll) Object.assign(failing, { worst: width, scroll });
+  }
+  const landed = page.url() === new URL(url).href ? [] : [`  landed on ${page.url()}, not the route you asked for (a login? pass --auth)`];
+  await ctx.close();
+  return [
+    `${url}: ${runs.length ? "fails at " + runs.map((r) => `${r.from} to ${r.to} (worst ${r.worst})`).join(", ") : "holds at every width"}`,
+    ...landed, ...[...elements].map(([name, e]) => `  ${name}, ${e.from} to ${e.to}: ${e.span}`), ...notes,
+  ].join("\n");
+}
+
+async function sweep(o) {
+  const browser = await launch(o);
+  try {
+    for (let i = 0; i < o.urls.length; i += 4)
+      console.log((await Promise.all(o.urls.slice(i, i + 4).map((url) => sweepOne(browser, o, url)))).join("\n"));
+  } finally { await browser.close(); }
+}
+
 async function login(o) {
   const file = path.resolve(o.auth || ".uxlab/auth.json");
   const browser = await launch(o, true);
@@ -168,5 +236,5 @@ async function login(o) {
 (async () => {
   const o = parse(process.argv.slice(2));
   fs.mkdirSync(o.out, { recursive: true });
-  await { shots, a11y, keys, contrast, login }[o.cmd](o);
+  await { shots, a11y, keys, contrast, sweep, login }[o.cmd](o);
 })().catch((e) => { console.error(String(e.stack || e)); process.exit(1); });

@@ -1,0 +1,58 @@
+// Runs `pw.sh validate sweep` on small pages that each break in one way. node --test scripts/sweep.test.cjs
+"use strict";
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const http = require("node:http");
+const path = require("node:path");
+const os = require("node:os");
+const { execFile } = require("node:child_process");
+
+const page = (css, body) => `<!doctype html><meta name="viewport" content="width=device-width"><style>body{margin:0}${css}</style>${body}`;
+const PAGES = {
+  "/wide": page(".wide{width:480px;height:20px}", '<div class="wide"></div>'),
+  "/scroller": page(".box{overflow-x:auto}.wide{width:900px;height:20px}", '<div class="box"><div class="wide"></div></div>'),
+  "/cut": page("body{overflow-x:hidden}.wide{width:480px;height:20px}", '<div class="wide"></div>'),
+  "/band": page(".band{display:none;width:705px;height:20px}@media (min-width:701px){.band{display:block}}", '<div class="band"></div>'),
+  "/rem": page(".band{display:none;width:703px;height:20px;@media (width >= 43.75rem){display:block}}", '<div class="band"></div>'),
+  "/lazy": page(".far{height:9000px}", '<div class="far"></div><img loading="lazy" src="/never" width="10" height="10">'),
+  "/csp": page(".wide{width:480px;height:20px}", '<div class="wide"></div>'),
+  "/login": page("", "<p>Entrar</p>"),
+  "/menu": page(".menu{width:400px;height:20px}", '<button onclick="document.querySelector(\'.menu\').hidden=false">Menu</button><div class="menu" hidden></div>'),
+};
+
+let server, base, report, menu;
+const sweep = (...args) => new Promise((resolve) => {
+  execFile("bash", [path.join(__dirname, "pw.sh"), "validate", "sweep", ...args, "--settle", "50", "--out", os.tmpdir()],
+    { timeout: 110000 }, (_, stdout, stderr) => resolve(stdout + stderr));
+});
+// The part of the report about one page: its summary line and the indented lines under it.
+const about = (route, out = report) => out.match(new RegExp(`^${base}${route}:.*(\\n  .*)*`, "m"))?.[0] ?? `nothing about ${route} in:\n${out}`;
+
+before(async () => {
+  server = http.createServer((req, res) => {
+    if (req.url === "/never") return;
+    if (req.url === "/private") return res.writeHead(302, { location: "/login" }).end();
+    if (req.url === "/csp") res.setHeader("content-security-policy", "script-src 'self'");
+    res.setHeader("content-type", "text/html").end(PAGES[req.url] ?? "");
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  base = `http://127.0.0.1:${server.address().port}`;
+  [report, menu] = await Promise.all([
+    sweep(...["/wide", "/scroller", "/cut", "/band", "/rem", "/csp", "/private", "/lazy"].map((r) => base + r)),
+    sweep(`${base}/menu`, "--click", "button"),
+  ]);
+});
+after(() => { server.closeAllConnections(); server.close(); });
+
+test("names the element past the edge and the widths it fails at", () => {
+  assert.match(about("/wide"), /fails at 320 to 440 \(worst 320\)/);
+  assert.match(about("/wide"), /div\.wide.*spans 0 to 480/);
+});
+test("leaves alone what scrolls inside its own container", () => assert.match(about("/scroller"), /holds at every width/));
+test("sees content that overflow-x: hidden on the body cuts off", () => assert.match(about("/cut"), /fails at 320 to 440[^]*div\.wide/));
+test("finds a break four pixels wide at a breakpoint in the CSS", () => assert.match(about("/band"), /fails at 701 to 702/));
+test("reads rem breakpoints nested in a rule", () => assert.match(about("/rem"), /fails at 700 to 701/));
+test("works under a strict content security policy", () => assert.match(about("/csp"), /fails at 320 to 440/));
+test("says when the route landed on another page", () => assert.match(about("/private"), /landed on .*\/login/));
+test("finishes when a lazy image never loads", () => assert.match(about("/lazy"), /holds at every width/));
+test("--click opens a state before measuring", () => assert.match(about("/menu", menu), /fails at 320 to 360[^]*div\.menu/));

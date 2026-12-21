@@ -3,7 +3,7 @@
 # never from the project: nothing is added to the project's package.json.
 #
 #   pw.sh setup                         install or update the tools (run once per machine)
-#   pw.sh validate <cmd> <url> [...]    scripts/validate.cjs: shots | a11y | keys | login
+#   pw.sh validate <cmd> <url> [...]    scripts/validate.cjs: shots | a11y | keys | contrast | sweep | login
 #   pw.sh capture <url> [...]           scripts/capture.cjs: reference capture with design DNA
 #   pw.sh shifts <cmd> [...]            Emil Kowalski's fix-layout-shift recorder: run | login | compare
 #
@@ -35,5 +35,6 @@ case "$cmd" in
 esac
 
 [ -d "$tools/node_modules/playwright-core" ] && [ -d "$tools/node_modules/axe-core" ] || setup >&2
-cp "$src" "$tools/$(basename "$src")"
+cp "$src" "$tools/.$$.tmp" && mv -f "$tools/.$$.tmp" "$tools/$(basename "$src")" # atomic: runs may overlap
+export UXLAB_ROOT="$here/.."
 exec node "$tools/$(basename "$src")" "$@"
