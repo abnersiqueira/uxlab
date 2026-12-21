@@ -40,11 +40,11 @@
 - Consumes: `window.__viewportAudit.{settle(),measure()}` from `vendor/viewport-audit/measure.js`; `measure()` returns `{ width, failed, scroll, lines }`.
 - Produces: `pw.sh validate sweep <url> [url...] [--at 900,1100] [--click <selector>]`. Per URL it prints one block: failing lines, then `fails at A to B (worst W)` or `holds at every width`. `--click` works on every command. `pw.sh` exports `UXLAB_ROOT`.
 
-- [ ] Write `scripts/sweep.test.cjs` (`node --test`), driving `pw.sh validate sweep` on temp HTML files: a 480px element fails `320 to` and is named; an element inside an `overflow-x: auto` parent holds; `body { overflow-x: hidden }` with a wide child is still named; a 705px element shown from `min-width: 701px` fails at 701 with no `--at`; a menu opened by `--click` that is too wide fails; a page that redirects prints `landed on`; an image that never answers still finishes.
-- [ ] Run it: every test fails with the usage message.
-- [ ] Vendor `viewport-audit`; implement `sweep` (non-mobile context, 320 to 1920 every 40px, each breakpoint found in the loaded CSS at -1, 0 and +1, plus `--at`).
-- [ ] Run it: all pass. Run `validate shots` once on a fixture to prove the old commands still work.
-- [ ] Commit.
+- [x] Write `scripts/sweep.test.cjs` (`node --test`), driving `pw.sh validate sweep` on temp HTML files: a 480px element fails `320 to` and is named; an element inside an `overflow-x: auto` parent holds; `body { overflow-x: hidden }` with a wide child is still named; a 705px element shown from `min-width: 701px` fails at 701 with no `--at`; a menu opened by `--click` that is too wide fails; a page that redirects prints `landed on`; an image that never answers still finishes.
+- [x] Run it: every test fails with the usage message.
+- [x] Vendor `viewport-audit`; implement `sweep` (non-mobile context, 320 to 1920 every 40px, each breakpoint found in the loaded CSS at -1, 0 and +1, plus `--at`).
+- [x] Run it: all pass. Run `validate shots` once on a fixture to prove the old commands still work.
+- [x] Commit.
 
 ### Task 2: The viewport step in harden
 
@@ -52,9 +52,9 @@
 - Create: `skills/uxlab/references/harden/viewport.md`
 - Modify: `skills/uxlab/SKILL.md` (harden row, Polish order), `skills/uxlab/references/gate.md` (G2, Commands), `skills/uxlab/references/visual.md` (the widths line), `skills/uxlab/references/toolchain.md`, `commands/harden.md`, `README.md`
 
-- [ ] Write the adapter: what replaces upstream's browser, report and severity (Broken is P1, or P0 when the primary action is lost; Awkward is P2), the phone pass through `vendor/mobile-native/`, evidence under `.uxlab/validate/viewport`, one completion criterion.
-- [ ] Route it: harden order is states, break, viewport, layout-shift, interrupt, change-review; T1 unchanged.
-- [ ] Commit.
+- [x] Write the adapter: what replaces upstream's browser, report and severity (Broken is P1, or P0 when the primary action is lost; Awkward is P2), the phone pass through `vendor/mobile-native/`, evidence under `.uxlab/validate/viewport`, one completion criterion.
+- [x] Route it: harden order is states, break, viewport, layout-shift, interrupt, change-review; T1 unchanged.
+- [x] Commit.
 
 ### Task 3: One stress test
 
@@ -62,19 +62,19 @@
 - Create: `skills/uxlab/references/harden/break-fixes.md`
 - Modify: `skills/uxlab/references/harden/break.md`, `skills/uxlab/references/harden/scenarios.md`, `skills/uxlab/SKILL.md` (Polish uses `uxlab/harden/break`), `README.md`
 
-- [ ] `break-fixes.md`: symptom, cause, fix, and truncate or wrap or clamp, from Emil's `break-ui`.
-- [ ] `scenarios.md`: axes for missing values, numbers and dates, media; the plausible-data rule; the `SKILL.md` link that points nowhere becomes `break.md`.
-- [ ] `break.md`: findings name cause and fix from `break-fixes.md`.
-- [ ] Commit.
+- [x] `break-fixes.md`: symptom, cause, fix, and truncate or wrap or clamp, from Emil's `break-ui`.
+- [x] `scenarios.md`: axes for missing values, numbers and dates, media; the plausible-data rule; the `SKILL.md` link that points nowhere becomes `break.md`.
+- [x] `break.md`: findings name cause and fix from `break-fixes.md`.
+- [x] Commit.
 
 ### Task 4: Motion skills by symptom
 
 **Files:**
 - Modify: `skills/uxlab/references/motion.md`, `skills/uxlab/references/improve.md` (lens 5), `skills/uxlab/references/toolchain.md`, `skills/uxlab/SKILL.md` (Polish)
 
-- [ ] `motion.md` gains a symptom table: `gestures`, `choreograph`, `animation-performance`, `remove-animations`, `review-animations` (read as a file, it cannot be invoked). House values win; a skill that is not installed is skipped.
-- [ ] Lens 5 cuts before it adds: `remove-animations` before `find-animation-opportunities`.
-- [ ] Commit.
+- [x] `motion.md` gains a symptom table: `gestures`, `choreograph`, `animation-performance`, `remove-animations`, `review-animations` (read as a file, it cannot be invoked). House values win; a skill that is not installed is skipped.
+- [x] Lens 5 cuts before it adds: `remove-animations` before `find-animation-opportunities`.
+- [x] Commit.
 
 ### Task 5: Build from a design, explain an effect
 
@@ -82,25 +82,25 @@
 - Create: `skills/uxlab/vendor/{build-design,explain-interface}/`, `skills/uxlab/references/recipes/{from-design,effect}.md`
 - Modify: `skills/uxlab/SKILL.md` (build row), `skills/uxlab/references/direction.md` (intro, stage 3), `skills/uxlab/references/toolchain.md`, `SOURCES.json`, `README.md` (recipe count 23)
 
-- [ ] `from-design.md`: sources (Pencil, Figma, image), the design is the picked direction so stages 3 and 4 are skipped, AA failures built passing and reported, undrawn states built from existing components and listed, comparison through `pw.sh validate shots`.
-- [ ] `effect.md`: runs upstream's recipes through the tools folder with a script written for the job; the claim tiers; stops at what a licence or a raster keeps.
-- [ ] Run one upstream recipe with the documented snippet on a fixture, to prove the snippet works.
-- [ ] Commit.
+- [x] `from-design.md`: sources (Pencil, Figma, image), the design is the picked direction so stages 3 and 4 are skipped, AA failures built passing and reported, undrawn states built from existing components and listed, comparison through `pw.sh validate shots`.
+- [x] `effect.md`: runs upstream's recipes through the tools folder with a script written for the job; the claim tiers; stops at what a licence or a raster keeps.
+- [x] Run one upstream recipe with the documented snippet on a fixture, to prove the snippet works.
+- [x] Commit.
 
 ### Task 6: Current better-* and change review
 
 **Files:**
 - Modify: `skills/uxlab/vendor/better-*/` (through `skillsctl sync <the 8 names> --apply`), `SOURCES.json` (`commit`), `skills/uxlab/references/harden/{change-review,removed-signals,scope-resolution,switcher}.md`, `skills/uxlab/references/{visual,accessibility,motion}.md`, `skills/uxlab/scripts/ui-scan.sh`
 
-- [ ] Sync; confirm `shifts.cjs` is untouched.
-- [ ] House references gain: `shrink-0` on fixed items in a row and `minmax(0,1fr)`; keyboard-scrollable regions; white on `500` fills measured; the `layoutId` rules upstream cut. `ui-scan.sh` `outline-none` also catches `outline-hidden`.
-- [ ] Port upstream's changes to the four harden files.
-- [ ] Commit.
+- [x] Sync; confirm `shifts.cjs` is untouched.
+- [x] House references gain: `shrink-0` on fixed items in a row and `minmax(0,1fr)`; keyboard-scrollable regions; white on `500` fills measured; the `layoutId` rules upstream cut. `ui-scan.sh` `outline-none` also catches `outline-hidden`.
+- [x] Port upstream's changes to the four harden files.
+- [x] Commit.
 
 ### Task 7: Release facts
 
 **Files:**
 - Modify: `NOTICE`, `.claude-plugin/plugin.json` (0.5.0), `.claude-plugin/marketplace.json` ("8 commands"), `README.md`
 
-- [ ] Every relative link and `uxlab/…` or `vendor/…` path in the changed files resolves; `claude plugin validate . --strict` passes; `node --test scripts/sweep.test.cjs` passes.
-- [ ] Commit, then one final review of the branch by a fresh reviewer.
+- [x] Every relative link and `uxlab/…` or `vendor/…` path in the changed files resolves; `claude plugin validate . --strict` passes; `node --test scripts/sweep.test.cjs` passes.
+- [x] Commit, then one final review of the branch by a fresh reviewer.

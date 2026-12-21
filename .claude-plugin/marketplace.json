@@ -9,7 +9,7 @@
     {
       "name": "uxlab",
       "source": "./",
-      "description": "UX/UI design intelligence for web products: Nielsen heuristics, cognitive psychology, accessibility, design systems, data visualization, UX writing, motion, and reference-grounded design. 13 skills, 38 commands, 4 agents.",
+      "description": "UX/UI design intelligence for web products: Nielsen heuristics, cognitive psychology, accessibility, design systems, data visualization, UX writing, motion, and reference-grounded design. 13 skills, 8 commands, 4 agents.",
       "category": "design",
       "keywords": [
         "ux",

@@ -51,7 +51,15 @@ Copyright (c) 2026 Jakub Krehel, licensed under the MIT License
 
 Derived material: skills/uxlab/references/harden/, from the state-machine, break
 and interface-review skills, adapted to the uxlab stages, gate severity and
-browser-harness.
+browser runner.
+
+Vendored unchanged in skills/uxlab/vendor/ (SKILL.md renamed SKILL.upstream.md)
+at upstream commit 2c72762 and kept current by `skillsctl sync`: the eight
+better-* skills, viewport-audit, build-design and explain-interface.
+skills/uxlab/references/harden/viewport.md, recipes/from-design.md and
+recipes/effect.md adapt the last three to the uxlab stages. The sweep command in
+scripts/validate.cjs is adapted from viewport-audit's sweep.mjs and runs its
+measure.js.
 
 --------------------------------------------------------------------------------
 product-ui
@@ -88,4 +96,10 @@ Copyright (c) Emil Kowalski, licensed under the MIT License.
 Vendored unchanged in skills/uxlab/vendor/ (SKILL.md renamed SKILL.upstream.md)
 at upstream commit 82d613b. prototype is vendored as prototype-picker. skills/uxlab/references/harden/interrupt.md and
 skills/uxlab/references/direction.md adapt them to the uxlab stages.
+
+emilkowalski/skills, skills/break-ui
+https://github.com/emilkowalski/skills
+Copyright (c) Emil Kowalski, licensed under the MIT License.
+skills/uxlab/references/harden/break-fixes.md and the missing-value, number,
+date and media scenarios in harden/scenarios.md are condensed from it.
 
