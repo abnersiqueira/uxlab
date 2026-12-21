@@ -100,7 +100,7 @@ Defaults for layout, spacing, type, colour, surfaces and icons. The repo's token
 - Plan for minimum, typical and maximum content: 100+ character names, pt-BR strings about 30% longer than English, emoji, URLs and phone numbers in messages (`break-words`), badges and labels on one line (`whitespace-nowrap`).
 - When a sticky descendant exists (table header, composer), clip with `overflow-x-clip`; `overflow-hidden` on the ancestor breaks `position: sticky`. Fix overflow at its source.
 - Responsive change is structural: the sidebar collapses to a rail, list-detail stacks below about 768px, tables drop low-priority columns or become cards. Put breakpoints where content breaks; use container queries for panes inside resizable layouts (built into v4, a plugin in v3).
-- Check 1440×900, 1024×768, 768×1024 and 390×844, plus a 320px reflow (WCAG 1.4.10) and 200% zoom. Nothing critical clips, and a dialog's action row never scrolls out of view.
+- Check 1440×900, 1024×768, 768×1024 and 390×844, plus a 320px reflow (WCAG 1.4.10) and 200% zoom; `uxlab/harden/viewport` measures everything between. Nothing critical clips, and a dialog's action row never scrolls out of view.
 - Mobile web: `100dvh` for app shells, `viewport-fit=cover` plus `env(safe-area-inset-*)` on fixed bars, sheets and toasts, zoom always enabled. Deeper mobile-web passes: `mobile-native` (see `toolchain.md`).
 
 ## Stack notes

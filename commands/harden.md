@@ -1,7 +1,7 @@
 ---
 name: harden
-description: Prove built UI holds up: render every state, stress the worst cases, remove layout shift, review what the diff made worse.
-argument-hint: "[states|break|layout-shift|interrupt|review] [component, or a PR/branch for review]"
+description: Prove built UI holds up: render every state, stress the worst cases, sweep every width, remove layout shift, review what the diff made worse.
+argument-hint: "[states|break|viewport|layout-shift|interrupt|review] [component, or a PR/branch for review]"
 disable-model-invocation: true
 ---
 

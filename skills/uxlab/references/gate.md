@@ -28,7 +28,7 @@ Start the dev server yourself when the repo documents how (package.json scripts,
 |---|---|---|---|
 | G0 | Scope | Changed files (`git diff --name-only`), affected routes, the brief's state matrix, the contract from Step 2. In review mode: the screen's files and routes, and the state inventory from Step 3 | A matrix of route × state × viewport × theme is written down |
 | G1 | Code scan | `scripts/ui-scan.sh` (on the diff, or on the screen's paths in review mode), a pass of `web-interface-guidelines.md` over the same files, token check (no raw hex, palette classes, raw white/black, arbitrary px, off-scale spacing, foreign fonts). | Every `fix` hit fixed or justified, every `check` hit read |
-| G2 | Render | A screenshot per matrix cell; zero console errors | No clipping, overlap, horizontal overflow, broken wraps or clipped overlays; the primary action is visible at every viewport; long-content and empty variants render; dark theme checked if supported |
+| G2 | Render | A screenshot per matrix cell; the width sweep at T2; zero console errors | No clipping, overlap, horizontal overflow, broken wraps or clipped overlays; the primary action is visible at every viewport; long-content and empty variants render; dark theme checked if supported |
 | G3 | Interaction | A keyboard walk log of the primary task (key → result) | Tab order follows the visual order; focus visible everywhere; Enter/Space activate; Esc closes overlays and focus returns; modals trap focus; drags have alternatives; invalid submit shows inline errors and focuses the first; unsaved-changes guard; destructive actions confirm or undo; reload restores URL state; animations can be interrupted |
 | G4 | Accessibility measurement | Accessibility tree; contrast numbers (`scripts/token-contrast.mjs` + the in-page check); 200% zoom and 320px shots; reduced-motion emulation | Zero AA failures on changed screens (`accessibility.md`); screen-reader pass done or listed as not verified |
 | G5 | Clarity and heuristics | G2 shots and the G3 log | 3-second test (purpose, location, primary action, next step) passes; squint test; one primary action; reduction pass: every element names what gets harder without it, and the ones that name nothing were removed, merged or quieted; the heuristic lens below raises no P0 or P1 |
@@ -58,6 +58,7 @@ Every browser check runs through `"$UX/../../scripts/pw.sh"` (set `PW` to it): P
 
 ```sh
 $PW validate shots    http://localhost:3000/inbox --wait main --name inbox --out <scratchpad>/shots   # G2: 1440 and 390, light and dark, full page
+$PW validate sweep    http://localhost:3000/inbox --wait main                                         # G2 at T2: 320 to 1920 and both sides of each breakpoint, names what runs past the edge
 $PW validate keys     http://localhost:3000/inbox --wait main                                         # G3: focus order and a visible focus indicator
 $PW validate a11y     http://localhost:3000/inbox --wait main                                         # G4: axe WCAG 2.2 A/AA per scheme, plus the accessibility tree (.aria.yml)
 $PW validate contrast http://localhost:3000/inbox --wait main                                         # G4: rendered text contrast, alpha composited; ignores images and gradients, verify hits by eye
@@ -65,7 +66,7 @@ $PW validate contrast http://localhost:3000/inbox --wait main                   
 
 - Themes toggled by a class instead of the OS: add `--theme-class dark`. Reduced motion: `--reduced-motion`. Other sizes: `--widths 1440x900,768x1024,390x844`.
 - Behind a login: `$PW validate login http://localhost:3000` once (you sign in by hand in the window it opens), then pass `--auth .uxlab/auth.json` to every check. Keep that file out of git.
-- Reach other states (empty, error, loading) through real data, query params, or the app's mocks, one `--name` per state; list any state you could not reach.
+- Reach other states (empty, error, loading) through real data, query params, or the app's mocks, and a menu, dialog or tab with `--click "text=Menu"`, one `--name` per state; list any state you could not reach.
 - axe's `incomplete` list and the contrast hits are leads, not verdicts: confirm each on the screenshot.
 
 ## Fix loop

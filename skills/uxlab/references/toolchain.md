@@ -16,6 +16,7 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | Design in Pencil, `.pen` / `.lib.pen` files | Pencil MCP + `pencil-dev-skill:pencil-design` | Below |
 | Explore screen-level directions, compare models, style from a reference URL | `superdesign:superdesign` | Gated, below |
 | Measure a reference screen or site, extract its tokens | `design-analysis` | Skill, run as noted below |
+| Something breaks at some width, "no celular fica quebrado", responsive review of an app | viewport-audit | `uxlab/harden/viewport` (reads `vendor/viewport-audit/`) |
 | Mobile web or PWA "feels wrong on the phone" pass | mobile-native | Read `vendor/mobile-native/SKILL.upstream.md` |
 | How other products solve this exact problem: behaviour, states, input, motion, words, and the reason behind each | ui-research | `uxlab/direction` stage 3 (reads `vendor/ui-research/SKILL.upstream.md`) |
 | Several directions of one screen behind a picker, one at a time, full size | prototype | `uxlab/direction` stage 4 (reads `vendor/prototype-picker/SKILL.upstream.md` and `vendor/prototype-picker/PICKER.md`) |

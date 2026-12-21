@@ -38,7 +38,7 @@ Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+ and Googl
 | `/uxlab:audit` | An existing screen or repo: severity-ranked findings, no edits |
 | `/uxlab:plan` | Before each feature or redesign: the visual direction (references found and captured by the agent, three directions to pick from), then names, flow, surface, states, words |
 | `/uxlab:build` | Create or change a screen or component. Polish mode runs the whole-app pass |
-| `/uxlab:harden` | Render every state, stress the worst cases, remove layout shift, review the diff |
+| `/uxlab:harden` | Render every state, stress the worst cases, sweep every width, remove layout shift, review the diff |
 | `/uxlab:ship` | The gate and its verdict before merge |
 | `/uxlab:next` | Says which stage comes next, from `.uxlab/state.json` |
 
@@ -51,9 +51,10 @@ With no design system, `init` and `recipes/style` end by locking a closed vocabu
 ### Harden
 
 ```text
-/uxlab:harden                 states → break → layout-shift → interrupt → change-review
+/uxlab:harden                 states → break → viewport → layout-shift → interrupt → change-review
 /uxlab:harden states          every state of the screen, rendered
 /uxlab:harden break           one component under worst-case content, on a page of its own
+/uxlab:harden viewport        every width from 320 to 1920, and what runs past the edge
 /uxlab:harden layout-shift    every route at phone and desktop width, throttled, before/after video
 /uxlab:harden interrupt       every animation in the change, interrupted halfway
 /uxlab:harden review          what the diff made worse
@@ -61,7 +62,7 @@ With no design system, `init` and `recipes/style` end by locking a closed vocabu
 
 ### Polish an existing app
 
-`/uxlab:build` in Polish mode, weekly or before a launch: worst-case data (`break-ui`), layout shift, the phone pass (`mobile-native`), an animation review (`review-animations`), the details pass (`emil-design-eng`), `taste refine`, then `/uxlab:ship`. Each step's fixes land before the next step starts.
+`/uxlab:build` in Polish mode, weekly or before a launch: worst-case data, every width and the phone, layout shift, an animation review (`review-animations`), the details pass (`emil-design-eng`), `taste refine`, then `/uxlab:ship`. Each step's fixes land before the next step starts.
 
 ## Validation
 
@@ -70,6 +71,7 @@ The gate's evidence comes from `pw.sh`, a clean Chrome context per width and col
 ```sh
 PW=<uxlab>/scripts/pw.sh
 $PW validate shots    http://localhost:3000/inbox --wait main --name inbox   # 1440 and 390, light and dark, full page
+$PW validate sweep    http://localhost:3000/inbox                            # 320 to 1920: what runs past the edge, and at which widths
 $PW validate keys     http://localhost:3000/inbox                            # focus order, visible focus indicator
 $PW validate a11y     http://localhost:3000/inbox                            # axe WCAG 2.2 A/AA + accessibility tree
 $PW validate contrast http://localhost:3000/inbox                            # rendered text contrast, alpha composited
@@ -83,6 +85,8 @@ $PW shifts run shifts.config.cjs before                                      # l
 | `--theme-class dark` | Also toggle a class on `<html>`, for class-based themes |
 | `--reduced-motion` | Emulate `prefers-reduced-motion: reduce` |
 | `--name empty-inbox` | File name per state you reach |
+| `--click "text=Menu"` | Click first, to reach a menu, a dialog or a tab |
+| `--at 900,1100` | Extra widths for `sweep`, for breakpoints that live in JavaScript |
 | `--auth .uxlab/auth.json` | A signed-in session saved once with `$PW validate login <url>` (keep it out of git) |
 | `--out <folder>` | Output folder (default `.uxlab/validate`) |
 | `--headed` | Show the browser |
