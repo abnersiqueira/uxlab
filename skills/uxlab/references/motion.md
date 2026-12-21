@@ -86,6 +86,7 @@ Anything above 300ms on a work surface needs a stated reason.
 
 - Stagger only occasional entrances (first-run dashboard, onboarding), 30–50ms apart, at most about 6 items. Tables, inbox lists, kanban columns and virtualized rows never stagger; recycled rows would re-fire it.
 - Closing the gap after a removal is the list's job (≤ 200ms reflow).
+- A `layoutId` is unique per group on the page: two tab bars sharing one animate into each other. In a list, build it from the item's key. The element carrying it takes no `initial` or `exit`, or it fades mid-flight.
 - Tab content swaps instantly; only the indicator moves (≤ 250ms ease-in-out).
 - Changing numbers use `tabular-nums` and update in place. A count-up (NumberFlow) is for one hero number when its dataset changes, not for live refreshes.
 - Charts animate only when their dataset's identity changes; refetches and filters render static (`isAnimationActive={false}`).

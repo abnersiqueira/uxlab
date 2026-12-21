@@ -95,7 +95,7 @@ Rank with **Severity** in `gate.md` (P0 to P3). One root cause is one finding, w
 
 A change review is read-only, including the checkout. `git fetch` writes only to `.git` and is permitted. `gh pr checkout`, `git checkout`, `git switch` and `git stash` rewrite the files the author has open, so they are never permitted. Fetch pull request refs and read them in place.
 
-Rendered verification is opt-in here, in place of the gate's render checks. Mark visual and runtime claims **Not verified** unless the project exposes a cheap preview or the user asks for a rendered review. For `working` and `branch`, the checkout already is the head, so render it in place. For any other target, render an isolated worktree such as `git worktree add /tmp/review-<n> refs/remotes/pr/<n>` and remove it when done.
+Rendered verification is opt-in here, in place of the gate's render checks. Mark visual and runtime claims **Not verified** unless the project exposes a cheap preview or the user asks for a rendered review. A removal read off the diff with nothing replacing it is a source finding and needs no render. For `working` and `branch`, the checkout already is the head, so render it in place. For any other target, render an isolated worktree such as `git worktree add /tmp/review-<n> refs/remotes/pr/<n>` and remove it when done.
 
 ## Before you finish
 
@@ -135,7 +135,7 @@ Then the findings, with a `Status` column per **Classify every finding**:
 
 With no `Introduced` or `Regression` findings, omit the table and state "No actionable interface findings in this change."
 
-Then `Pre-existing` findings, at most three, highest severity first, stated plainly as not this change's responsibility. Omit the section when there are none.
+Then `Pre-existing` findings, at most three, highest severity first, stated plainly as not this change's responsibility. Say how many more exist. Omit the section when there are none.
 
 | Severity | Domain | Location | Issue |
 | --- | --- | --- | --- |

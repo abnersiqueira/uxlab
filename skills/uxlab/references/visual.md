@@ -63,7 +63,7 @@ Defaults for layout, spacing, type, colour, surfaces and icons. The repo's token
 ## Contrast (WCAG 2.2 AA gate)
 
 - Text 4.5:1. Large text 3:1, where large means at least 24px regular or 18.66px bold. UI components, icons, input borders that are the only cue, focus indicators and chart marks 3:1 against adjacent colours. Placeholder text that carries information is text. Disabled controls are exempt but stay legible.
-- Measure against the painted background (the card, not the page) in every state (hover, selected, disabled) and in both themes. Alpha tokens such as `text-foreground/40` or a `bg-primary/10` surface must be composited before measuring. Use `scripts/token-contrast.mjs` for token pairs and the in-page check in `gate.md` for rendered elements.
+- Measure against the painted background (the card, not the page) in every state (hover, selected, disabled) and in both themes. White text on a Tailwind `500` fill, and on several `600` ones, misses 4.5:1. Alpha tokens such as `text-foreground/40` or a `bg-primary/10` surface must be composited before measuring. Use `scripts/token-contrast.mjs` for token pairs and the in-page check in `gate.md` for rendered elements.
 - Fix by moving the semantic token's lightness while holding hue and chroma, then remeasure both themes. In a review, or when DESIGN.md pins a brand colour, report the pair, the ratio and the threshold instead of repainting.
 - WCAG decides. APCA is an advisory read only.
 
@@ -96,7 +96,7 @@ Defaults for layout, spacing, type, colour, surfaces and icons. The repo's token
 
 ## Overflow and responsive behaviour
 
-- Flex children get `min-w-0`, grid children `min-w-0 min-h-0`. Text containers use `max-width` and `min-height`, never fixed sizes; buttons size from their label.
+- In a row, say which child shrinks: the one holding text gets `min-w-0` (without it `truncate` and `break-words` do nothing), and icons, avatars, checkboxes and icon buttons get `shrink-0`, or a tight row squashes them. A `1fr` track holding long text or a table is `minmax(0, 1fr)`; grid children get `min-w-0 min-h-0`. Text containers use `max-width` and `min-height`, never fixed sizes; buttons size from their label.
 - Plan for minimum, typical and maximum content: 100+ character names, pt-BR strings about 30% longer than English, emoji, URLs and phone numbers in messages (`break-words`), badges and labels on one line (`whitespace-nowrap`).
 - When a sticky descendant exists (table header, composer), clip with `overflow-x-clip`; `overflow-hidden` on the ancestor breaks `position: sticky`. Fix overflow at its source.
 - Responsive change is structural: the sidebar collapses to a rail, list-detail stacks below about 768px, tables drop low-priority columns or become cards. Put breakpoints where content breaks; use container queries for panes inside resizable layouts (built into v4, a plugin in v3).

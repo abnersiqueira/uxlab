@@ -9,7 +9,7 @@ What to look for on the `-` side of a hunk and which skill owns the judgement.
 | `alt=`, `<label`, `for=`, `htmlFor`, `scope=` | `better-accessibility` | Image, field or table cell lost its programmatic association |
 | `<button>`, `<a>`, `<nav>`, `<main>`, `<ul>` replaced by `div` or `span` | `better-accessibility` | Keyboard and assistive-technology behavior was traded for styling |
 | `:focus-visible`, `:focus`, `outline`, `tabindex` | `better-accessibility` | Keyboard users lost the focus indicator or the element left the tab order |
-| `prefers-reduced-motion` | `better-accessibility` | Motion now ignores the user's system preference |
+| `prefers-reduced-motion`, `motion-safe:`, `motion-reduce:` | `better-accessibility` | Motion now ignores the user's system preference |
 | `prefers-contrast` | `better-colors` | Colors now ignore the user's contrast preference |
 | Logical properties swapped for `left` / `right` | `better-layout` | Direction-aware layout was dropped |
 | `lang=`, `dir=` | `better-typography` | Language metadata or text direction was dropped |
@@ -36,7 +36,7 @@ Restrict the search to deleted lines so additions do not mask a removal. Pass th
 ```bash
 git diff -U0 "$BASE" <head-ref> -- . <exclusions> \
   | grep -E '^-' | grep -vE '^--- (a/|/dev/null)' \
-  | grep -E 'aria-|role=|alt=|htmlFor|for=|scope=|focus|outline|tabindex|prefers-|lang=|dir=|text-wrap|line-clamp|overflow-wrap|tabular-nums|font-feature|inset-|-inline|-block'
+  | grep -E 'aria-|role=|alt=|htmlFor|for=|scope=|focus|outline|tabindex|prefers-|lang=|dir=|text-wrap|line-clamp|overflow-wrap|tabular-nums|font-feature|inset-|-inline|-block|<label|<button|<a[ >]|<nav|<main|<ul|motion-safe|motion-reduce'
 ```
 
 Leave `<head-ref>` off for a target that includes uncommitted work, so the diff runs against the working tree. Removed strings and swapped color tokens have no pattern; read those hunks.

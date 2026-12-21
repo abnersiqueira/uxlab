@@ -54,7 +54,7 @@ scan fix   positive-tabindex "tabIndex above 0 breaks focus order"             '
 scan fix   div-onclick       "click handler on div/span: use <button> or <Link>" '<(div|span)\b[^>]*\bonClick='
 scan check icon-button-name  "icon-only Button: needs aria-label or sr-only text"            '<Button\b(?![^>]*aria-label)[^>]*size="icon[^"]*"' -P
 scan fix   img-dimensions    "<img> without width/height (layout shift)"       '<img\b(?![^>]*\bwidth=)[^>]*>' -P
-scan check outline-none      "outline-none: confirm a focus-visible ring on the same element" 'outline-none|outline:\s*none'
+scan check outline-none      "outline-none or outline-hidden: confirm a focus-visible ring on the same element" 'outline-(none|hidden)|outline:\s*none'
 scan check paste-blocked     "onPaste: never block paste"                      'onPaste'
 scan check autofocus         "autoFocus: desktop only, single primary input"   '\bautoFocus\b'
 scan check text-below-floor  "functional text below 12px"                      'text-\[(8|9|10|11)px\]|font-size:\s*(8|9|10|11)px'
