@@ -825,7 +825,7 @@ a sprint), and strategic work (needs a decision, not just time).
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] All 6 sections completed (or targeted section if user specified)
 - [ ] Every finding has severity, location, fix recommendation, and UX principle cited
 - [ ] Heuristic findings grounded in cognitive principles (not just "violates H4")
@@ -842,7 +842,7 @@ The output MUST include:
 - [ ] AI Slop Analysis completed (D.6) with visual homogeneity scan, design system gap analysis, state coverage audit, and severity rating
 - [ ] Cognitive Load Analysis completed (E) with Laws of UX evaluation, Gestalt audit, attention mapping, decision architecture, and composite cognitive load score
 
-The output MUST NOT include:
+Not done while the output has:
 - Vague findings ("could be better", "needs work") — every issue must be specific and actionable
 - Scores without justification — every score must explain what earned or lost points
 - Recommendations without grounding — every fix must cite a UX principle

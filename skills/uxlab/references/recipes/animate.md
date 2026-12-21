@@ -984,7 +984,7 @@ Combine the requested animations into a single, complete, copy-paste-ready file.
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] Complete animation code (CSS @keyframes or Framer Motion) — copy-paste ready
 - [ ] Explicit duration and easing values with rationale
 - [ ] Reduced motion fallback (@media prefers-reduced-motion or useReducedMotion)
@@ -992,7 +992,7 @@ The output MUST include:
 - [ ] Stagger orchestration for list/grid animations
 - [ ] Both entrance and exit animations for elements that appear and disappear
 
-The output MUST NOT include:
+Not done while the output has:
 - Animations with no reduced motion fallback
 - Animations on layout properties (width, height, margin, padding, top, left)
 - Durations exceeding 700ms for any single UI animation

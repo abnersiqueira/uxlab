@@ -51,7 +51,7 @@ Above that floor, when sources disagree, the earlier one wins:
 2. The repo: tokens and components in code (what ships), then DESIGN.md (visual intent) and PRODUCT.md (product truth, voice, roles). When code and DESIGN.md disagree, say so; never restyle silently to match either. A deviation counts as accepted only when DESIGN.md's decision log records it or the user confirms it; notes elsewhere (review packets, PR comments) get flagged, not obeyed.
 3. The house rules below.
 4. This skill's references.
-5. Opinions built into recipes and specialist skills (Pencil's 44px everywhere, frontend-design's "aesthetic risk", antiwebslop's lint). Waive them where they collide with 1–3 (`references/toolchain.md`).
+5. Opinions built into recipes and specialist skills (Pencil's 44px everywhere, frontend-design's "aesthetic risk"). Waive them where they collide with 1–3 (`references/toolchain.md`).
 
 Every product screen is an *operate* surface: familiar patterns, one component vocabulary, density matched to the persona, brand in the details. A screen extends the existing system; a per-screen visual world, concept roll or new theme is out. At most one signature move, approved product-wide in DESIGN.md.
 

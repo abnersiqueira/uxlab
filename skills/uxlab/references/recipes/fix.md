@@ -682,10 +682,10 @@ Scoring guidance:
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] Complete slop report with every issue ID'd, categorized, and severity-rated
 - [ ] Principle citation for every non-obvious fix (WCAG guideline, NNG heuristic, or cognitive principle)
-- [ ] COMPLETE transformed code — full file, not patches, not diffs
+- [ ] Every fix applied to the file itself (edit in place; print the full file only when it can't be written)
 - [ ] All interactive elements have hover, focus-visible, active, and disabled states
 - [ ] All text meets WCAG AA contrast (4.5:1 normal, 3:1 large/UI)
 - [ ] Dark mode support on every color usage
@@ -695,7 +695,7 @@ The output MUST include:
 - [ ] Before/after scoring table with per-dimension breakdown
 - [ ] All business logic and functionality preserved exactly — design layer only
 
-The output MUST NOT include:
+Not done while the output has:
 - Pseudocode or placeholder comments like `/* add styles here */`
 - Breaking changes to component APIs, props, or data flow
 - New dependencies unless absolutely necessary (prefer Tailwind built-ins over adding libraries)
@@ -725,13 +725,9 @@ The output MUST NOT include:
 
 ---
 
-### Transformed Code
+### Changes
 
-#### [filename.tsx]
-\`\`\`tsx
-// COMPLETE fixed code here
-// Every fix annotated with a comment explaining WHY
-\`\`\`
+- `[filename.tsx]`: what changed, with the slop-report # it fixes (full code here only when the file could not be edited)
 
 #### Design Tokens (generated)
 \`\`\`css

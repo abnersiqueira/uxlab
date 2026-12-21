@@ -325,7 +325,7 @@ Run `/uxlab:next` to see the complete command map.
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] All 8 pre-launch categories with per-item status
 - [ ] Each item with evidence or reason for status
 - [ ] Blocking issues separated from recommendations
@@ -338,7 +338,7 @@ The output MUST include:
 - [ ] Priority framework (P0-P3) with decision matrix
 - [ ] Loop-back mapping to at least 8 uxlab commands with trigger signals
 
-The output MUST NOT include:
+Not done while the output has:
 - Items without status explanation
 - Generic advice without product specificity
 - False confidence (unverifiable items marked UNVERIFIED, not PASS)

@@ -301,7 +301,7 @@ Highlight:
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] All 10 dimensions scored with specific observations (minimum 2 working + 2 failing per dimension)
 - [ ] Named benchmark product for every dimension
 - [ ] Weighted overall score computed correctly using the formula
@@ -318,7 +318,7 @@ The output MUST include:
 - [ ] Upgrade roadmap table sorted by priority
 - [ ] Score projection showing expected score after each priority tier
 
-The output MUST NOT include:
+Not done while the output has:
 - Vague feedback ("could be better", "needs work") — every finding must be specific
 - Scores without justification — every score must cite what is present and what is missing
 - Recommendations without benchmarks — every upgrade must reference a product that does it well

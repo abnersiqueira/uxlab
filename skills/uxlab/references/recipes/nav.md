@@ -968,7 +968,7 @@ Non-negotiable accessibility requirements for all navigation components:
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] Complete React component with Tailwind — copy-paste ready
 - [ ] Active state with aria-current="page"
 - [ ] Mobile responsive transformation (hamburger, bottom tabs, or equivalent)
@@ -978,7 +978,7 @@ The output MUST include:
 - [ ] Dark mode support (dark: classes throughout)
 - [ ] Sticky/fixed positioning with backdrop blur
 
-The output MUST NOT include:
+Not done while the output has:
 - Navigation with no active state indication
 - Mobile menus without focus trap
 - Missing aria-label on nav elements

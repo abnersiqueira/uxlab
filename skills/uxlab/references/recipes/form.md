@@ -839,7 +839,7 @@ npm install react-hook-form @hookform/resolvers zod
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] Complete Zod validation schema with meaningful error messages
 - [ ] Full React component with react-hook-form integration
 - [ ] All form states handled (idle, validating, submitting, success, error)
@@ -849,7 +849,7 @@ The output MUST include:
 - [ ] Loading/submitting state on submit button
 - [ ] Single-file, copy-paste-ready code
 
-The output MUST NOT include:
+Not done while the output has:
 - Forms with no validation
 - Missing error messages (validation errors without user-facing text)
 - Submit buttons with no loading state

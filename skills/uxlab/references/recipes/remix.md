@@ -489,7 +489,7 @@ Remix decisions logged to `.uxlab/decisions.log`.
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] Exactly 5 problems identified with severity, principle, and user impact
 - [ ] Every problem cites a specific, named UX principle (not "usability issue" or "bad design")
 - [ ] Before/after description for every proposed fix
@@ -503,7 +503,7 @@ The output MUST include:
 - [ ] Before/after scoring across 8 dimensions
 - [ ] Validation plan with quick checks and user testing recommendations
 
-The output MUST NOT include:
+Not done while the output has:
 - Vague problem descriptions ("the design is cluttered") without specific principle citation
 - Changes justified by personal preference rather than principles
 - Incomplete code ("... rest of component" or "// add your styles here")

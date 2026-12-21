@@ -308,7 +308,7 @@ If `.uxlab/style.json` exists, consume it; `.uxlab/refs/board.json` fills anythi
 
 ### Step 9 — Accessibility Requirements
 
-Every screen MUST include:
+Every screen includes:
 
 1. **Landmark regions**: `<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>` — screen readers use these to navigate
 2. **Heading hierarchy**: h1 (page title) -> h2 (sections) -> h3 (subsections) — no skips

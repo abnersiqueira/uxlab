@@ -342,7 +342,7 @@ Each item includes: what is wrong, where it is, expected value, actual value, an
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] Every hardcoded value that should be a token is flagged with the correct token reference
 - [ ] Visual fidelity checked with specific values ("padding is 10px, should be 12px"), not vague
 - [ ] State coverage for all interactive elements with a component-by-state matrix
@@ -353,7 +353,7 @@ The output MUST include:
 - [ ] Ship readiness verdict
 - [ ] Prioritized punch list with severity ratings and specific fix instructions
 
-The output MUST NOT include:
+Not done while the output has:
 - Vague findings ("spacing seems off") — every issue must have exact expected vs. actual values
 - Missing fix instructions — every item must say how to fix it
 - Skipped categories — all audit dimensions must be covered even if clean

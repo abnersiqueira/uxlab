@@ -23,7 +23,7 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | An animation that jumps, restarts or swallows clicks when interrupted | interrupt-ui | `uxlab/harden/interrupt` (reads `vendor/interrupt-ui/SKILL.upstream.md`) |
 | Content that moves after it appears, CLS, "the button jumped" | fix-layout-shift | `uxlab/harden/layout-shift` (runs `vendor/fix-layout-shift/` from `~/.cache/uxlab/tools`) |
 | React Native / Expo motion | `animate-expo` | Skill |
-| Landing pages, marketing sites, checkout, pricing pages, positioning | `antiwebslop`, `frontend-design`, `revenue-centric-design` | Out of this hub's scope |
+| Landing pages, marketing sites, checkout, pricing pages, positioning | `taste`, `frontend-design`, `revenue-centric-design` | Out of this hub's scope |
 | Research methods, journey maps, personas, workshops | research skills | Table below |
 
 ## Other agents (OpenCode, Codex, Pi)

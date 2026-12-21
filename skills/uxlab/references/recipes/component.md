@@ -206,7 +206,7 @@ For every design decision, cite the law or heuristic:
 
 ### Step 4 — Build with Accessibility First
 
-Every component MUST include:
+Every component includes:
 
 1. **Semantic HTML**: Use native elements (`<button>`, `<input>`, `<dialog>`, `<nav>`) — never `<div onClick>`
 2. **ARIA attributes**: Only where native semantics are insufficient
@@ -261,7 +261,7 @@ Support light/dark via token switching. Respect density variants (compact, defau
 
 #### 6a — React/TypeScript + Tailwind (Primary Output)
 
-Every React component MUST include:
+Every React component includes:
 
 ```typescript
 // Complete imports — no missing deps

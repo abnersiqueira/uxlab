@@ -82,7 +82,7 @@ to `.gitignore`.
 
 ## Quality Gates
 
-The output MUST include:
+Done when the output has:
 - [ ] The route (sources and tags) stated before scouting
 - [ ] A shortlist in which every row has a live URL fetched this session or read from `.uxlab/refs/`
 - [ ] The user's own selection of 3-5 references, not an automatic pick
@@ -92,7 +92,7 @@ The output MUST include:
 - [ ] `medianScore` computed from the kept Awwwards references (nulls ignored)
 - [ ] A plain statement of any source that was unavailable
 
-The output MUST NOT include:
+Not done while the output has:
 - A site presented as an Awwwards winner, or a screen presented as a Mobbin result, from memory
 - Two or more traits taken from the same reference
 - Step-by-step browser MCP navigation to study a site. Capture is one script call
