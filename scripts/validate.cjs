@@ -80,7 +80,8 @@ async function open(browser, o, url, [w, h], scheme) {
   });
   if (sweeping) await ctx.addInitScript({ path: path.join(process.env.UXLAB_ROOT, "skills/uxlab/vendor/viewport-audit/measure.js") });
   const page = await ctx.newPage();
-  await page.goto(url, { waitUntil: "load", timeout: 45000 });
+  const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+  await page.waitForLoadState("load", { timeout: 10000 }).catch(() => {}); // an image may never load
   if (o.wait) await page.waitForSelector(o.wait, { state: "visible", timeout: 20000 });
   if (o.themeClass) await page.evaluate(([c, on]) => document.documentElement.classList.toggle(c, on), [o.themeClass, scheme === "dark"]);
   await sleep(o.settle);
@@ -88,7 +89,7 @@ async function open(browser, o, url, [w, h], scheme) {
     await page.click(o.click, { timeout: 10000 });
     await sleep(o.settle);
   }
-  return { ctx, page };
+  return { ctx, page, status: response?.status() ?? 0 };
 }
 
 async function shots(o) {
@@ -100,6 +101,8 @@ async function shots(o) {
       const file = path.join(o.out, `${stem(o, url)}-${size[0]}-${scheme}.png`);
       await page.screenshot({ path: file, fullPage: true });
       files.push(path.relative(process.cwd(), file));
+      const content = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (content > size[0]) files.push(`  ${content}px of content in a ${size[0]}px viewport: the shot is as wide as the content, a real screen cuts it or scrolls sideways`);
       await ctx.close();
     }
   } finally { await browser.close(); }
@@ -187,22 +190,47 @@ function measure() {
   for (const [el] of hidden) el.style.visibility = "hidden";
   const result = window.__viewportAudit.measure();
   for (const [el, was] of hidden) el.style.visibility = was;
-  return result;
+  return { ...result, cuts: cuts() };
+
+  // Upstream leaves out whatever a container clips. An app shell with overflow: hidden cuts controls nobody can scroll to.
+  // A transform on the way up means a carousel or a parked drawer, and a scroller means the content can be reached.
+  function cuts() {
+    const edge = document.documentElement.clientWidth, found = [];
+    const label = (el) => el.localName + (el.id ? `#${el.id}` : "") + [...el.classList].slice(0, 2).map((c) => `.${c}`).join("");
+    for (const el of document.body.querySelectorAll("*")) {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 1 || r.height <= 1 || r.right <= edge + 1) continue;
+      const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join("").trim();
+      if (!text && !el.matches("a[href], button, input, select, textarea")) continue;
+      if (getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden=true], [inert]")) continue;
+      for (let p = el; p && p !== document.body; p = p.parentElement) {
+        const s = getComputedStyle(p);
+        if (p !== el && /auto|scroll/.test(s.overflowX)) break;
+        if (p !== el && /hidden|clip/.test(s.overflowX) && s.textOverflow !== "ellipsis" && p.getBoundingClientRect().right < r.right - 1) {
+          found.push(`${label(p)} cuts ${label(el)} "${(text || el.getAttribute("aria-label") || el.textContent.trim()).slice(0, 40)}"`);
+          break;
+        }
+        if (s.transform !== "none" || s.translate !== "none") break;
+      }
+    }
+    return found;
+  }
 }
 
 // Adapted from sweep.mjs in jakubkrehel/skills, skills/viewport-audit (MIT). See NOTICE.
 async function sweepOne(browser, o, url) {
-  const { ctx, page } = await open(browser, o, url, [320, 900], o.schemes[0]);
+  const { ctx, page, status } = await open(browser, o, url, [320, 900], o.schemes[0]);
   await Promise.race([page.evaluate(() => window.__viewportAudit.settle()), sleep(10000)]); // an image may never load
   const grid = Array.from({ length: 41 }, (_, i) => 320 + i * 40);
   const extra = [...await page.evaluate(breakpoints), ...o.at.split(",").map(Number)].filter((w) => w > 320 && w < 1920);
   const widths = [...new Set([...grid, ...extra])].sort((a, b) => a - b);
-  const runs = [], elements = new Map(), notes = new Set();
+  const runs = [], elements = new Map(), cut = new Map(), notes = new Set();
   let failing = null;
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-    const { failed, scroll, lines } = await page.evaluate(measure);
+    const { failed, scroll, lines, cuts } = await page.evaluate(measure);
+    for (const name of cuts) cut.set(name, { from: width, ...cut.get(name), to: width });
     for (const line of lines) {
       const [, name, span] = line.match(/^  (.+) (spans .+)$/) ?? [];
       if (name) elements.set(name, { from: width, span: `${span} at ${width}`, ...elements.get(name), to: width });
@@ -214,11 +242,14 @@ async function sweepOne(browser, o, url) {
     failing.to = width;
     if (scroll > failing.scroll) Object.assign(failing, { worst: width, scroll });
   }
-  const landed = page.url() === new URL(url).href ? [] : [`  landed on ${page.url()}, not the route you asked for (a login? pass --auth)`];
+  if (page.url() !== new URL(url).href) notes.add(`  landed on ${page.url()}, not the route you asked for (a login? pass --auth)`);
+  if (status >= 400) notes.add(`  answered ${status}: this is an error page`);
+  if (cut.size > 5) notes.add(`  ${cut.size - 5} more cut by a container`);
   await ctx.close();
   return [
-    `${url}: ${runs.length ? "fails at " + runs.map((r) => `${r.from} to ${r.to} (worst ${r.worst})`).join(", ") : "holds at every width"}`,
-    ...landed, ...[...elements].map(([name, e]) => `  ${name}, ${e.from} to ${e.to}: ${e.span}`), ...notes,
+    `${url}: ${runs.length ? "fails at " + runs.map((r) => `${r.from} to ${r.to} (worst ${r.worst})`).join(", ") : cut.size ? "nothing passes the edge, but a container cuts content" : "holds at every width"}`,
+    ...[...elements].map(([name, e]) => `  ${name}, ${e.from} to ${e.to}: ${e.span}`),
+    ...[...cut].slice(0, 5).map(([name, c]) => `  ${name}, ${c.from} to ${c.to}`), ...notes,
   ].join("\n");
 }
 
@@ -226,7 +257,11 @@ async function sweep(o) {
   const browser = await launch(o);
   try {
     for (let i = 0; i < o.urls.length; i += 4)
-      console.log((await Promise.all(o.urls.slice(i, i + 4).map((url) => sweepOne(browser, o, url)))).join("\n"));
+      console.log((await Promise.all(o.urls.slice(i, i + 4).map((url) => sweepOne(browser, o, url).catch((e) => {
+        process.exitCode = 1;
+        const moved = /context was destroyed/.test(e.message);
+        return `${url}: not measured, ${moved ? "the page went elsewhere while it was measured (a login? pass --auth)" : e.message.split("\n")[0]}`;
+      })))).join("\n"));
   } finally { await browser.close(); }
 }
 

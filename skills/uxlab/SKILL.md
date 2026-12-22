@@ -55,7 +55,7 @@ Above that floor, when sources disagree, the earlier one wins:
 
 Every product screen is an *operate* surface: familiar patterns, one component vocabulary, density matched to the persona, brand in the details. A screen extends the existing system; a per-screen visual world, concept roll or new theme is out. At most one signature move, approved product-wide in DESIGN.md.
 
-The system fixes the vocabulary, never the composition. What leads, how the screen divides, its density and its rhythm are open on every T2 Build and Redesign, where the user is asked how many variations they want and each variation is bold, and `references/direction.md` decides them against real screens. When the weak part is the system itself (type scale, palette, radius, elevation), the direction names the change and it lands product-wide through System mode.
+The system fixes the vocabulary, never the composition. What leads, how the screen divides, its density and its rhythm are open on every T2 Build and Redesign without a supplied design, where the user is asked how many variations they want and each variation is bold, and `references/direction.md` decides them against real screens. When the weak part is the system itself (type scale, palette, radius, elevation), the direction names the change and it lands product-wide through System mode.
 
 ## Step 1: read the job
 

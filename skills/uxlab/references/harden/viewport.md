@@ -1,13 +1,13 @@
 <!-- Adapts jakubkrehel/skills by Jakub Krehel (MIT), skills/viewport-audit, to the uxlab harden stage. The skill itself is vendored unchanged in vendor/viewport-audit/. See NOTICE. -->
 # Viewport
 
-Find where a screen breaks or looks awkward between 320 and 1920px, and repair the constraint that causes it. Run it after `break` (worst-case data is what overflows) and before `layout-shift` (these fixes move things).
+Find where a screen breaks or looks awkward between 320 and 1920px, and repair the constraint that causes it. Run it after `break` (its fixes to the component come first) and before `layout-shift` (these fixes move things).
 
 Follow `vendor/viewport-audit/SKILL.upstream.md` (what counts as broken or awkward, repair never redesign, the fixes that only hide a finding) and read every screenshot against `vendor/viewport-audit/checks.md`. Four things change here.
 
 ## Scope
 
-The routes the change renders in. The whole app only when the user asks for it, or in the Polish whole-app pass.
+The routes the change renders in, each opened on its longest real record: the worst-case data of `break` lives on its own page and does not reach these. The whole app only when the user asks for it, or in the Polish whole-app pass.
 
 ## Measure and look through pw.sh
 
@@ -20,8 +20,11 @@ $PW validate shots http://localhost:3000/inbox --wait main --schemes light --wid
 ```
 
 - `sweep` prints, per route, the widths that fail and the element past the edge. It finds the breakpoints in the loaded CSS and tests both sides of each; pass `--at` for the ones that live in JavaScript (`useMediaQuery`, a sidebar's collapse width).
-- A named element is a lead: a drawer parked off screen shows up too. Confirm it on the screenshot.
-- "holds at every width" says nothing is cut off. A wrapped label, a lone card or a squeezed column still needs the look: 320, 844 by 390, 1920 and both sides of each breakpoint.
+- A named element is a lead: a drawer parked off screen shows up too. Confirm it on the screenshot. Under 600px `shots` emulates a phone, which zooms out until the overflow fits, so the element can look whole: the line "480px of content in a 320px viewport" under the file name is the break.
+- "cuts" names a container with `overflow: hidden` (often the app shell) that hides a control or text with no way to scroll to it.
+- "crosses" gives the two widths around a container query's threshold. The sweep does not test both sides of those by itself: run it again with `--at` on the widths between them.
+- "not measured" and "landed on" mean the route was not swept. Fix the access and run it again; never count it as holding.
+- "holds at every width" says nothing passes the edge or is cut at rest. A wrapped label, a lone card or a squeezed column still needs the look: 320, 844 by 390, 1920 and both sides of each breakpoint.
 - `shots` loads each width fresh, which is what someone on a phone gets. `sweep` resizes one page.
 
 ## The phone

@@ -7,12 +7,12 @@ Follow `vendor/explain-interface/SKILL.upstream.md` as written: scope to the que
 
 ## Run the recipes in the gate's Chrome
 
-Upstream assumes `chrome-devtools-mcp`. Here a script written for the job runs them in a clean context, with the tools `pw.sh setup` installed. Save it in the session scratchpad, paste one recipe in, and run `node effect.cjs <url>`:
+Upstream assumes `chrome-devtools-mcp`. Here a script written for the job runs them in a clean context, with the tools `pw.sh setup` installed. Save it in the session scratchpad, replace the `recipe` value with one whole function from `find-the-effect.md` or `read-the-system.md`, and run `node effect.cjs <url>`:
 
 ```js
 const { createRequire } = require("node:module");
 const { chromium } = createRequire(`${process.env.HOME}/.cache/uxlab/tools/`)("playwright-core");
-const recipe = () => { /* one recipe, pasted from find-the-effect.md or read-the-system.md */ };
+const recipe = () => document.title; // replace the whole function
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

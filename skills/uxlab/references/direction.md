@@ -117,7 +117,7 @@ The brief with its thesis is the design document. When the feature continues int
 
 ## 6. Critique
 
-Before the user sees the build, it goes on the wall. With a supplied design there is no wall: the comparison in `uxlab/recipes/from-design` replaces steps 1 and 2.
+Before the user sees the build, it goes on the wall. With a supplied design there is no wall and the design is not up for improvement: the comparison in `uxlab/recipes/from-design` replaces this whole stage, its completion line included.
 
 1. Capture the build with the same script the references used: `$PW capture <url> --out .uxlab/refs/_build`.
 2. Dispatch the `critic` agent (inline: `uxlab/recipes/grade`). It scores the build and the best reference on the same ten dimensions and routes each fix.

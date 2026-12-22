@@ -63,7 +63,7 @@ Defaults for layout, spacing, type, colour, surfaces and icons. The repo's token
 ## Contrast (WCAG 2.2 AA gate)
 
 - Text 4.5:1. Large text 3:1, where large means at least 24px regular or 18.66px bold. UI components, icons, input borders that are the only cue, focus indicators and chart marks 3:1 against adjacent colours. Placeholder text that carries information is text. Disabled controls are exempt but stay legible.
-- Measure against the painted background (the card, not the page) in every state (hover, selected, disabled) and in both themes. White text on a Tailwind `500` fill, and on several `600` ones, misses 4.5:1. Alpha tokens such as `text-foreground/40` or a `bg-primary/10` surface must be composited before measuring. Use `scripts/token-contrast.mjs` for token pairs and the in-page check in `gate.md` for rendered elements.
+- Measure against the painted background (the card, not the page) in every state (hover, selected, disabled) and in both themes. White text on a saturated Tailwind `500` fill (blue, green, red, orange, violet), and on some `600` ones, misses 4.5:1. Alpha tokens such as `text-foreground/40` or a `bg-primary/10` surface must be composited before measuring. Use `scripts/token-contrast.mjs` for token pairs and the in-page check in `gate.md` for rendered elements.
 - Fix by moving the semantic token's lightness while holding hue and chroma, then remeasure both themes. In a review, or when DESIGN.md pins a brand colour, report the pair, the ratio and the threshold instead of repainting.
 - WCAG decides. APCA is an advisory read only.
 

@@ -7,7 +7,7 @@ Follow `vendor/build-design/SKILL.upstream.md` as written (read the values at th
 
 ## The direction is already picked
 
-`uxlab/direction` stages 3 and 4 (wall, directions) are skipped. Write the thesis (stage 5) from the design, and ask only about what it leaves open. When the design looks weak, say so once, in one line, and build it.
+At T2, `uxlab/direction` stages 3 and 4 (wall, directions) are skipped: write the thesis (stage 5) from the design, and ask only about what it leaves open. The comparison below stands in for stage 6. At T0 and T1 there is no thesis: go straight to the values. When the design looks weak, say so once, in one line, and build it.
 
 ## Where the values come from
 
