@@ -11,7 +11,7 @@ The diff decides the list: everything the change added or edited that opens, clo
 
 ## Run it through pw.sh
 
-Upstream assumes DevTools. Here the browser is the gate's clean Chrome (`scripts/pw.sh`, tools in `~/.cache/uxlab/tools`), driven by a script you write for the job: open the route, trigger the element, interrupt at about 30% and 70% of its duration, and read the element's computed `transform` and `opacity` on every frame. Slowed-down looks use `page.emulateMedia` for `prefers-reduced-motion` and the Web Animations API's `playbackRate`.
+Upstream assumes DevTools. Here the browser is the gate's clean Chrome (`scripts/pw.sh`, tools in `~/.cache/uxlab/tools`), driven by a script you write for the job (`chromium.launch()` with no `channel`, because macOS quits a windowless Chrome after 30s): open the route, trigger the element, interrupt at about 30% and 70% of its duration, and read the element's computed `transform` and `opacity` on every frame. Slowed-down looks use `page.emulateMedia` for `prefers-reduced-motion` and the Web Animations API's `playbackRate`.
 
 A jump is a frame whose value moves far more than its neighbours. Keep the frame log for each finding: it is the evidence the report cites.
 

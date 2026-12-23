@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// uxlab validation runner: playwright-core with the installed Chrome, in a clean context per
+// uxlab validation runner: playwright-core with the browser pw.sh picks, in a clean context per
 // width and colour scheme. Run it through scripts/pw.sh, which resolves playwright-core and
 // axe-core from ~/.cache/uxlab/tools.
 //

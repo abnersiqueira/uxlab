@@ -17,6 +17,6 @@ Claude Code plugin: UX/UI design skills, commands and agents for web products. A
 - A new reference file needs a row in its domain `SKILL.md` and the plugin entry stays in `.claude-plugin/plugin.json`. A new skill needs both `plugin.json` `skills` and the `uxlab` router table.
 - Every file derived from Sumi, bama or Krehel keeps its provenance header comment. Edit derived files freely; update `NOTICE` when the kind of change is new.
 - Sumi's trademark policy forbids the names "Sumi" and "Phazur" in this product. Mention them only as attribution in `NOTICE`, `README.md` and header comments.
-- Every browser step goes through `scripts/pw.sh`: `playwright-core` and `axe-core` from `~/.cache/uxlab/tools` and a clean context of the installed Chrome. Never add Playwright, Puppeteer or axe to this repo's or a project's `package.json`, and never drive the person's own Chrome profile.
+- Every browser step goes through `scripts/pw.sh`: `playwright-core` and `axe-core` from `~/.cache/uxlab/tools` and a clean context of `chrome-headless-shell` (the installed Chrome only with a window: macOS quits it after about 30s without one). Never add Playwright, Puppeteer or axe to this repo's or a project's `package.json`, and never drive the person's own Chrome profile.
 - Run `node --test scripts/sweep.test.cjs` after touching `scripts/validate.cjs`, `scripts/pw.sh` or `vendor/viewport-audit/`.
 - Run `claude plugin validate . --strict` after touching `.claude-plugin/` or any frontmatter.

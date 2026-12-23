@@ -14,7 +14,7 @@ const { createRequire } = require("node:module");
 const { chromium } = createRequire(`${process.env.HOME}/.cache/uxlab/tools/`)("playwright-core");
 const recipe = () => document.title; // replace the whole function
 (async () => {
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await chromium.launch(); // no channel: "chrome": macOS quits it after 30s with no window
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(process.argv[2], { waitUntil: "load" });
   await page.waitForTimeout(1500); // drop this line to catch an entrance with getAnimations()

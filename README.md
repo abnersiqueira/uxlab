@@ -21,7 +21,7 @@ These agents get uxlab through `skillsctl` in [abnersiqueira/skills](https://git
 
 ### The browser tools
 
-Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+ and Google Chrome (or `CHROME_PATH` pointing at another Chromium). The first run installs `playwright-core` and `axe-core` into `~/.cache/uxlab/tools`; nothing is ever added to your project's `package.json`. To install ahead of time:
+Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+. The first run installs `playwright-core` and `axe-core` into `~/.cache/uxlab/tools` and downloads `chrome-headless-shell` (`CHROME_PATH` points at another Chromium instead). Google Chrome is only needed for `login` and `--headed`; nothing is ever added to your project's `package.json`. To install ahead of time:
 
 ```sh
 <uxlab>/scripts/pw.sh setup

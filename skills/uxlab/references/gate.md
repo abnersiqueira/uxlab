@@ -20,7 +20,7 @@ One gate replaces the old chain (critique + heuristics, audit + WCAG, web-interf
 | Design file (Pencil frames, Superdesign drafts) | G2, G5, G6, G7 on renders; implementation parts of G3 and G4 are N/A |
 | Existing captures (screenshots the user shared or saved in the repo) | Count for the matrix cells they show when they are newer than the files they depict; cite path and date |
 
-Start the dev server yourself when the repo documents how (package.json scripts, README); if it needs secrets or a login you do not have, ask once, then fall back to code-only mode and say so. When `pw.sh` cannot launch Chrome (no Chrome installed: set `CHROME_PATH`; no Node: install Node 18+), switch to code-only mode and tell the user which checks that leaves unverified.
+Start the dev server yourself when the repo documents how (package.json scripts, README); if it needs secrets or a login you do not have, ask once, then fall back to code-only mode and say so. When `pw.sh` cannot launch Chrome (the `chrome-headless-shell` download failed: set `CHROME_PATH`; no Node: install Node 18+), switch to code-only mode and tell the user which checks that leaves unverified.
 
 ## Checks
 
@@ -54,7 +54,7 @@ node "$UX/scripts/token-contrast.mjs" packages/ui/src/styles/*.css
 ```
 Auto pairs tagged `text-conv` exist only by shadcn naming: grep how the pair is really rendered before fixing it. Add the pairs the screen actually renders with `--pair fg:bg[:min]`; a side can be a literal or carry alpha and a surface beneath, e.g. `--pair white:destructive --pair muted-foreground:muted/40@card`.
 
-Every browser check runs through `"$UX/../../scripts/pw.sh"` (set `PW` to it): Playwright with the installed Chrome, a clean context per width and colour scheme, tools in `~/.cache/uxlab/tools` and nothing added to the project. The first run installs them; `pw.sh setup` does it ahead of time. Save output under the session scratchpad with `--out`.
+Every browser check runs through `"$UX/../../scripts/pw.sh"` (set `PW` to it): Playwright with `chrome-headless-shell`, a clean context per width and colour scheme, tools in `~/.cache/uxlab/tools` and nothing added to the project. The first run installs them; `pw.sh setup` does it ahead of time. Save output under the session scratchpad with `--out`.
 
 ```sh
 $PW validate shots    http://localhost:3000/inbox --wait main --name inbox --out <scratchpad>/shots   # G2: 1440 and 390, light and dark, full page
