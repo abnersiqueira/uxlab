@@ -58,6 +58,10 @@ scan check outline-none      "outline-none or outline-hidden: confirm a focus-vi
 scan check paste-blocked     "onPaste: never block paste"                      'onPaste'
 scan check autofocus         "autoFocus: desktop only, single primary input"   '\bautoFocus\b'
 scan check text-below-floor  "functional text below 12px"                      'text-\[(8|9|10|11)px\]|font-size:\s*(8|9|10|11)px'
+scan fix   img-alt           "<img> without alt: alt=\"\" when decorative, else its purpose" '<img\b(?![^<]*(\balt\b|\{\.\.\.))[^<]*(?<!=)>' -P
+scan check role-on-div       "role on a div: use the native element, or ship its whole keyboard model" '<(div|span|li|tr|td)\b[^>]*\brole="(button|link|tab|checkbox|switch|menuitem)"'
+scan check submit-disabled   "submit locked until valid: keep it enabled, show the errors on submit" 'disabled=\{!\s*([A-Za-z_]+\.)*(isValid|valid)\b'
+scan check live-region-mounted "live region mounted with its text is not announced: render it empty first" '&&\s*\(?\s*<[^>]*(role="status"|aria-live="polite")'
 
 # Motion
 scan fix   transition-all    "name the transitioned properties"                'transition-all|transition:\s*all'
@@ -66,6 +70,7 @@ scan check scale-zero        "enter from scale(0.95) + opacity, not scale(0)" 's
 scan check long-duration     "UI motion over 300ms: needs a reason"            'duration-([4-9][0-9]{2}|[0-9]{4})\b|duration:\s*0?\.[4-9]|[4-9][0-9]{2}ms'
 scan check hover-transform   "hover moves layout: use color/background/opacity" 'hover:(scale|-?translate)|whileHover'
 scan check decorative-loop   "looping animation: only for live state or real progress" 'animate-(bounce|ping)\b|repeat:\s*Infinity'
+scan check spring-bounce     "bounce on a work tool: 0, or up to 0.2 after a flick" 'bounce:\s*(0?\.0*[1-9]|[1-9])'
 scan check pulse-unguarded    "animate-pulse without motion-safe: (skeletons only, under motion-safe:)" '(?<!motion-safe:)\banimate-pulse\b' -P
 scan info  reduced-motion    "motion guard present (verify coverage)"          'prefers-reduced-motion|motion-safe:|motion-reduce:|useReducedMotion'
 
@@ -73,6 +78,7 @@ scan info  reduced-motion    "motion guard present (verify coverage)"          '
 scan fix   raw-hex-class     "raw hex in class: use a semantic token"          '\[#[0-9a-fA-F]{3,8}\]'
 scan check raw-palette       "raw Tailwind palette: use semantic tokens"       '\b(bg|text|border|ring|fill|stroke|from|to|via)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\b'
 scan check raw-white-black   "raw white/black: use a foreground token and measure contrast in both themes" '\b(text|bg|border|ring|fill|stroke)-(white|black)(/[0-9]+)?\b'
+scan check primitive-var     "primitive colour in a component rule: point a semantic token at it" '^(?!\s*--).*(?<!,)(?<!, )var\(--(color-)?(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]{2,3}\)' -P
 scan check dark-override     "manual dark: color override: tokens swap themes" '\bdark:(bg|text|border|ring)-'
 scan check arbitrary-px      "arbitrary px value: prefer the scale"            '-\[[0-9]+(\.[0-9]+)?px\]'
 scan fix   z-escalation      "z-index escalation: use the z-scale / isolation" 'z-\[[0-9]{4,}\]|z-index:\s*[0-9]{4,}'
@@ -84,9 +90,12 @@ scan info  vh-shell          "100vh/h-screen: app shells use dvh"              '
 
 # Copy and locale
 scan fix   ascii-ellipsis    "use … not ..."                                   '[A-Za-zÀ-ÿ]\.\.\.["'\''<`]'
-scan check non-intl-format   "format with the shared Intl helpers (UI locale)" '\.toFixed\(|toLocaleString\(\)|(R|US)\$\s?\$\{|\$\$\{|[€£]\s?\$\{'
+scan check non-intl-format   "format with the shared Intl helpers (UI locale)" '\.toFixed\(|toLocale(Date|Time)?String\(\)|(R|US)\$\s?\$\{|\$\$\{|[€£]\s?\$\{'
 scan check generic-label     "generic label: verb + object (Salvar alterações, Criar fluxo)" '(>\s*|["\x27])(OK|Ok|Enviar|Submit|Continuar|Confirmar|Sim|Não|Salvar|Criar)\s*(<|["\x27])'
 scan check number-input      "type=number: money, phones and codes use type=text + inputmode" 'type=["\x27{]+number'
 scan check oops-copy         "error copy: no Ops!/Oops, no blame"              '\b(Ops|Oops|Opa)\b'
+scan check confirm-generic   "cut the question: the title names action and object (Excluir 3 contatos?), the body the loss" '\b(Tem certeza|Are you sure)\b'
+scan check success-filler    "success copy: cut the filler (Senha redefinida)" '\bcom sucesso\b|\b[A-Za-z]+ successfully\b[^=]*["\x27<`]'
+scan check link-generic      "link text alone must name the destination"        '>\s*(Clique aqui|Saiba mais|Aqui|aqui|Click here|Learn more|Here|here)\s*</(a|Link)>'
 
 exit 0

@@ -19,4 +19,5 @@ Claude Code plugin: UX/UI design skills, commands and agents for web products. A
 - Sumi's trademark policy forbids the names "Sumi" and "Phazur" in this product. Mention them only as attribution in `NOTICE`, `README.md` and header comments.
 - Every browser step goes through `scripts/pw.sh`: `playwright-core` and `axe-core` from `~/.cache/uxlab/tools` and a clean context of `chrome-headless-shell` (the installed Chrome only with a window: macOS quits it after about 30s without one). Never add Playwright, Puppeteer or axe to this repo's or a project's `package.json`, and never drive the person's own Chrome profile.
 - Run `node --test scripts/sweep.test.cjs` after touching `scripts/validate.cjs`, `scripts/pw.sh` or `vendor/viewport-audit/`.
+- Run `node --test scripts/ui-scan.test.cjs` after touching `skills/uxlab/scripts/ui-scan.sh`. A rule arrives with a line it reports and a line it leaves alone.
 - Run `claude plugin validate . --strict` after touching `.claude-plugin/` or any frontmatter.

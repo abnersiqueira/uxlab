@@ -1,6 +1,6 @@
 # uxlab Krehel no Fluxo Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** the vendored `better-*` rules reach the stages that need them, the static scan catches the mechanical ones, and a T2 change is challenged before it ships.
 
@@ -35,12 +35,12 @@
 - Modify: `skills/uxlab/scripts/ui-scan.sh`, `AGENTS.md`
 
 **Interfaces:**
-- Produces: rule names `img-alt` (fix), `role-on-div`, `submit-disabled`, `live-region-mounted`, `live-assertive`, `confirm-generic`, `success-filler`, `link-generic`, `primitive-var`, `spring-bounce`, `height-auto` (all check); `non-intl-format` also matches `toLocaleDateString()` and `toLocaleTimeString()`.
+- Produces: rule names `img-alt` (fix), `role-on-div`, `submit-disabled`, `live-region-mounted`, `confirm-generic`, `success-filler`, `link-generic`, `primitive-var`, `spring-bounce` (all check); `non-intl-format` also matches `toLocaleDateString()` and `toLocaleTimeString()`.
 
-- [ ] Write the test: a table of `[rule, file extension, caught lines, ignored lines]`, one test per rule, each writing the lines to a temp file and running `ui-scan.sh` on it. The ignored lines include every Review Focus case about the scan.
-- [ ] Run `node --test scripts/ui-scan.test.cjs`. Expected: every rule's test fails because the rule is absent.
-- [ ] Add the rules. Run again. Expected: all pass.
-- [ ] `AGENTS.md`: run this test after touching `ui-scan.sh`. Commit.
+- [x] Write the test: a table of `[rule, file extension, caught lines, ignored lines]`, one test per rule, each writing the lines to a temp file and running `ui-scan.sh` on it. The ignored lines include every Review Focus case about the scan.
+- [x] Run `node --test scripts/ui-scan.test.cjs`. Expected: every rule's test fails because the rule is absent.
+- [x] Add the rules. Run again. Expected: all pass.
+- [x] `AGENTS.md`: run this test after touching `ui-scan.sh`. Commit.
 
 ### Task 2: Every better-* has a stage that opens it
 
@@ -85,3 +85,8 @@
 
 - [ ] Run the 0.5.1 and the new `ui-scan.sh` on the same take4me screen, read-only. Open every new hit and mark it defect or noise. Expected: more defects than noise; a rule that is mostly noise is fixed or dropped, with its test.
 - [ ] All three test files pass; `claude plugin validate . --strict` passes. Commit.
+
+## Rulings
+
+- Task 1: `live-assertive` and `height-auto` were written, measured on take4me and evoluAIv2, and dropped. Two of the three assertive hits were real alerts, and the one `height: "auto"` works: the case that breaks (children that swap) does not show on one line. Cost if wrong: two rules a reviewer applies by hand, from the `better-*` tables.
+- Task 1: `primitive-var` ignores a primitive used as the fallback of another variable, which is how chart libraries ship.

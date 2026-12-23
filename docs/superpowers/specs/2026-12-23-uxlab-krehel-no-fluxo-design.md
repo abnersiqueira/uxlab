@@ -18,7 +18,7 @@ O que a medição mostrou:
 ## Objetivos
 
 1. Cada lente do `improve` lê a tabela "Before you finish" da sua `better-*`.
-2. `ui-scan.sh` ganha 11 regras e amplia 1, com termos em português, cada uma com um caso que pega e um que ignora.
+2. `ui-scan.sh` ganha 9 regras e amplia 1, com termos em português, cada uma com um caso que pega e um que ignora.
 3. O gate tem um piso de severidade e uma ordem de conserto: apagar, usar o nativo, reusar, corrigir o valor, adicionar.
 4. `harden` ganha o passo `reject`, só em T2.
 5. Prova: o scan da 0.5.1 e o da 0.6.0 na mesma tela do take4me, com cada achado novo conferido no código.
