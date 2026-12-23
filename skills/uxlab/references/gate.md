@@ -27,7 +27,7 @@ Start the dev server yourself when the repo documents how (package.json scripts,
 | # | Check | Evidence | Pass when |
 |---|---|---|---|
 | G0 | Scope | Changed files (`git diff --name-only`), affected routes, the brief's state matrix, the contract from Step 2. In review mode: the screen's files and routes, and the state inventory from Step 3 | A matrix of route × state × viewport × theme is written down |
-| G1 | Code scan | `scripts/ui-scan.sh` (on the diff, or on the screen's paths in review mode), a pass of `web-interface-guidelines.md` over the same files, token check (no raw hex, palette classes, raw white/black, arbitrary px, off-scale spacing, foreign fonts). | Every `fix` hit fixed or justified, every `check` hit read |
+| G1 | Code scan | `scripts/ui-scan.sh` (on the diff, or on the screen's paths in review mode), a pass of `web-interface-guidelines.md` over the same files, token check (no raw hex, palette classes, raw white/black, arbitrary px, off-scale spacing, foreign fonts). At T2 and in review mode, also the **Before you finish** table of each `vendor/better-<name>/SKILL.upstream.md` whose domain the files touch | Every `fix` hit fixed or justified, every `check` hit read |
 | G2 | Render | A screenshot per matrix cell; the width sweep at T2; zero console errors | No clipping, overlap, horizontal overflow, broken wraps or clipped overlays; the primary action is visible at every viewport; long-content and empty variants render; dark theme checked if supported |
 | G3 | Interaction | A keyboard walk log of the primary task (key → result) | Tab order follows the visual order; focus visible everywhere; Enter/Space activate; Esc closes overlays and focus returns; modals trap focus; drags have alternatives; invalid submit shows inline errors and focuses the first; unsaved-changes guard; destructive actions confirm or undo; reload restores URL state; animations can be interrupted |
 | G4 | Accessibility measurement | Accessibility tree; contrast numbers (`scripts/token-contrast.mjs` + the in-page check); 200% zoom and 320px shots; reduced-motion emulation | Zero AA failures on changed screens (`accessibility.md`); screen-reader pass done or listed as not verified |
@@ -71,7 +71,7 @@ $PW validate contrast http://localhost:3000/inbox --wait main                   
 
 ## Fix loop
 
-1. Fix every P0 and P1.
+1. Fix every P0 and P1. When more than one fix would work, take the first that does: **delete** (the separator a gap already makes, the ARIA a native element carries), **use the platform** (native element, the primitive), **reuse** (a token, step or component the repo has), **correct the value**, and only then **add**. Code that adds what a deletion would solve is itself a finding. Motion has its own order in `motion.md`.
 2. Rerun the affected checks and capture after-shots of each fix.
 3. Update each finding's status.
 4. Stop after two rounds. Whatever remains goes in the report with its severity; a user's screenshot outranks any capture you staged.
@@ -84,6 +84,15 @@ $PW validate contrast http://localhost:3000/inbox --wait main                   
 | **P1** | An AA failure on a secondary path; a reachable state is missing (loading, empty, error); a visible design-system violation (a deviation recorded in DESIGN.md or confirmed by the user is not one; one justified only outside DESIGN.md is P2 and flagged); competing primary actions or unclear hierarchy; overflow or truncation with realistic data; a label promising a different outcome |
 | **P2** | Inconsistency or polish (off-scale spacing, icon size mismatch), copy improvements, minor craft tells |
 | **P3** | Taste; omit unless asked |
+
+**Floor.** Once confirmed, these are never below P1, however small the surface, and P0 on the primary path. A report cap or a "top 5" never drops one:
+
+- State or meaning carried by colour alone, or by motion alone, with no icon, label or value left behind.
+- Truncated content with no way to reach the full value.
+- Content or a control reachable only past a scroll edge or behind a disclosure, with nothing that hints at it.
+- An error that names no way out of it.
+- A semantic colour used against its meaning (the danger hue on a harmless action), or a destructive action that looks like its neighbours.
+- Motion or auto-playing content that ignores `prefers-reduced-motion`.
 
 `ui-scan.sh` `fix` hits are P1 candidates, `check` hits P2 candidates; each needs confirmation. Tie-break: "would a user contact support about this?" → at least P1.
 
