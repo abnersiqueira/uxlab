@@ -1,0 +1,87 @@
+# uxlab Krehel no Fluxo Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** the vendored `better-*` rules reach the stages that need them, the static scan catches the mechanical ones, and a T2 change is challenged before it ships.
+
+**Architecture:** no new skill. `improve.md` and `gate.md` point at the vendored tables; `ui-scan.sh` gains single-line regexes; `harden/reject.md` is one new reference reached from the hub.
+
+**Tech Stack:** Markdown skills, bash with ripgrep, `node --test`.
+
+**Spec:** `docs/superpowers/specs/2026-12-23-uxlab-krehel-no-fluxo-design.md`
+
+## Global Constraints
+
+- T0 and T1 gain no stage and no reading.
+- House references win over `vendor/`; `vendor/` is not edited.
+- A new scan rule starts at `check`; `fix` only when no legitimate use exists.
+- A new reference gets a row in the hub, uses `domain/name`, and opens with its provenance comment.
+- `claude plugin validate . --strict` passes after manifest or frontmatter edits.
+
+## Review Focus
+
+- An `<img>` whose handler has an arrow (`onError={() => …}`) before `alt`, or that spreads props: not reported.
+- A tag split over several lines: not reported on its first line as missing what comes later.
+- `role="alert"` mounted with its message is announced: not reported.
+- A token file that defines `--primary: var(--blue-600)`: not reported.
+- A user running `reject` with uncommitted work: nothing of theirs is stashed, switched or reverted.
+
+---
+
+### Task 1: The scan catches the mechanical rules
+
+**Files:**
+- Create: `scripts/ui-scan.test.cjs`
+- Modify: `skills/uxlab/scripts/ui-scan.sh`, `AGENTS.md`
+
+**Interfaces:**
+- Produces: rule names `img-alt` (fix), `role-on-div`, `submit-disabled`, `live-region-mounted`, `live-assertive`, `confirm-generic`, `success-filler`, `link-generic`, `primitive-var`, `spring-bounce`, `height-auto` (all check); `non-intl-format` also matches `toLocaleDateString()` and `toLocaleTimeString()`.
+
+- [ ] Write the test: a table of `[rule, file extension, caught lines, ignored lines]`, one test per rule, each writing the lines to a temp file and running `ui-scan.sh` on it. The ignored lines include every Review Focus case about the scan.
+- [ ] Run `node --test scripts/ui-scan.test.cjs`. Expected: every rule's test fails because the rule is absent.
+- [ ] Add the rules. Run again. Expected: all pass.
+- [ ] `AGENTS.md`: run this test after touching `ui-scan.sh`. Commit.
+
+### Task 2: Every better-* has a stage that opens it
+
+**Files:**
+- Create: `scripts/refs.test.cjs`
+- Modify: `skills/uxlab/references/{improve,gate,toolchain}.md`, `skills/uxlab/references/harden/switcher.md`, `AGENTS.md`
+
+**Interfaces:**
+- Produces: `refs.test.cjs` checks (a) every `vendor/<path>` and `uxlab/<name>` written in the hub, its references, `commands/` and `agents/` exists; (b) `improve.md` names each of the seven `better-*` domains.
+
+- [ ] Write the test. Run it. Expected: (b) fails naming all seven; (a) passes, or names a real broken path to fix here.
+- [ ] `improve.md` lenses: 3 reads `better-layout`, `better-typography`, `better-colors`, `better-ui`; 4 `better-writing`; 5 `better-motion`; 6 `better-accessibility`; one rule says it is the "Before you finish" table alone and that house values win.
+- [ ] `gate.md` G1: at T2 and in review mode, the same tables for the domains the diff touches.
+- [ ] `toolchain.md`: `vendor/better-writing/patterns.md` in Deep recipes. `switcher.md`: the select's focus ring is visible on a light page.
+- [ ] Run the test. Expected: pass. Commit.
+
+### Task 3: Severity floor and fix order
+
+**Files:**
+- Modify: `skills/uxlab/references/gate.md`, `skills/uxlab/references/harden/change-review.md`
+
+- [ ] `gate.md` Severity: a floor list, never below P1 once confirmed, P0 on the primary path. Fix loop: the five-step order.
+- [ ] `change-review.md`: floor findings are exempt from the 15-finding cap.
+- [ ] `node --test scripts/refs.test.cjs` passes. Commit.
+
+### Task 4: Reject
+
+**Files:**
+- Create: `skills/uxlab/references/harden/reject.md`
+- Modify: `skills/uxlab/SKILL.md`, `commands/harden.md`, `README.md`, `NOTICE`
+
+**Interfaces:**
+- Produces: `uxlab/harden/reject`, last step of `harden`, T2 only, argument `reject`.
+
+- [ ] Write the reference: surfaces before and after, journeys, the test without the change, the measure again, the verdict per change (kept, shrunk, reverted), read-only on the user's tree.
+- [ ] Route it. `node --test scripts/refs.test.cjs` passes. Commit.
+
+### Task 5: Proof on take4me, then release
+
+**Files:**
+- Modify: `.claude-plugin/plugin.json` (0.6.0)
+
+- [ ] Run the 0.5.1 and the new `ui-scan.sh` on the same take4me screen, read-only. Open every new hit and mark it defect or noise. Expected: more defects than noise; a rule that is mostly noise is fixed or dropped, with its test.
+- [ ] All three test files pass; `claude plugin validate . --strict` passes. Commit.
