@@ -125,7 +125,8 @@ Anything above 300ms on a work surface needs a stated reason.
 | `transition-all` | medium (high when layout properties change) | name the properties |
 | Trigger-anchored overlay animating from the centre | medium | trigger origin (dialogs exempt) |
 | Keyframes on rapidly re-triggered UI | medium | transitions or springs |
-| Movement with no reduced variant, or a reduced variant that kills feedback | medium | reduced variant |
+| Movement with no reduced variant | high (on the gate's **Floor**) | reduced variant |
+| A reduced variant that kills feedback | medium | keep opacity, colour and progress |
 | Hover motion on touch | medium | `(hover: hover) and (pointer: fine)` |
 | Drag with a fixed tween, distance-only dismissal or no pointer capture | medium | spring + velocity + capture |
 | Symmetric press and release, slow exits, exits through a different path | medium | asymmetric, same edge |

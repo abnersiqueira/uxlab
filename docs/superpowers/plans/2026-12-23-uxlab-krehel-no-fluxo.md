@@ -96,3 +96,13 @@
 ## Proof
 
 Read-only, 0.5.1 against 0.6.0. take4me: 1062 to 1069 scan hits; evoluAIv2: 1136 to 1167; none lost. New hits: 30 "com sucesso", 4 "Tem certeza", 3 submits locked until valid, 1 bouncy spring; each was opened, and all break a rule the house already writes. On the Novidades screen (`news-admin.tsx`) the scan adds the locked submit (line 134), and the `better-colors` table adds the archived posts' text dimmed with `opacity-60` (line 168). Not exercised: `improve`, `gate` and `reject` run end to end on a rendered screen.
+
+## Final review
+
+One reviewer read `f14e139..8739ec1`: no Critical, two Important, eight Minor.
+
+- Fixed: `reject` edits only lines written in the same session and otherwise recommends; the reduced-motion floor covers movement only and `motion.md` rates it the same.
+- Fixed, raised from Minor because Review Focus names them: `img-alt` on a `>` comparison, a spaced spread and `v-bind`; `primitive-var` on one-line token blocks, gradients and `color-mix`. Each test failed first.
+- Fixed, raised from Minor because the agent would compare the wrong side: `reject` on a new screen, and a capture taken after the change.
+- Ruling: `reject` names no default worktree command. The user's instructions own that tool, and step 4 covers its absence. Cost if wrong: a verdict marked *inferred* where a render was possible.
+- Deferred: `submit-disabled` misses `isPending || !isValid`; `primitive-var` reports continuation lines of a multi-line token; consumers beyond the five `change-review` expands are not named as unverified; `improve` sets no tier limit on the new tables.

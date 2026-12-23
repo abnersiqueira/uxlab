@@ -92,7 +92,7 @@ $PW validate contrast http://localhost:3000/inbox --wait main                   
 - Content or a control reachable only past a scroll edge or behind a disclosure, with nothing that hints at it.
 - An error that names no way out of it.
 - A semantic colour used against its meaning (the danger hue on a harmless action), or a destructive action that looks like its neighbours.
-- Motion or auto-playing content that ignores `prefers-reduced-motion`.
+- Movement (translation, scale, parallax) or auto-playing content with no reduced variant. What `references/motion.md` keeps under reduced motion (opacity, colour, spinners, progress, the brief press scale) is not a finding.
 
 `ui-scan.sh` `fix` hits are P1 candidates, `check` hits P2 candidates; each needs confirmation. Tie-break: "would a user contact support about this?" → at least P1.
 
