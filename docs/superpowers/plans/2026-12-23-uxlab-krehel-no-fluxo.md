@@ -83,8 +83,8 @@
 **Files:**
 - Modify: `.claude-plugin/plugin.json` (0.6.0)
 
-- [ ] Run the 0.5.1 and the new `ui-scan.sh` on the same take4me screen, read-only. Open every new hit and mark it defect or noise. Expected: more defects than noise; a rule that is mostly noise is fixed or dropped, with its test.
-- [ ] All three test files pass; `claude plugin validate . --strict` passes. Commit.
+- [x] Run the 0.5.1 and the new `ui-scan.sh` on the same take4me screen, read-only. Open every new hit and mark it defect or noise. Expected: more defects than noise; a rule that is mostly noise is fixed or dropped, with its test.
+- [x] All three test files pass; `claude plugin validate . --strict` passes. Commit.
 
 ## Rulings
 
@@ -92,3 +92,7 @@
 - Task 1: `primitive-var` ignores a primitive used as the fallback of another variable, which is how chart libraries ship.
 - Task 2: the select's focus ring is drawn inside its dark surface instead of taking upstream's `outline-color: auto`, which computes to the white text colour and vanishes on a light page (checked in the browser).
 - Task 4: `reject` leaves the tool that creates a worktree to the user's instructions, and prefers captures or a deployed copy of the base.
+
+## Proof
+
+Read-only, 0.5.1 against 0.6.0. take4me: 1062 to 1069 scan hits; evoluAIv2: 1136 to 1167; none lost. New hits: 30 "com sucesso", 4 "Tem certeza", 3 submits locked until valid, 1 bouncy spring; each was opened, and all break a rule the house already writes. On the Novidades screen (`news-admin.tsx`) the scan adds the locked submit (line 134), and the `better-colors` table adds the archived posts' text dimmed with `opacity-60` (line 168). Not exercised: `improve`, `gate` and `reject` run end to end on a rendered screen.
