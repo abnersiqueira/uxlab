@@ -161,7 +161,7 @@ The list's 6px padding keeps its own scrolling from clipping focus rings. The re
 
 .state-switcher-select select:focus-visible {
   outline: 2px solid rgb(255 255 255 / 0.7);
-  outline-offset: 2px;
+  outline-offset: -4px; /* inside its own dark surface: the page behind may be light */
 }
 
 .state-switcher-select svg {

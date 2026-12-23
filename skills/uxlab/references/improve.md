@@ -18,10 +18,12 @@ Paths starting with `references/` or `vendor/` are files of this skill; `domain/
 |---|---|---|---|
 | 1 | Job and clarity | Can a new person say what this screen is for and what to do next within five seconds? | the `ux-pass` skill; `ux-evaluation/nng-ux-heuristics`; `ux-evaluation/cognitive-psychology-ux` |
 | 2 | Pattern | Is each part the pattern people already know for this job, placed where they look for it? | `ux-evaluation/ui-pattern-intelligence`; `layout-and-flows/page-composition-engine`; `layout-and-flows/navigation-pattern-encyclopedia`; `references/navigation.md` |
-| 3 | Hierarchy and look | Does one thing lead, and do spacing, type, colour and surfaces say the same thing about importance? | `references/visual.md`; `visual-design/visual-design-mastery`; `vendor/emil-design-eng/SKILL.upstream.md` (Component Building Principles); `vendor/apple-design/SKILL.upstream.md` |
-| 4 | Words and states | Does every label name its action, and does every state (empty, loading, error, long, zero, many) hold? | `references/copy.md`; `forms-and-content/micro-copy-intelligence`; `uxlab/harden/states`; `references/components.md` |
-| 5 | Motion and feel | Does each response feel immediate, and does motion explain a change rather than decorate it? | `references/motion.md`; `remove-animations` (cut before adding); `vendor/find-animation-opportunities/SKILL.upstream.md`; `vendor/improve-animations/SKILL.upstream.md`; `vendor/emil-design-eng/SKILL.upstream.md` (Review Checklist) |
-| 6 | Access | Can it be operated by keyboard and read at AA contrast, at 390 and at 1440? | `references/accessibility.md` |
+| 3 | Hierarchy and look | Does one thing lead, and do spacing, type, colour and surfaces say the same thing about importance? | `references/visual.md`; `visual-design/visual-design-mastery`; `vendor/emil-design-eng/SKILL.upstream.md` (Component Building Principles); `vendor/apple-design/SKILL.upstream.md`; tables of `better-layout`, `better-typography`, `better-colors`, `better-ui` |
+| 4 | Words and states | Does every label name its action, and does every state (empty, loading, error, long, zero, many) hold? | `references/copy.md`; `forms-and-content/micro-copy-intelligence`; `uxlab/harden/states`; `references/components.md`; table of `better-writing` |
+| 5 | Motion and feel | Does each response feel immediate, and does motion explain a change rather than decorate it? | `references/motion.md`; `remove-animations` (cut before adding); `vendor/find-animation-opportunities/SKILL.upstream.md`; `vendor/improve-animations/SKILL.upstream.md`; `vendor/emil-design-eng/SKILL.upstream.md` (Review Checklist); table of `better-motion` |
+| 6 | Access | Can it be operated by keyboard and read at AA contrast, at 390 and at 1440? | `references/accessibility.md`; table of `better-accessibility` |
+
+"Table of `better-<name>`" is the **Before you finish** section of `vendor/better-<name>/SKILL.upstream.md`, read alone: each row is a pattern to look for in the screen's code and its fix. The rest of that skill opens only when a row needs its reason. Where a row's value differs from `references/`, the house value wins.
 
 Per lens:
 
