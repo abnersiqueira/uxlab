@@ -7,7 +7,7 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | Need | Go to | How |
 |---|---|---|
 | Screenshots, dark mode and reduced motion, keyboard walk, axe, accessibility tree, rendered contrast | `scripts/pw.sh validate` (Playwright, clean Chrome) | Commands in `gate.md` |
-| Capture reference sites with measured DNA | `scripts/capture.sh` (Playwright) | `/uxlab:inspo` |
+| Capture reference sites with measured DNA | `scripts/capture.sh` (Playwright) | `uxlab/recipes/inspo` |
 | Add, search, compose or fix shadcn components, presets, registries, chat primitives | `shadcn` | Skill |
 | Tailwind v4 wiring, `@theme`, CSS-first config (v4 repos only) | `tailwind-v4` | Skill |
 | `@xyflow/react` code: nodes, edges, handles, sub-flows, undo, layout, review | `react-flow`, `react-flow-advanced`, `react-flow-architecture`, `react-flow-code-review`, `dagre-react-flow` | Skills |
@@ -16,7 +16,7 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | Design in Pencil, `.pen` / `.lib.pen` files | Pencil MCP + `pencil-dev-skill:pencil-design` | Below |
 | Build a design that already exists: a Pencil frame, a Figma link, an image | build-design | `uxlab/recipes/from-design` (reads `vendor/build-design/`) |
 | How a live site or one effect on it was built | explain-interface | `uxlab/recipes/effect` (reads `vendor/explain-interface/`) |
-| Explore screen-level directions, compare models, style from a reference URL | `superdesign:superdesign` | Gated, below |
+| Explore screen-level directions, compare models, style from a reference URL | Superdesign CLI (`npx`) | Gated, below |
 | Measure a reference screen or site, extract its tokens | `design-analysis` | Skill, run as noted below |
 | Something breaks at some width, "no celular fica quebrado", responsive review of an app | viewport-audit | `uxlab/harden/viewport` (reads `vendor/viewport-audit/`) |
 | Mobile web or PWA "feels wrong on the phone" pass | mobile-native | Read `vendor/mobile-native/SKILL.upstream.md` |
@@ -32,7 +32,7 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 
 ## Other agents (OpenCode, Codex, Pi)
 
-Skill names here are the Claude Code names. In another agent, load the same skill when it is installed there; when it is missing, apply this hub's rules and read the referenced files directly. Claude Code plugins (pencil-dev-skill, superdesign) exist only in Claude Code, but the Pencil MCP (configured in OpenCode's `opencode.json`) and the Superdesign CLI (`npx`) work from any agent. `scripts/pw.sh` needs only Node 18+ and Chrome, so it works from any agent.
+Skill names here are the Claude Code names. In another agent, load the same skill when it is installed there; when it is missing, apply this hub's rules and read the referenced files directly. The pencil-dev-skill plugin exists only in Claude Code, but the Pencil MCP (configured in OpenCode's `opencode.json`) and the Superdesign CLI (`npx`) work from any agent. `scripts/pw.sh` needs only Node 18+ and Chrome, so it works from any agent.
 
 ## Vendored skills
 
