@@ -38,7 +38,7 @@ Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+. The firs
 | `/uxlab:audit` | An existing screen or repo: severity-ranked findings, no edits |
 | `/uxlab:plan` | Before each feature or redesign: the visual direction (references found and captured by the agent, three directions to pick from), then names, flow, surface, states, words |
 | `/uxlab:build` | Create or change a screen or component. Polish mode runs the whole-app pass |
-| `/uxlab:harden` | Render every state, stress the worst cases, sweep every width, remove layout shift, review the diff |
+| `/uxlab:harden` | Render every state, stress the worst cases, sweep every width, remove layout shift, review the diff, try to reject it |
 | `/uxlab:ship` | The gate and its verdict before merge |
 | `/uxlab:next` | Says which stage comes next, from `.uxlab/state.json` |
 
@@ -53,13 +53,14 @@ With no design system, `init` and `recipes/style` end by locking a closed vocabu
 ### Harden
 
 ```text
-/uxlab:harden                 states → break → viewport → layout-shift → interrupt → change-review
+/uxlab:harden                 states → break → viewport → layout-shift → interrupt → change-review → reject
 /uxlab:harden states          every state of the screen, rendered
 /uxlab:harden break           one component under worst-case content, on a page of its own
 /uxlab:harden viewport        every width from 320 to 1920, and what runs past the edge
 /uxlab:harden layout-shift    every route at phone and desktop width, throttled, before/after video
 /uxlab:harden interrupt       every animation in the change, interrupted halfway
 /uxlab:harden review          what the diff made worse
+/uxlab:harden reject          before and after on every surface the change reaches: kept, shrunk or reverted
 ```
 
 ### Polish an existing app

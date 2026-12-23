@@ -49,8 +49,8 @@ https://github.com/jakubkrehel/skills
 Copyright (c) 2026 Jakub Krehel, licensed under the MIT License
 (see licenses/krehel-MIT.txt).
 
-Derived material: skills/uxlab/references/harden/, from the state-machine, break
-and interface-review skills, adapted to the uxlab stages, gate severity and
+Derived material: skills/uxlab/references/harden/, from the state-machine, break,
+interface-review and afk (its "Try to reject it" step) skills, adapted to the uxlab stages, gate severity and
 browser runner.
 
 Vendored unchanged in skills/uxlab/vendor/ (SKILL.md renamed SKILL.upstream.md)

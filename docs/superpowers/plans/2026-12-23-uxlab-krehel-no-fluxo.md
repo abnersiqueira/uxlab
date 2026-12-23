@@ -51,20 +51,20 @@
 **Interfaces:**
 - Produces: `refs.test.cjs` checks (a) every `vendor/<path>` and `uxlab/<name>` written in the hub, its references, `commands/` and `agents/` exists; (b) `improve.md` names each of the seven `better-*` domains.
 
-- [ ] Write the test. Run it. Expected: (b) fails naming all seven; (a) passes, or names a real broken path to fix here.
-- [ ] `improve.md` lenses: 3 reads `better-layout`, `better-typography`, `better-colors`, `better-ui`; 4 `better-writing`; 5 `better-motion`; 6 `better-accessibility`; one rule says it is the "Before you finish" table alone and that house values win.
-- [ ] `gate.md` G1: at T2 and in review mode, the same tables for the domains the diff touches.
-- [ ] `toolchain.md`: `vendor/better-writing/patterns.md` in Deep recipes. `switcher.md`: the select's focus ring is visible on a light page.
-- [ ] Run the test. Expected: pass. Commit.
+- [x] Write the test. Run it. Expected: (b) fails naming all seven; (a) passes, or names a real broken path to fix here.
+- [x] `improve.md` lenses: 3 reads `better-layout`, `better-typography`, `better-colors`, `better-ui`; 4 `better-writing`; 5 `better-motion`; 6 `better-accessibility`; one rule says it is the "Before you finish" table alone and that house values win.
+- [x] `gate.md` G1: at T2 and in review mode, the same tables for the domains the diff touches.
+- [x] `toolchain.md`: `vendor/better-writing/patterns.md` in Deep recipes. `switcher.md`: the select's focus ring is visible on a light page.
+- [x] Run the test. Expected: pass. Commit.
 
 ### Task 3: Severity floor and fix order
 
 **Files:**
 - Modify: `skills/uxlab/references/gate.md`, `skills/uxlab/references/harden/change-review.md`
 
-- [ ] `gate.md` Severity: a floor list, never below P1 once confirmed, P0 on the primary path. Fix loop: the five-step order.
-- [ ] `change-review.md`: floor findings are exempt from the 15-finding cap.
-- [ ] `node --test scripts/refs.test.cjs` passes. Commit.
+- [x] `gate.md` Severity: a floor list, never below P1 once confirmed, P0 on the primary path. Fix loop: the five-step order.
+- [x] `change-review.md`: floor findings are exempt from the 15-finding cap.
+- [x] `node --test scripts/refs.test.cjs` passes. Commit.
 
 ### Task 4: Reject
 
@@ -75,8 +75,8 @@
 **Interfaces:**
 - Produces: `uxlab/harden/reject`, last step of `harden`, T2 only, argument `reject`.
 
-- [ ] Write the reference: surfaces before and after, journeys, the test without the change, the measure again, the verdict per change (kept, shrunk, reverted), read-only on the user's tree.
-- [ ] Route it. `node --test scripts/refs.test.cjs` passes. Commit.
+- [x] Write the reference: surfaces before and after, journeys, the test without the change, the measure again, the verdict per change (kept, shrunk, reverted), read-only on the user's tree.
+- [x] Route it. `node --test scripts/refs.test.cjs` passes. Commit.
 
 ### Task 5: Proof on take4me, then release
 
@@ -90,3 +90,5 @@
 
 - Task 1: `live-assertive` and `height-auto` were written, measured on take4me and evoluAIv2, and dropped. Two of the three assertive hits were real alerts, and the one `height: "auto"` works: the case that breaks (children that swap) does not show on one line. Cost if wrong: two rules a reviewer applies by hand, from the `better-*` tables.
 - Task 1: `primitive-var` ignores a primitive used as the fallback of another variable, which is how chart libraries ship.
+- Task 2: the select's focus ring is drawn inside its dark surface instead of taking upstream's `outline-color: auto`, which computes to the white text colour and vanishes on a light page (checked in the browser).
+- Task 4: `reject` leaves the tool that creates a worktree to the user's instructions, and prefers captures or a deployed copy of the base.
