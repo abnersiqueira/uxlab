@@ -77,3 +77,25 @@ test("Explore separates component variants, screen directions and supplied desig
   assert.ok(direction.includes("vendor/prototype-picker/SKILL.upstream.md"));
   assert.ok(direction.includes("uxlab/recipes/from-design"));
 });
+
+test("the critique uses just the lenses, then returns evidence to one gate", () => {
+  const critique = page("direction").split("## 6. Critique")[1].split("## 7.")[0];
+  const relay = page("improve");
+  assert.ok(critique.includes("lenses 3–6 only"));
+  assert.ok(relay.includes("return to the caller"));
+  assert.ok(relay.includes("harden") && relay.includes("ship"));
+  const gate = page("gate");
+  for (const ref of ["vendor/better-interface/SKILL.upstream.md", "vendor/better-interface/review-format.md", "scripts/findings.cjs"]) {
+    assert.ok(gate.includes(ref) && fs.existsSync(path.join(hub, ref)), ref);
+  }
+  assert.ok(gate.includes("Não verificado") && gate.includes("Parcial"));
+});
+
+test("the critic and inline grading resolve the same bundled comparison protocol", () => {
+  const critic = read(path.join(root, "agents/critic.md"));
+  for (const ref of ["references-and-sectors/reference-intelligence/comparison-protocol", "visual-design/visual-design-mastery/visual-scoring-framework"]) {
+    const [domain, ...parts] = ref.split("/");
+    assert.ok(fs.existsSync(path.join(root, "skills", domain, "references", parts.join("/") + ".md")));
+    assert.ok(critic.includes(ref) && page("recipes/grade").includes(ref), ref);
+  }
+});

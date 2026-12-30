@@ -30,9 +30,11 @@ Notation: `domain/name` is `references/name.md` of the `uxlab:domain` skill, and
 
 The tier sets how much runs: T0 is `build` alone with the gate's one line; T1 is `build`, `harden` with `break`, `layout-shift` and `review`, then `ship`; T2 is every stage from `plan`, and the job closes with `references/direction.md` stage 7 (learn). Without a command, read the request, place it in a stage and say which.
 
-When a stage hands work to other skills in sequence, each skill does its one job and names the owner of anything outside it; its fixes land before the next skill starts, so each one reviews what will ship; and its findings go into the gate report in the gate's format.
+UXLab coordinates each screen. After feature planning, carry the agreed task, persona and constraints into the brief. Pass the approved brief to implementation. Use the same contract, states and evidence through `build`, `harden` and `ship`. Each specialist hands the changed surface and any open findings to the next. Read the bundled Interfaces files relative to this skill in both Codex and Claude Code. No separate installation is required.
 
-A stage is done when its completion line below holds. Then set `stage` for the feature in `.uxlab/state.json`, creating the file if needed:
+For a T2 build, improvement or audit, open **One report** in `uxlab/gate` before collecting findings. Each stage contributes evidence to that report. The gate owns the final verdict. Apply T0 and T1 scope even when several specialists could help. A read-only review leaves the project and stage state untouched.
+
+A stage is done when its completion line below holds. For work that permits edits, set `stage` for the feature in `.uxlab/state.json`, creating the file if needed:
 
 ```json
 { "contract": ".uxlab/contract.md", "features": { "<slug>": { "stage": "harden", "tier": "T2", "updated": "2026-11-02" } } }
@@ -123,7 +125,7 @@ Done when the brief's state matrix is implemented, the screen renders without co
 
 ## Step 5: verify
 
-Run the gate in `references/gate.md` at the job's tier: scope, code scan, render matrix, keyboard walk, accessibility measurements, clarity heuristics, system and motion craft, copy, AI checks. Fix P0 and P1, at most two rounds.
+Run the gate in `references/gate.md` at the job's tier. Carry forward checks on the current render and rerun anything invalidated by edits. The gate sets one two-round limit for fixes across the job. Audit and review stay read-only.
 
 Done when the gate's completion criterion holds, or the report lists what remains with severity and what could not be verified.
 

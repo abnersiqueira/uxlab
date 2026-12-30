@@ -1,3 +1,4 @@
+<!-- Coverage and grouping adapted from jakubkrehel/skills, better-interface (MIT). UXLab retains its gate and severity scale. See NOTICE. -->
 # Verification gate and review mode
 
 One gate replaces the old chain (critique + heuristics, audit + WCAG, web-interface-guidelines, anti-slop + craft). Checks run from objective to subjective, because a broken layout makes hierarchy judgements meaningless. One severity scale, one report.
@@ -10,6 +11,42 @@ One gate replaces the old chain (critique + heuristics, audit + WCAG, web-interf
 | T1 component | One component changed, no new flow | G0, G1, G2 (1440 and 390, changed states only), G3 on that component, G6 |
 | T2 screen | New or changed screen, flow or shared DS component | G0–G7, plus G8 when AI features are involved |
 | Review | The user asked for critique or audit | Every check the evidence allows; no code edits unless asked |
+
+## One report
+
+Start with the brief, contract and scope. Keep one set of findings through the lenses, critic or supplied-design comparison, hardening and final checks. Use `vendor/better-interface/SKILL.upstream.md` sections 4–5 for ownership and evidence and `vendor/better-interface/review-format.md` for coverage. UXLab owns ordering, severity, limits and the verdict. Read these references directly. Never launch a second review or restart a completed stage.
+
+For a T2 screen or full audit, account for accessibility, layout, writing, typography, colors, UI and motion. For each, read its bundled `better-*` checklist and cite the evidence inspected, findings or reason it remains unverified. Open the relevant detail when needed, including `vendor/better-accessibility/forms.md` for invalid focus, `vendor/better-layout/spacing-and-adaptivity.md` for narrow tables, and `vendor/better-typography/wrapping-and-punctuation.md` for text measure. Reuse current evidence. For targeted work keep only applicable domains and checks.
+
+### Combine findings
+
+Give one root cause a stable ID, one owner and one fix. Record a row per affected location or check. Include the source, observed symptom and its evidence. Keep distinct causes separate even in the same file. Use **Severity** below for each observation, including the floor. Scores and specialist rankings inform the evidence only.
+
+For T2 edits keep the rows in `.uxlab/features/<slug>.findings.json` for the current brief. Reuse the file across stages of the same change only. Start with `[]` for a new change. Keep sensitive data out. Example of a single observation after a rerun:
+
+```json
+[
+  {
+    "cause": "close-name",
+    "owner": "better-accessibility",
+    "source": "G4",
+    "severity": "P1",
+    "evidence": "Dialog.tsx:42, unnamed close button in before/390.aria.yml",
+    "fix": "Give the icon button a localized accessible name",
+    "recheck": { "passed": true, "evidence": "after/390.aria.yml, button Fechar" }
+  }
+]
+```
+
+Omit `recheck` until the check runs again. For every affected row, replace stale results with the latest rerun, or remove `recheck` if blocked. Keep the failure reason. Before fixes and before reporting, run:
+
+```sh
+node "$UX/scripts/findings.cjs" < ".uxlab/features/$slug.findings.json"
+```
+
+Use the skill folder for `UX` and the feature identifier for `slug`. The command groups by cause, retains all evidence and takes the highest severity. Resolve conflicting owners or fixes at the underlying rule, then retry. A group stays open until every observation has a passing rerun. A user waiver stays separate and quoted. If the command cannot run, apply the same rules manually and disclose the gap.
+
+For T1, targeted work or a read-only review, merge inline using the same rules. Reviews skip the fix loop and leave project files untouched. A change-only review keeps its own scope and classification from `uxlab/harden/change-review`.
 
 ## Evidence modes
 
@@ -71,9 +108,11 @@ $PW validate contrast http://localhost:3000/inbox --wait main                   
 
 ## Fix loop
 
-1. Fix every P0 and P1. When more than one fix would work, take the first that does: **delete** (the separator a gap already makes, the ARIA a native element carries), **use the platform** (native element, the primitive), **reuse** (a token, step or component the repo has), **correct the value**, and only then **add**. Code that adds what a deletion would solve is itself a finding. Motion has its own order in `motion.md`.
+One round covers a pass through the applicable stages and verification of its fixes. A lens, the critic and a later stage share the same two rounds. Review and audit skip this loop.
+
+1. Fix every in-scope P0 and P1. Route shared changes through System mode. When more than one fix would work, take the first that does: **delete** (the separator a gap already makes, the ARIA a native element carries), **use the platform** (native element, the primitive), **reuse** (a token, step or component the repo has), **correct the value**, and only then **add**. Code that adds what a deletion would solve is itself a finding. Motion has its own order in `motion.md`.
 2. Rerun the affected checks and capture after-shots of each fix.
-3. Update each finding's status.
+3. Record the latest result for each affected state, consumer, viewport and theme. Check for regressions in earlier lenses. Only repeat affected checks in round two.
 4. Stop after two rounds. Whatever remains goes in the report with its severity; a user's screenshot outranks any capture you staged.
 
 ## Severity
@@ -96,15 +135,16 @@ $PW validate contrast http://localhost:3000/inbox --wait main                   
 
 `ui-scan.sh` `fix` hits are P1 candidates, `check` hits P2 candidates; each needs confirmation. Tie-break: "would a user contact support about this?" → at least P1.
 
-Verdict: any open P0 → **Alto risco**; any open P1 → **Precisa de ajustes**; otherwise **Sólido**.
+Give one verdict in order of precedence. An open P0 means **Alto risco**. An open P1 means **Precisa de ajustes**. Missing required evidence means **Parcial**. Only a verified scope earns **Sólido**. Always list skipped checks with reasons. A high visual score cannot override a finding.
 
 ## Report
 
-Write it in the user's language; keep it terse.
+Give one report in the user's language. Include each cause once with all its locations, owner, fix and verification status. Fold in the lens summary, critic's deltas or supplied-design comparison, hardening results and before/after evidence when applicable. Show all P0 and P1 findings before capping minor issues. Keep the supporting files as evidence.
 
 ```text
 Gate de UI: <escopo> · <tier> · Veredito: Precisa de ajustes
 Evidência: <URL @ commit>; capturas: <pasta> (1440 e 390 × padrão/vazio/erro; claro/escuro)
+Cobertura: <domínios e evidência> · <avaliação visual, se aplicável>
 1. [P0] Esc não fecha "Transferir conversa"; o foco fica atrás do overlay. G3 passo 4; src/features/inbox/transfer-dialog.tsx:41. Correção: usar DialogContent do packages/ui. Corrigido (depois: shots/after/transfer-390.png)
 2. [P1] …
 P2 (top 5): …

@@ -89,7 +89,7 @@ Do not report scope creep. Whether a change does too much is a process question,
 
 ## 7. Report through the gate
 
-Rank with **Severity** in `gate.md` (P0 to P3). One root cause is one finding, with every confirmed location in its row, and at most 15 findings in total; the ones on the gate's **Floor** do not count toward it. The verdict comes from `gate.md` and covers `Introduced` and `Regression` findings only.
+Rank with **Severity** in `gate.md` (P0 to P3). Use **One report** in `uxlab/gate` to combine locations by cause. Keep all P0 and P1 findings. During hardening, return observations to the enclosing gate and stop. The calling stage handles any fixes. For a standalone change review use the format below. Its verdict covers `Introduced` and `Regression` findings only.
 
 ## Never mutate the working tree
 

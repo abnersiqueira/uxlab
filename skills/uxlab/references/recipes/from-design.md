@@ -33,4 +33,4 @@ $PW validate shots http://localhost:3000/inbox --wait main --schemes light --wid
 
 Put the shot beside the frame and walk it element by element. A difference is a number ("gap 12px, design 16px"), never an impression. Widths the design does not draw belong to `uxlab/harden/viewport`.
 
-**Done when** every remaining difference is in the report as rounded to a token, changed for AA, or a question for the user. `uxlab/recipes/qa` audits the result later, in `ship`.
+**Done when** every remaining difference is recorded as rounded to a token, changed for AA, or a question for the user. Pass the comparison and evidence to **One report** in `uxlab/gate`. `uxlab/recipes/qa` audits the result later, in `ship`.

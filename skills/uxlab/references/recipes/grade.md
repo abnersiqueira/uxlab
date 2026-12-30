@@ -19,6 +19,8 @@ Score any UI's visual design quality across 10 weighted dimensions, calibrated t
 
 ---
 
+When called by stage 6, return dimensions, deltas, evidence and fixes to `uxlab/gate` after scoring. Skip the standalone report and badge.
+
 ## Scoring Protocol
 
 ### Step 0: Gather Context
@@ -28,7 +30,7 @@ Score any UI's visual design quality across 10 weighted dimensions, calibrated t
 3. **Sector**: Auto-detect from content/code, or ask. Sector determines what "good" looks like — fintech and a children's game have different benchmarks
 4. **Platform**: Web, iOS, Android, or cross-platform
 5. **Prior uxlab outputs**: Consume `uxlab/recipes/style`, `uxlab/recipes/tokens`, `uxlab/recipes/palette`, `uxlab/recipes/type` if available. Score against the intended direction
-6. **Reference Board**: If `.uxlab/refs/board.json` exists, grade side by side with the references per `reference-intelligence/references/comparison-protocol.md`: report `Build | Best ref | Δ` and a verdict (clears the wall / below the wall / clone risk). No board → say the grade is uncalibrated
+6. **Reference Board**: If `.uxlab/refs/board.json` exists, grade side by side with the references per `references-and-sectors/reference-intelligence/comparison-protocol`: report `Build | Best ref | Δ` and a verdict (clears the wall / below the wall / clone risk). No board → say the grade is uncalibrated
 
 ### Step 1: Visual Inventory
 
@@ -331,7 +333,7 @@ Not done while the output has:
 ## Cross-References
 
 When scoring visual design, draw knowledge from:
-- `visual-design/visual-design-mastery` -> `visual-scoring-framework.md` — Scoring rubric and dimension definitions
+- `visual-design/visual-design-mastery/visual-scoring-framework` — Scoring rubric and dimension definitions
 - `visual-design/visual-design-mastery` -> `designer-pattern-library.md` — Designer references and benchmark comparisons
 - `visual-design/visual-design-mastery` -> `canonical-design-rules.md` — Rule citations for prescriptions
 - `visual-design/visual-design-mastery` -> `color-mastery.md` — Color harmony evaluation, contrast verification

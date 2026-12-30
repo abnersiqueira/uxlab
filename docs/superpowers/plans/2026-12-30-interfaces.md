@@ -16,8 +16,10 @@
 
 ## 3. Avaliação única
 
-- [ ] Em `scripts/refs.test.cjs`, verificar a passagem das evidências e a saída das lentes sem recursão. Confirmar o teste vermelho.
-- [ ] Integrar `improve`, `direction`, `harden` e `gate`. Unir causas, manter a maior gravidade confirmada, registrar cobertura, rever correções e bloquear aprovação sem evidência. Preservar auditoria sem escrita. Testar, conferir os caminhos do crítico e fazer o commit.
+- [x] Em `scripts/refs.test.cjs`, verificar a passagem das evidências e a saída das lentes sem recursão. Confirmar o teste vermelho.
+- [x] Integrar `improve`, `direction`, `harden` e `gate`. Unir causas, manter a maior gravidade confirmada, registrar cobertura, rever correções e bloquear aprovação sem evidência. Preservar auditoria sem escrita. Testar, conferir os caminhos do crítico e fazer o commit.
+
+Consolidação — O utilitário `skills/uxlab/scripts/findings.cjs` lê JSON pela entrada padrão. Ele agrupa observações e verifica as evidências de cada repetição. A saída alimenta o gate. `scripts/findings.test.cjs` cobre causas repetidas, regressões e dados incompletos.
 
 ## 4. Entrega
 

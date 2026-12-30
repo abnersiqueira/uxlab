@@ -131,12 +131,12 @@ The brief with its thesis is the design document. When the feature continues int
 Before the user sees the build, it goes on the wall. With a supplied design there is no wall and the design is not up for improvement: the comparison in `uxlab/recipes/from-design` replaces this whole stage, its completion line included.
 
 1. Capture the build with the same script the references used: `$PW capture <url> --out .uxlab/refs/_build`.
-2. Dispatch the `critic` agent (inline: `uxlab/recipes/grade`). It scores the build and the best reference on the same ten dimensions and routes each fix.
+2. Use the `critic` agent when delegation is enabled, otherwise `uxlab/recipes/grade` inline. Supply the plugin root, current build capture and brief. Record the scores, deltas and routed fixes as evidence for `uxlab/gate`. Skip the comparison when the wall is uncalibrated.
 3. Read the thesis against the render, line by line: does the element named in `Leads:` win the first glance at 1440 and at 390; is each borrowed trait visible; did anything in `Rejected:` come back.
-4. Run the relay in `uxlab/improve` on the build, from lens 3 on.
-5. Fix execution findings and capture again. Two rounds at most. A direction finding goes back to stage 4 with the user.
+4. Run `uxlab/improve` **lenses 3–6 only** on this build. Reuse any lens already completed on the same render. Resume here with its findings.
+5. Use the shared fix loop in `uxlab/gate`. Capture again and recheck the affected scores when the render changes. A direction problem goes back to stage 4 with the user.
 
-Then show, in this order: the before capture, the after capture, the best reference beside it, the score with its delta per dimension, and what remains with the reason.
+Pass the before and after captures, best reference, score deltas and remaining gaps to the single gate report. Continue to `harden` and `ship` once the build is ready. The wall score alone cannot clear the gate.
 
 **Done when** the verdict is *clears the wall*, or the report lists every remaining gap with its severity.
 

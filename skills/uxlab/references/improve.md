@@ -4,11 +4,13 @@ One request to improve a screen runs every lens below, in this order, as a **rel
 
 It runs when the user asks to improve something without naming what ("melhorar", "está fraco", "deixa melhor", "o que dá para melhorar aqui"), and on `/uxlab:improve`. A request that names one thing (the copy, the spacing, one animation) runs that lens alone.
 
-## Before the relay
+## Entry
+
+When stage 6 of `uxlab/direction` requests lenses 3–6, go straight to **The relay**. For an explicit component comparison, use **Component variants** in `uxlab/direction` instead. For a named defect, use just its lens and the checks for its tier.
 
 1. Capture the screen and write the diagnosis line, as `uxlab/direction` stage 1 says.
-2. **Conceito**: the job is a Redesign. Run `uxlab/direction` in full; the relay below then runs on its build, from lens 3.
-3. **Acabamento**: ask the variations question of `uxlab/direction` stage 4. *None* runs the relay on the screen as it stands. A number runs `uxlab/direction` stages 3 to 5 with that many variations, then the relay on the picked one, from lens 3.
+2. **Conceito**: hand off to Redesign and stop here. Its stage 6 runs the remaining lenses on the new build.
+3. **Acabamento**: use the variations question from `uxlab/direction` stage 4. *None* runs all six lenses on the existing screen. A number hands off to stages 3–5 and the selected build, then stage 6. Stop here after handing off. A supplied design uses `uxlab/recipes/from-design`.
 
 ## The relay
 
@@ -28,18 +30,18 @@ Paths starting with `references/` or `vendor/` are files of this skill; `domain/
 Per lens:
 
 - Open the sources named, then look at the capture with that one question. Findings from memory of the sources, without opening them, do not count.
-- Report every P0 and P1 and at most five findings below them, each with evidence on the capture or a `file:line`, a severity (P0 to P3, as `references/gate.md` defines them) and the fix.
+- Pass every finding and its evidence to **One report** in `uxlab/gate`. Use the same cause when multiple lenses flag the same underlying defect.
 - A lens with nothing to report says so in one line and passes on.
-- Land the P0 and P1 fixes, and the P2 fixes that cost a line or two, before the next lens starts. Capture again when the screen changed.
+- Within the shared fix loop, land the P0 and P1 fixes and inexpensive P2 fixes before the next lens starts. Capture again when the screen changed. Rerun the affected checks on the new capture.
 - A finding that belongs to another lens is handed to it by name, once, instead of fixed here.
 - A finding that the concept is wrong, from lens 1, 2 or 3, stops the relay: say it, and move to Redesign.
 - A fix that would change a token, a shared component or DESIGN.md goes through System mode and is listed for the user rather than made per screen.
 
 ## After the relay
 
-Run `uxlab/direction` stage 6 when a wall exists, otherwise the gate at the job's tier. Close with `uxlab/direction` stage 7 for every correction the user made along the way.
+For a stage 6 request, **return to the caller** with evidence and stop. For a standalone improvement continue to `harden` and `ship` at the job's tier, then stage 7 for corrections the user made. An old reference board alone never restarts critique.
 
-Report in the user's language:
+Include a brief lens summary inside the gate report, in the user's language. Example:
 
 ```text
 Melhoria: <tela> · Diagnóstico: acabamento
@@ -53,4 +55,4 @@ Antes: <captura> · Depois: <captura>
 Ficou de fora: <achado> · <motivo>
 ```
 
-**Done when** all six lenses have a line in the report, every P0 and P1 is fixed or listed with its reason, and the before and after captures are shown.
+**Done when** each requested lens has an outcome, every P0 and P1 has a verified fix or an open reason, and captures are shown or their absence explained.
