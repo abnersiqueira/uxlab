@@ -24,4 +24,4 @@ Consolidação — O utilitário `skills/uxlab/scripts/findings.cjs` lê JSON pe
 ## 4. Entrega
 
 - [x] Atualizar `README.md` e a versão do plugin. Rodar `node --test --test-concurrency=1 scripts/*.test.cjs`, `claude plugin validate . --strict` e `git diff --check`. Fazer o commit.
-- [ ] Instalar a mesma versão nos dois perfis globais. Conferir a descoberta das skills, os arquivos instalados, a validação dos dois clientes e a ausência de duplicações.
+- [x] Instalar a mesma versão nos dois perfis globais. Conferir a descoberta das skills, os arquivos instalados, a validação dos dois clientes e a ausência de duplicações.
