@@ -60,3 +60,20 @@ test("Interfaces references ship together with their skillsctl checksums", () =>
     assert.equal(hash.digest("hex"), meta.treeSha256, name);
   }
 });
+
+const page = (name) => read(path.join(hub, "references", name + ".md"));
+
+test("Explore separates component variants, screen directions and supplied designs", () => {
+  const entry = read(path.join(hub, "SKILL.md"));
+  const direction = page("direction");
+  const component = direction.split("## Component variants")[1]?.split("\n## ")[0];
+  assert.ok(component, "component exploration has its own scope");
+  assert.ok(entry.split("**Explore**:").at(-1).includes("Component variants"));
+  for (const link of ["vendor/variant/SKILL.upstream.md", "vendor/variant/picker.md"]) {
+    assert.ok(component.includes(link), link);
+  }
+  assert.ok(page("toolchain").includes("vendor/variant/"));
+  assert.ok(component.includes("__variant") && component.includes("harden"));
+  assert.ok(direction.includes("vendor/prototype-picker/SKILL.upstream.md"));
+  assert.ok(direction.includes("uxlab/recipes/from-design"));
+});

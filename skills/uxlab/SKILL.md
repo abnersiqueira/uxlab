@@ -2,7 +2,8 @@
 name: uxlab
 description: >-
   UX/UI hub for any web product: init a repo, then audit, review, plan, build, change,
-  improve (melhorar, "está fraco"), redesign (redesenhar), polish, harden and ship in-app screens (tela, painel, interface de sistema): dashboards, tables, forms,
+  improve (melhorar, "está fraco"), explore component variants (comparar variações),
+  redesign (redesenhar), polish, harden and ship in-app screens (tela, painel, interface de sistema): dashboards, tables, forms,
   settings, inbox/atendimento, CRM pipeline, flow builder, AI agent builder, modals,
   navigation, empty/loading/error states, onboarding, AI features, components, design
   tokens and DESIGN.md. Also for "where do I start", "what next" and a finished
@@ -70,7 +71,7 @@ Classify the request, then write one line before working:
 | Redesign | The concept is weak: "redesenhar", "refazer", or a capture that shows it | Yes |
 | Review | Critique, audit, "o que está ruim aqui" | No, unless asked |
 | System | Tokens, shared UI primitives, DESIGN.md | Yes |
-| Explore | Alternatives or directions before building | Sketches and design tools |
+| Explore | Compare options for one component or directions for a screen | Isolated prototype until the user picks |
 
 "Melhorar", "está fraco" or "deixa mais bonito" alone name neither Polish nor Redesign: they run `improve`, whose first step reads it from a capture (`references/direction.md` stage 1). Redesign is always T2.
 
@@ -195,7 +196,7 @@ T1 work usually needs one or two of these; T2 loads whatever its brief touches. 
 - **Polish**: a whole screen runs the relay in `references/improve.md`; a named defect is fixed alone. Classify each drift (missing token, one-off component, conceptual mismatch, local defect) and fix it at the narrowest level. If the concept itself is wrong, say so and move to Redesign, which the user can turn back, rather than smuggling one in. A whole-app pass (weekly, or before a launch) runs in this order: `uxlab/harden/break` (worst-case data) → `uxlab/harden/viewport` (every width, then the phone) → `uxlab/harden/layout-shift` → an animation review (`references/motion.md`, Deeper by symptom) → `uxlab/harden/interrupt` → `vendor/emil-design-eng/` (Before / After / Why) → `taste` `refine` → `ship`.
 - **Redesign**: the screen keeps its job and its data; its composition is open. Run `plan` in full. The current screen is captured first and stays in the picker as the baseline, and the result is shown as before and after against the wall.
 - **Change**: touch only the named target and add no colour, font, radius, shadow or primitive the surface does not already own. When the system cannot express the request, ask, naming the exact addition and its job.
-- **Explore**: alternatives keep the visual system fixed and differ in navigation model, how work areas divide the screen, which data leads, and density; three options, recognisably different at thumbnail size, rendered behind a picker as `references/direction.md` stage 4 describes. Without tools, sketch them in text or HTML. Tools per `toolchain.md`: Superdesign only when the user asks for directions, a model comparison or a reference URL, Pencil for the chosen direction's source of truth. Never Pencil and Superdesign on the same screen at the same time.
+- **Explore**: for one component or a choice from its picker, follow **Component variants** in `uxlab/direction`. For a screen, use stage 4 there. A supplied design goes to `uxlab/recipes/from-design` unless the user asks to explore alternatives. Keep the product system fixed. Tools per `toolchain.md`: Superdesign only when the user asks for directions, a model comparison or a reference URL, Pencil for the chosen direction's source of truth. Never Pencil and Superdesign on the same screen at the same time.
 - **System**: `references/system.md`.
 
 ## Output

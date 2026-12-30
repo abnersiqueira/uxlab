@@ -1,3 +1,4 @@
+<!-- Component variants draws on jakubkrehel/skills, skills/variant (MIT). Adapted for uxlab's isolated prototypes, verification and handoff. See NOTICE. -->
 # Direction
 
 How a screen looks is a decision, and this reference makes it: before the build, from real screens, and again after the build, against those same screens. It runs for every T2 Build and every Redesign. T0 and T1 jobs, and every Change and Polish at any tier, skip it: they inherit the direction the screen already has. A design the user supplied (a Pencil frame, a Figma link, an image) is a direction already picked: skip stages 3 and 4, write the thesis from it, and build with `uxlab/recipes/from-design`.
@@ -72,9 +73,19 @@ The three piles feed stage 4: a convention is what a bold variation breaks, with
 
 **Done when** `board.json` and `research.md` exist and the wall has been shown with its source.
 
+## Component variants
+
+Use this branch when the user wants to compare one piece of UI, including a shared component. A request to refine an existing picker resumes that picker. A routine change, an exact implementation or an audit skips exploration. For a whole screen use stage 4 below. Never nest two pickers.
+
+1. Read `vendor/variant/SKILL.upstream.md` and `vendor/variant/picker.md` as references. Work inside UXLab so this works with the plugin alone. If several components could be the target, settle which one first. For an existing choice, go to step 4.
+2. Keep the contract, surrounding UI, data, states and widths constant. Name one axis and the position of each option. For example, compare the density of a conversation row with the same long name, unread count and timestamp. Default to three distinct options or use the user's count. Respect a request to skip variants.
+3. Render one option at a time at actual size in an isolated copy of the host view. Use the picker spec, preserving unrelated URL parameters and control keystrokes. Without a host, use a self-contained preview. Check keyboard, focus, long content and the gate's severity floor on each option at 390 and 1440 with `scripts/pw.sh`. Drop or fix a failing option. Label any untested sketches. Give the links, axis, tradeoffs and evidence. **Wait for the user's choice.** Retain the picker during refinements.
+4. Resolve the choice by name or the active `__variant` when unambiguous. Record the choice and reason in the brief. Keep the selected design or a stand-alone capture for handoff. On cancellation, skip selection and proceed to cleanup.
+5. Remove only this exploration's temporary files, picker, imports, listeners and URL handling. Check the diff. Stop here for cancellation or comparison only. For implementation, resume with just the chosen version, preserving approvals, tier and System mode for shared changes. Exercise it without `__variant` before `harden` and `ship`.
+
 ## 4. Directions
 
-Open with one closed question, through the question tool when there is one: **"Quer variações desta tela? Quantas?"**, offering 3 (recommended), 2, 5, and none. A request that already gave the number skips the question. *None* builds the one direction you would recommend, stated in two lines first, and goes on to the thesis.
+For a single component use **Component variants** above. For a screen, ask **"Quer variações desta tela? Quantas?"** through the question tool when available, offering 3 (recommended), 2, 5, and none. A request that already gave the number skips the question. *None* builds the one direction you would recommend, stated in two lines first, and goes on to the thesis.
 
 That many directions, rendered, with the same real data at the same size, behind a picker: follow `vendor/prototype-picker/SKILL.upstream.md` and copy its `PICKER.md` as written. The prototype surface is isolated; production code stays untouched until the pick.
 

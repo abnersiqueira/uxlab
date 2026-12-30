@@ -11,8 +11,8 @@
 
 ## 2. Exploração
 
-- [ ] Testar a seleção entre componente, tela e design fornecido. Verificar a falha antes de ligar a nova rota.
-- [ ] Atualizar `skills/uxlab/SKILL.md`, `references/direction.md` e `references/toolchain.md`. Cobrir escolha, descarte, limpeza e verificação do componente sem o seletor. Rodar os testes de referências e fazer o commit.
+- [x] Testar a seleção entre componente, tela e design fornecido. Verificar a falha antes de ligar a nova rota.
+- [x] Atualizar `skills/uxlab/SKILL.md`, `references/direction.md` e `references/toolchain.md`. Cobrir escolha, descarte, limpeza e verificação do componente sem o seletor. Rodar os testes de referências e fazer o commit.
 
 ## 3. Avaliação única
 
