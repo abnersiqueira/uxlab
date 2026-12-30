@@ -15,9 +15,20 @@ uxlab is one part of a design kit. The kit, and how its parts hand work to each 
 
 Update later with `/plugin marketplace update uxlab`, then `/plugin update uxlab@uxlab`.
 
-### Codex, OpenCode and Pi
+### Codex
 
-These agents get uxlab through `skillsctl` in [abnersiqueira/skills](https://github.com/abnersiqueira/skills#install), which links the hub into each agent's skill folder and renders the subagents for Codex. Clone uxlab to `~/Documents/github/uxlab` first.
+Install the plugin at user scope once. Use the GitHub repository or a local release folder as the marketplace source.
+
+```sh
+codex plugin marketplace add abnersiqueira/uxlab
+codex plugin add uxlab@uxlab
+```
+
+Ask for UXLab by name or describe the task. The hub can run the specialist steps inline. The optional Codex agent definitions come from `skillsctl`.
+
+### OpenCode and Pi
+
+These agents get uxlab through `skillsctl` in [abnersiqueira/skills](https://github.com/abnersiqueira/skills#install), which links the hub into each agent's skill folder. Clone uxlab to `~/Documents/github/uxlab` first.
 
 ### The browser tools
 
@@ -45,6 +56,16 @@ Every browser check goes through `scripts/pw.sh`. It needs Node.js 18+. The firs
 With a design in hand (a Pencil frame, a Figma link, an image), `/uxlab:build` maps it onto your tokens and compares the result against it, skipping the search for a direction.
 
 You can also just ask; the `uxlab` skill places the request in a stage. The job's tier decides how many stages run: a one-component change runs `build`, `harden` and `ship`; a new feature runs every stage from `plan`.
+
+### Working with Interfaces
+
+Both clients read the same bundled references. A product screen uses the design system, the brief and the user's chosen direction through implementation and verification.
+
+- **“Compare três variações do cartão de contato.”** UXLab varies one aspect at a time in an isolated picker. Pick a version or request another round. Implementation keeps the choice and removes the picker. A whole screen uses the existing screen direction process.
+- **“Melhore a caixa de entrada.”** The lenses hand off the updated UI and evidence. UXLab combines the critic's findings with accessibility, layout, writing, typography, colors, UI and motion checks. Each root cause appears once. Every affected check needs a passing rerun to close it.
+- **“Audite a tela sem editar.”** The gate reports only what the available evidence supports and leaves project files untouched.
+
+T2 edits carry observations between stages in `.uxlab/features/<slug>.findings.json`. The gate reference documents the format. Use `node <uxlab>/skills/uxlab/scripts/findings.cjs < <file>` to inspect the grouped findings. A partial check stays visible in the report.
 
 ### Lock a style before the first screen
 
