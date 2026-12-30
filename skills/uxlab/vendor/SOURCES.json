@@ -74,12 +74,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-accessibility/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
-      "files": 8,
-      "treeSha256": "1d48b7cffc69bf6a23e6aea3dfce824896f876476da576f016f8f4854e7f23ab",
-      "syncedAt": "2026-12-21"
+      "files": 9,
+      "treeSha256": "9da153fb4a1ef8729344b8b090de31e3c031ca1dd13cab19f5b670065aef0343",
+      "syncedAt": "2026-12-30"
     },
     "better-colors": {
       "group": "visual-craft",
@@ -89,12 +89,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-colors/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
-      "files": 8,
+      "files": 9,
       "treeSha256": "89f36f8ede0b4466cae77c3a5f63b6b85013895200501313303d9cbae84bb9c5",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "better-interface": {
       "group": "visual-craft",
@@ -104,12 +104,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-interface/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
       "files": 3,
       "treeSha256": "d838ab1d4876097c708903526bbdadb0655c7b4ae66d53656338052d542e59ae",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "better-layout": {
       "group": "visual-craft",
@@ -119,12 +119,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-layout/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
-      "files": 4,
-      "treeSha256": "0db4757dc8caea9686fed506f18871a4da681c106659ee0f7fbf0f0a8ca93ec4",
-      "syncedAt": "2026-12-21"
+      "files": 5,
+      "treeSha256": "87e7d0cbebf0717001ba9346503e4940e43b737229bed03a48cbfc02372014d0",
+      "syncedAt": "2026-12-30"
     },
     "better-motion": {
       "group": "visual-craft",
@@ -134,12 +134,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-motion/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
       "files": 10,
       "treeSha256": "3b3d70463c0fe3ce62513347820405d83cad2af2f958363d3884a51f52a750b1",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "better-typography": {
       "group": "visual-craft",
@@ -149,12 +149,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-typography/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
-      "files": 8,
-      "treeSha256": "34134bd9a6fa8e5f512a62a3bacc768b253ee7e2350eef405110c75aaae6ef26",
-      "syncedAt": "2026-12-21"
+      "files": 9,
+      "treeSha256": "ed460e3a45dd72f960149ca9ea1c72f1b3a0ec542c8ec03debbc402259c12130",
+      "syncedAt": "2026-12-30"
     },
     "better-ui": {
       "group": "visual-craft",
@@ -164,12 +164,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-ui/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
-      "files": 8,
+      "files": 5,
       "treeSha256": "f88c437b581eaddaba6e107921f2b670caa5e5915fc31eb7b37989dc8431d074",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "better-writing": {
       "group": "visual-craft",
@@ -179,12 +179,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/better-writing/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
-      "files": 2,
+      "files": 4,
       "treeSha256": "687f02a35fcd0062aeef057a42a525b2210b47ebbb9e614cb6a0838e192ceb95",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "emil-design-eng": {
       "group": "motion-interaction",
@@ -357,6 +357,21 @@
       "treeSha256": "4ec6f54d5873d9902e8a769cf81f9aacf5cdcd8c3404047406ca136127c52954",
       "syncedAt": "2026-12-17"
     },
+    "variant": {
+      "group": "visual-craft",
+      "installedFrom": null,
+      "upstream": {
+        "source": "jakubkrehel/skills",
+        "sourceType": "github",
+        "sourceUrl": "https://github.com/jakubkrehel/skills.git",
+        "skillPath": "skills/variant/SKILL.md",
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
+      },
+      "license": "MIT",
+      "treeSha256": "312af2e44715041e6a7dc5f49c376dc68b5aed5ff0b81b958e1223432408d7f6",
+      "syncedAt": "2026-12-30",
+      "files": 3
+    },
     "viewport-audit": {
       "group": "visual-craft",
       "installedFrom": null,
@@ -365,12 +380,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/viewport-audit/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
       "files": 9,
       "treeSha256": "d64d3229b120c247029ff4e8505bc11e69edf645e37ec58bbbcbdb602c7de74e",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "build-design": {
       "group": "visual-craft",
@@ -380,12 +395,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/build-design/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
       "files": 3,
       "treeSha256": "028da95d9b6c566f98e2bee64fd5eeb2fe8558f692b0942e069ea56064dc0672",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     },
     "explain-interface": {
       "group": "research",
@@ -395,12 +410,12 @@
         "sourceType": "github",
         "sourceUrl": "https://github.com/jakubkrehel/skills.git",
         "skillPath": "skills/explain-interface/SKILL.md",
-        "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a"
+        "commit": "46f3c57bdbdf8667df2722cd2ae8a2ea6fde9df6"
       },
       "license": "MIT",
       "files": 6,
       "treeSha256": "4bcaaccad433378cd62a631ef0ddc7dabad6a775d09ffb59e235c22cb3395416",
-      "syncedAt": "2026-12-21"
+      "syncedAt": "2026-12-30"
     }
   }
 }

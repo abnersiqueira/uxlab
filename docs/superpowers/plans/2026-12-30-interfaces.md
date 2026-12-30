@@ -6,8 +6,8 @@
 
 ## 1. Referências
 
-- [ ] Em `scripts/refs.test.cjs`, exigir as doze referências do Interfaces com a mesma origem, revisão, quantidade de arquivos e hash do conteúdo. Executar `node --test scripts/refs.test.cjs` e observar a ausência de `variant`.
-- [ ] Em `skills/uxlab/vendor/`, sincronizar a partir de uma única revisão de `jakubkrehel/skills`. Registrar a origem em `SOURCES.json` e `NOTICE`. Comparar com as pastas originais, repetir o teste e fazer o commit.
+- [x] Em `scripts/refs.test.cjs`, exigir as doze referências do Interfaces com a mesma origem, revisão, quantidade de arquivos e hash do conteúdo. Executar `node --test scripts/refs.test.cjs` e observar a ausência de `variant`.
+- [x] Em `skills/uxlab/vendor/`, sincronizar a partir de uma única revisão de `jakubkrehel/skills`. Registrar a origem em `SOURCES.json` e `NOTICE`. Comparar com as pastas originais, repetir o teste e fazer o commit.
 
 ## 2. Exploração
 

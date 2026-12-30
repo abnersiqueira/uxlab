@@ -54,8 +54,10 @@ interface-review and afk (its "Try to reject it" step) skills, adapted to the ux
 browser runner.
 
 Vendored unchanged in skills/uxlab/vendor/ (SKILL.md renamed SKILL.upstream.md)
-at upstream commit 2c72762 and kept current by `skillsctl sync`: the eight
-better-* skills, viewport-audit, build-design and explain-interface.
+at upstream commit 46f3c57 and kept current by `skillsctl sync`. These include
+the eight better-* skills, variant, viewport-audit, build-design and explain-interface.
+The component exploration in references/direction.md uses variant. The gate
+uses better-interface for evidence, coverage and grouping by cause.
 skills/uxlab/references/harden/viewport.md, recipes/from-design.md and
 recipes/effect.md adapt the last three to the uxlab stages. The sweep command in
 scripts/validate.cjs is adapted from viewport-audit's sweep.mjs and runs its
