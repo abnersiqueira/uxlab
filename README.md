@@ -86,7 +86,7 @@ With no design system, `init` and `recipes/style` end by locking a closed vocabu
 
 ### Polish an existing app
 
-`/uxlab:build` in Polish mode, weekly or before a launch: worst-case data, every width and the phone, layout shift, an animation review (`review-animations`), the details pass (`emil-design-eng`), `taste refine`, then `/uxlab:ship`. Each step's fixes land before the next step starts.
+`/uxlab:build` in Polish mode, weekly or before a launch: worst-case data, every width and the phone, layout shift, a read-only animation review (`improve-animations review`), interruption testing (`improve-animations interrupt`), the details pass (`emil-design-eng`), `taste refine`, then `/uxlab:ship`.
 
 ## Validation
 

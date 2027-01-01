@@ -24,9 +24,9 @@ This hub decides what a screen should be. Specialists own tool mechanics. Route 
 | Compare variants of one component in context, or keep a chosen version | variant | `uxlab/direction` → Component variants (reads `vendor/variant/`) |
 | Several directions of one screen behind a picker, one at a time, full size | prototype | `uxlab/direction` stage 4 (reads `vendor/prototype-picker/SKILL.upstream.md` and `vendor/prototype-picker/PICKER.md`) |
 | The user's design corrections turned into DESIGN.md rules | learn-taste | `uxlab/direction` stage 7 (reads `vendor/learn-taste/SKILL.upstream.md`) |
-| An animation that jumps, restarts or swallows clicks when interrupted | interrupt-ui | `uxlab/harden/interrupt` (reads `vendor/interrupt-ui/SKILL.upstream.md`) |
+| An animation that jumps, restarts or swallows clicks when interrupted | `improve-animations interrupt` | `uxlab/harden/interrupt` (reads `vendor/improve-animations/INTERRUPT.md`) |
 | Content that moves after it appears, CLS, "the button jumped" | fix-layout-shift | `uxlab/harden/layout-shift` (runs `vendor/fix-layout-shift/` from `~/.cache/uxlab/tools`) |
-| Any other motion problem: too much of it, a group out of step, a drag that trails, dropped frames | `remove-animations`, `choreograph`, `gestures`, `animation-performance` | `references/motion.md`, Deeper by symptom |
+| Any other motion problem: too much of it, a group out of step, a drag that trails, dropped frames | `improve-animations remove`, `choreograph`, `gestures`, `improve-animations performance` | `references/motion.md`, Deeper by symptom |
 | React Native / Expo motion | `animate-expo` | Skill |
 | Landing pages, marketing sites, checkout, pricing pages, positioning | `taste`, `frontend-design`, `revenue-centric-design` | Out of this hub's scope |
 | Research methods, journey maps, personas, workshops | research skills | Table below |
@@ -37,7 +37,7 @@ Skill names here are the Claude Code names. In another agent, load the same skil
 
 ## Vendored skills
 
-Rows marked "Read" point to absorbed skills pinned in `vendor/` (origin and hash in `vendor/SOURCES.json`). They are not installed as skills; read their files when a task needs their full depth.
+Rows marked "Read" point to skills pinned in `vendor/` (origin and hash in `vendor/SOURCES.json`). Inside UXLab, use those files even when a standalone command is available.
 
 ## Pencil
 
@@ -112,8 +112,8 @@ Paths are relative to this skill's directory. Read one when implementing exactly
 - Typography: `vendor/better-typography/` → `css-cheat-sheet.md`, `spacing-and-sizing.md`, `wrapping-and-punctuation.md`, `details-and-accessibility.md` (iOS input zoom), `variable-fonts-and-opentype.md`, `choosing-fonts.md`.
 - Writing: `vendor/better-writing/` → `patterns.md` (destructive flows, status copy, plurals).
 - Layout: `vendor/better-layout/` → `grouping-and-alignment.md`, `spacing-and-adaptivity.md`.
-- Polish and motion code: `vendor/better-ui/` → `surfaces.md`, `icons.md`; `vendor/better-motion/` → `transitions.md`, `enter-exit.md`, `icon-transitions.md`, `layout-animation.md`, `drag.md`, `performance.md`, `slow-motion.md`; `vendor/animate/RECIPES.md`; `vendor/emil-design-eng/SKILL.upstream.md`; `vendor/apple-design/SKILL.upstream.md` (springs, gestures, projection, rubber-band); `vendor/animation-vocabulary/SKILL.upstream.md` (naming a motion).
-- Motion audits: `vendor/improve-animations/AUDIT.md`, `vendor/improve-animations/PLAN-TEMPLATE.md`; `~/.claude/skills/review-animations/STANDARDS.md`.
+- Polish and motion code: `vendor/better-ui/` → `surfaces.md`, `icons.md`; `vendor/better-motion/` → `transitions.md`, `enter-exit.md`, `icon-transitions.md`, `layout-animation.md`, `drag.md`, `performance.md`, `slow-motion.md`; `vendor/emil-design-eng/RECIPES.md`; `vendor/emil-design-eng/SKILL.upstream.md`; `vendor/apple-design/SKILL.upstream.md` (springs, gestures, projection, rubber-band); `vendor/animation-vocabulary/SKILL.upstream.md` (naming a motion).
+- Existing motion: `vendor/improve-animations/SKILL.upstream.md` selects the mode. `vendor/improve-animations/RULES.md` holds the standards; `vendor/improve-animations/PLAN-TEMPLATE.md` is for audits.
 - Review formats: `vendor/better-interface/review-format.md`; `ux-evaluation/design-critique-case-studies`.
 - AI pattern tables: `platforms-and-ai/agentic-ai-generative-ux` (`ai-interface-archetypes.md`, `ai-safety-trust-guardrails.md`).
 - Mobile web: `vendor/mobile-native/SKILL.upstream.md`.

@@ -134,21 +134,21 @@ Anything above 300ms on a work surface needs a stated reason.
 
 Feel check, when the app runs: replay at 10% speed in the DevTools Animations panel, toggle the same control rapidly (it must never restart from zero), and emulate reduced motion (movement gone, feedback kept). Gestures need a real phone; list them as not verified otherwise.
 
-Recipes with full code (popover, dialog, drawer, toast, accordion, tab indicator, drag-to-dismiss): `vendor/animate/RECIPES.md`.
+For a new or retuned interaction follow `vendor/emil-design-eng/SKILL.upstream.md`. Component code: `vendor/emil-design-eng/RECIPES.md`. Perceived performance, transforms, masking and springs: `vendor/emil-design-eng/TECHNIQUES.md`.
 
 ## Deeper by symptom
 
-Emil Kowalski's skills, each for one problem. Match what the user says or what the capture shows, and open one.
+Match the symptom to one row. For `improve-animations`, read the shared rules in `vendor/improve-animations/SKILL.upstream.md`, then only the selected mode and its linked references. Respect each mode's edit scope.
 
 | Symptom | Open |
 |---|---|
-| "Parece lento", "tem animação demais", motion on data or shortcuts | `remove-animations` |
+| "Parece lento", "tem animação demais", motion on data or shortcuts | `vendor/improve-animations/REMOVE.md` (subtract only) |
 | Several things move on one event: a stagger, a view swap, an item leaving while the others close the gap | `choreograph` |
 | Drag, swipe, sheet, hold: it trails the finger, jumps on release, cannot be caught midway | `gestures` |
-| It stutters, or only stutters during navigation or loading | `animation-performance` |
+| It stutters, or only stutters during navigation or loading | `vendor/improve-animations/PERFORMANCE.md` (diagnose; fix when requested) |
 | It jumps, restarts or swallows a click when triggered twice | `uxlab/harden/interrupt` |
-| It feels static, or a change is hard to follow | `vendor/find-animation-opportunities/SKILL.upstream.md` |
-| The motion of the whole app needs a plan | `vendor/improve-animations/SKILL.upstream.md` |
-| Animation review of a diff | Read `review-animations/SKILL.md` and its `STANDARDS.md` in the agent's skill folder (`~/.claude/skills/`): it is user-invoked, so the Skill tool refuses it |
+| It feels static, or a change is hard to follow | `vendor/improve-animations/FIND.md` (suggestions only) |
+| The motion of the whole app needs a plan | `vendor/improve-animations/AUDIT.md` (plans only) |
+| Animation review of a diff or component | `vendor/improve-animations/REVIEW.md` and `vendor/improve-animations/RULES.md` (read-only verdict) |
 
 The timings, springs and stagger limits above win over theirs: a work tool stays crisper than their defaults (`bounce: 0`, 30–50ms, at most 6 items). When one is not installed, this file is enough; say which one was missing.

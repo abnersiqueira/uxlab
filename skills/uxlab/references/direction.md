@@ -96,7 +96,7 @@ That many directions, rendered, with the same real data at the same size, behind
 - The safe version is the baseline, never a variation: the current screen in a Redesign, the conventional layout for a new screen. It sits first in the picker so every variation is judged against it.
 - Bold in composition, structure, density, interaction model and emphasis. A variation that needs something the system lacks (a type size, a surface, a motion) uses it and names it as a system addition. Accessibility, the repo's tokens for everything else, and real worst-case data hold in every variation.
 - At least one variation goes further than you expect the user to accept, labelled as such: it is there to show where the edge is.
-- Before drawing, read `vendor/emil-design-eng/SKILL.upstream.md` (Component Building Principles) and `references/visual.md`; each direction states which principle its lead rests on.
+- Before drawing, read `vendor/emil-design-eng/TECHNIQUES.md` (The Sonner principles) and `references/visual.md`; each direction states which principle its lead rests on.
 - Every direction is one you would defend shipping, on the repo's tokens, with long names, empty fields and real counts in the data.
 
 Recommend one and tie the reason to the job. Give each a line: when it wins, what it costs. **Stop: the user picks, combines ("a fila do primeiro com o cabeçalho do terceiro") or rejects all three.** A rejection is a new round diverging around what they reacted to, not three more of the same.

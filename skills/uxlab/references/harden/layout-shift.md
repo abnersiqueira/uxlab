@@ -3,7 +3,9 @@
 
 Find every element that moves after it appears, prove why, and fix it at the source. Run it after `break` (worst-case data shows the real sizes) and before `change-review`.
 
-Follow `vendor/fix-layout-shift/SKILL.upstream.md` (phases 1-6, hard rules, report format) and `vendor/fix-layout-shift/CATALOG.md` (causes and fixes) as written. The one change is where the recorder runs.
+For one reported shift outside the gate, use the single-shift branch of `vendor/fix-layout-shift/SKILL.upstream.md` and `vendor/fix-layout-shift/CATALOG.md`. Check empty, long-label and error states and preserve announcements for changing text.
+
+For the harden gate or an app-wide search, follow phases 1–6, hard rules and report format in that skill. The one change is where the recorder runs.
 
 ## Run the recorder through pw.sh
 

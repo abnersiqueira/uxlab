@@ -1,9 +1,9 @@
-<!-- Adapts emilkowalski/skills by Emil Kowalski (MIT), skills/interrupt-ui, to the uxlab harden stage. The skill itself is vendored unchanged in vendor/interrupt-ui/. See NOTICE. -->
+<!-- Adapts emilkowalski/skills by Emil Kowalski (MIT), skills/improve-animations/INTERRUPT.md, to the uxlab harden stage. See NOTICE. -->
 # Interrupt
 
 Interrupt every animation the change touches halfway, find the ones that jump, restart, swallow a click or block the page, and fix the cause. Run it after `layout-shift` (a shift and a jump look alike until the shifts are gone) and before `change-review`.
 
-Follow `vendor/interrupt-ui/SKILL.upstream.md` (hard rules, the four workflow steps, the cause and fix table, the report format) as written. Two things change here.
+Follow the shared rules in `vendor/improve-animations/SKILL.upstream.md` and the four steps in `vendor/improve-animations/INTERRUPT.md`. Use only demo data in a local or test environment. Two things change here.
 
 ## Scope
 
